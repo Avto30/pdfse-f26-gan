@@ -5,6 +5,9 @@
 
 **Production URL:** https://laundrykiu.vercel.app
 
+**Public analytics dashboard:** https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ
+
+**Application source:** https://github.com/Avto30/pdfse-f26-gan/tree/main/app
 
 ## 1. Ship report
 
@@ -24,29 +27,63 @@
 ### Verification results
 
 - S1: All 24 existing automated tests passed; all six required event properties were observed.
-- S2: Two explicit logins generated two events.
+- S2: Two explicit logins generated two events. GP independently verified the explicit login behavior and the absence of unnecessary login events during session restoration.
 - S3: Form-opening events increased from two to three without additional login or submission events.
 - S4: Mobile verification passed; an earlier unexpected extra event was not reproduced.
-- S5: Predefined-problem verification passed; successful custom-description submission was not independently tested.
-- S6: Opening, closing and reopening statistics produced event counts of 4 → 5 → 5 → 6. My independent production submission produced one matching Supabase record and one corresponding PostHog event, with matching identifiers and timestamps.
+- S5: Predefined and custom problem-selection events were independently verified. Successful custom-description submission was not independently tested.
+- S6: Opening, closing and reopening statistics produced event counts of 4 → 5 → 5 → 6.
+- My independent production submission produced one matching Supabase record and one corresponding PostHog event, with matching identifiers and timestamps.
 
-AG's earlier reconciliation improved from four saved reports versus three events to three versus three after the configuration correction. Both results remain documented in the [event schema](../../03-build/analytics/event-schema.md).
+AG's earlier reconciliation improved from four saved reports versus three events to three versus three after the configuration correction.
+
+Both results and my additional independent reconciliation remain documented in the [event schema](../../03-build/analytics/event-schema.md).
+
+### Final team analytics status
+
+- All six planned analytics events are implemented and observed in production.
+- The complete five-event reporting funnel is configured.
+- The funnel uses unique users, sequential event ordering and a 14-day conversion window.
+- The PostHog project timezone is Asia/Tbilisi.
+- Weekly grouping boundaries run from Monday to Sunday.
+- All four known internal test accounts have explicit exclusion rules.
+- Internal test-user filtering was functionally verified.
+- The public dashboard contains aggregate North Star, funnel and retention insights.
+- The exact participant-level North Star analysis is maintained in a separate private insight.
+- Public dashboard access was verified without authentication.
+- Application source code is included under app/ in the official team repository.
+- All twelve S6 acceptance criteria were completed.
+- Issue #6 was closed.
+- All six Sprint 1 stories were moved to Done on the GitHub project board.
+
+**Current shipping gate:** Rung 5 — all five technical shipping-gate requirements have supporting evidence.
+
+**S6 review status:** Independently verified and completed.
+
+Evidence:
+
+- [Final event schema](../../03-build/analytics/event-schema.md)
+- [My independent S6 review](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134)
+- [Completed S6 issue](https://github.com/Avto30/pdfse-f26-gan/issues/6)
+- [Application repository resolution](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531)
+- [Public dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ)
 
 All these checks represent internal technical testing, not independent student adoption.
 
-**Current shipping gate:** Rung 5.
+**The piece I am least sure works for a real person, and how I will know by Lab 8:**
 
-**Public analytics dashboard:** https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ
+Whether students remember their usernames and can retrieve previous reports independently.
 
-Full funnel configuration, dashboard time grouping and the application repository requirement remain outstanding.
+I will observe one eligible student who has previously submitted a genuine report. My success criterion is 1/1 participants logging back in and locating their report without assistance.
 
-**The piece I am least sure works for a real person, and how I will know by Lab 8:** Whether students remember their usernames and can retrieve previous reports independently. I will observe one eligible student who has previously submitted a genuine report. My success criterion is 1/1 participants logging back in and locating their report without assistance. If no genuine report is available, I will record insufficient evidence.
+If no genuine report is available, I will record insufficient evidence.
 
-**One thing I did that was not my assigned story:** I noticed unnecessary automatic analytics collection during production testing and reduced it to better protect student privacy.
+This individual observation complements the team's frozen field-week prediction of at least three eligible independent reporting-form users and two distinct genuine successful reports by Lab 8.
+
+**One thing I did that was not my assigned story:**
+
+I noticed unnecessary automatic analytics collection during production testing and reduced it to better protect student privacy.
 
 Evidence: [Privacy improvement commit](https://github.com/NitaJ5/Laundry/commit/ea9d662b6873a22c10a1c5113252e75c7ee47400).
-
-
 
 ## 2. Pattern journal, Weeks 5 to 7
 
@@ -57,6 +94,7 @@ These entries were written retrospectively on 29 November 2026, using my previou
 I helped define our North Star as successfully submitted laundry equipment-problem reports per week per user, prioritizing completed reporting activity over website visits or form openings. This allowed me to distinguish actual reporting value from simple engagement. Beyond selecting the metric, I documented its corresponding analytics event schema so that we would know exactly what needed to be measured. My shortcut was to focus the initial prototype on one measurable reporting interaction rather than attempting to build a complete laundry management system.
 
 Evidence:
+
 - [North Star metric decision](https://github.com/Avto30/pdfse-f26-gan/commit/a40c4e08f6889218664ac1a9efb6f755e3a9d9b8)
 - [North Star analytics event schema](https://github.com/Avto30/pdfse-f26-gan/commit/3af9e03478ffd7bb8d8580ff9eaf271227a3bae0)
 
@@ -65,24 +103,39 @@ Evidence:
 I created the first clickable prototype using Lovable, focusing on the journey from opening the reporting interface to receiving submission confirmation. I refined the interface by adding building selection, clearer machine identifiers and custom problem descriptions. Beyond creating the prototype, I helped define the MVP boundary and organize the Sprint 1 development plan. My shortcut was to use simulated machine identifiers and a clickable prototype to check the reporting interaction before implementing the full production system. These internal checks helped refine the interface but did not replace formal independent usability testing.
 
 Evidence:
+
 - [Prototype creation and improvements](https://github.com/Avto30/pdfse-f26-gan/commit/86bef8fd8dbfeb8ef88ef94ffa9631b7f07f44d0)
 - [MVP boundary](https://github.com/Avto30/pdfse-f26-gan/commit/27b12bc6d40b41a392a8fe973b79a0b5a2d7b40c)
 - [Sprint 1 plan](https://github.com/Avto30/pdfse-f26-gan/commit/c931c12293ab1df7923ef78c15e617226fa759e7)
 
 ### Week 7 · Ship to learn
 
-I integrated PostHog into our production application and implemented the successful-submission, username-login and reporting-form opening events. Production testing revealed that saving a report successfully did not necessarily mean its analytics event had arrived, which made reconciliation against Supabase necessary. Beyond my assigned stories, I reduced unnecessary automatic analytics collection, fixed a production crash and independently reviewed my teammates' S4–S6 implementations. My shortcut was to use an internal test account and PostHog Activity for immediate controlled verification instead of waiting for the completed dashboard. On 29 November, I verified statistics-opening event counts of 4, 5, 5 and 6 and independently confirmed that one submitted report matched one saved Supabase record.
+I integrated PostHog into our production application and implemented the successful-submission, username-login and reporting-form opening events.
+
+Production testing revealed that saving a report successfully did not necessarily mean its analytics event had arrived, which made reconciliation against Supabase necessary.
+
+Beyond my assigned stories, I reduced unnecessary automatic analytics collection, fixed a production crash and independently reviewed my teammates' S4–S6 implementations.
+
+My shortcut was to use an internal test account and PostHog Activity for immediate controlled verification instead of waiting for the completed dashboard.
+
+On 29 November, I verified statistics-opening event counts of 4, 5, 5 and 6 and independently confirmed that one submitted report matched one saved Supabase record.
+
+I also contributed to the final reporting funnel configuration and production verification. The team subsequently completed the analytics configuration, included the application source in the official team repository and closed S6.
+
+The technical results provide a basis for measuring independent student behavior during field week, but they do not yet establish adoption or retention.
 
 Evidence:
+
 - S1–S3, privacy improvement and production bug-fix commits in Section 1.
 - [S4 independent review](https://github.com/Avto30/pdfse-f26-gan/issues/4#issuecomment-7244771129)
 - [S5 independent review](https://github.com/Avto30/pdfse-f26-gan/issues/5#issuecomment-7245177844)
 - [S6 independent review and reconciliation](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134)
-
-
-
+- [Final analytics documentation](../../03-build/analytics/event-schema.md)
+- [Sprint 2 plan](../../03-build/sprints/sprint-2.md)
 
 ## 3. My DECISIONS.md lines
+
+The following entries reproduce the team's decisions that I contributed to. Earlier entries preserve the historical project status, while later decisions document subsequent progress.
 
 ### Decision 8
 
@@ -144,13 +197,106 @@ Evidence: I independently reviewed GP's implementations and documented the mobil
 
 Evidence: I implemented the explicit-login event, and [GP's independent S2 review](https://github.com/Avto30/pdfse-f26-gan/issues/2#issuecomment-7245321526) confirmed the expected production behavior.
 
+### Decision 18
+
+> 18. Wk7 · Completed the final production analytics configuration and independent S6 verification. NJ verified statistics-opening behavior on a phone and reconciled one successful production report against one matching Supabase record. AG and NJ completed the five-event journey funnel, verified the Asia/Tbilisi timezone and Monday–Sunday weekly boundaries, and configured exclusions for all four known internal test accounts. The public dashboard displays aggregate results, while the exact per-user North Star analysis is maintained privately. The original reconciliation discrepancy remains documented. S6 closure remains pending resolution of the separate application repository requirement. · evidence: 03-build/analytics/event-schema.md; https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134; https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ · owner: AG/NJ
+
+Evidence: I independently verified the statistics-opening event and completed an additional production reconciliation. I also contributed to the final reporting funnel configuration.
+
+### Decision 19
+
+> 19. Wk7 · Confirmed and froze the field-week prediction on 29 November 2026: by Lab 8, at least three eligible independent participants will open the reporting form and at least two distinct genuine equipment-problem reports will be successfully submitted. We are wrong if none of the recruited participants submits a genuine report, and the full prediction is unmet if either target is missed. GP is responsible for Log-02, NJ for Log-05, and AG for Log-06. Participant contact is planned for 30 November 2026. Each teammate confirmed four hours of remaining availability on that date. The mid-week analytics review is provisionally scheduled for 2 December, subject to the Lab 8 schedule. Internal technical activity will not count as independent student adoption. · evidence: 03-build/sprints/sprint-2.md; 03-build/analytics/event-schema.md · owner: AG/NJ/GP
+
+Evidence: I agreed to the team prediction, confirmed four hours of availability on 30 November and accepted responsibility for contacting Log-05.
+
+### Decision 20
+
+> 20. Wk7 · Resolved the application code-location requirement on 29 November 2026 by including the application source under app/ in the official team repository. The copied source corresponds to original application commit 639dc7df70b26c8b20fae0f25a36df4473e2791a. Application files were compared against the original repository, environment files were intentionally excluded, and hidden configuration files were restored. The existing Vercel deployment remains unchanged. Future application changes must be synchronized with the team repository. Following independent NJ verification, all twelve S6 acceptance criteria were completed, Issue #6 was closed, and S6 was moved to Done. The source snapshot does not retroactively establish daily merges into the official team repository. · evidence: README.md; app/; https://github.com/Avto30/pdfse-f26-gan/issues/6; https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531 · owner: AG/NJ
+
+Evidence: My independent S6 review supported the final acceptance-criteria verification. The team included the application source in the official repository while preserving the original development history and existing Vercel deployment.
 
 ## 4. My person this week
 
-**The field-week person I am responsible for:** Log-05 — Building G resident and regular campus laundry user, previously interviewed during our discovery phase. The participant is a university coursemate who is not enrolled in PDFSE. Eligibility and availability were confirmed on 29 November 2026.
+**The field-week person I am responsible for:** Log-05 — Building G resident and regular campus laundry user, previously interviewed during our discovery phase.
 
-**How and when the link reaches them:** I plan to send the production link through a private direct message on 29 November 2026, after the team confirms and freezes its field-week prediction.
+The participant is a university coursemate who is not enrolled in PDFSE. Eligibility and availability were confirmed on 29 November 2026.
 
-Participation will be voluntary. I will record whether the participant opens the website and independently uses it when experiencing a genuine laundry equipment problem.
+**How and when the link reaches them:** I plan to send the production link through a private direct message on 30 November 2026, in accordance with the confirmed Sprint 2 plan.
 
-Evidence: [Discovery Interview 05](../../01-discovery/interview-logs/real/05-student-campus.md) and [Sprint 2 participant assignment](../../03-build/sprints/sprint-2.md).
+**Production link:** https://laundrykiu.vercel.app
+
+**What I will tell them:**
+
+We are testing a student laundry-problem reporting website for our university project. If you experience a genuine washing-machine or dryer problem, you can use the website to report it.
+
+Participation is voluntary. Submitting a report does not guarantee maintenance or repair.
+
+The application records completed reports and pseudonymous usage events, while the public analytics dashboard displays aggregate results.
+
+I will record whether the participant opens the website and independently uses it when experiencing a genuine laundry equipment problem.
+
+I will not ask the participant to submit an invented report.
+
+**Current status:** Participant selected, eligibility and availability confirmed, and planned contact date agreed. Actual link delivery, opening and independent reporting activity have not yet been verified.
+
+**My additional field-week responsibilities:**
+
+- Support database verification and reconciliation of genuine student reports.
+- Observe whether an eligible participant who previously submitted a genuine report can log back in and locate their reporting history independently.
+- Record insufficient evidence if the necessary genuine reporting activity does not occur.
+- Support the evaluation of the team's frozen field-week prediction.
+
+Evidence:
+
+- [Discovery Interview 05](../../01-discovery/interview-logs/real/05-student-campus.md)
+- [Sprint 2 participant assignment](../../03-build/sprints/sprint-2.md)
+
+## Remaining work and limitations
+
+### Completed work
+
+- [x] Create and refine the original clickable prototype.
+- [x] Contribute to the North Star metric and event schema.
+- [x] Contribute to the MVP boundary and Sprint 1 plan.
+- [x] Integrate the PostHog SDK.
+- [x] Implement S1 successful-submission analytics.
+- [x] Implement S2 username-login analytics.
+- [x] Implement S3 reporting-form opening analytics.
+- [x] Reduce unnecessary automatic analytics collection.
+- [x] Fix the identified production page crash.
+- [x] Complete independent S4 verification.
+- [x] Complete independent S5 verification.
+- [x] Complete independent S6 verification.
+- [x] Reconcile one additional production report against Supabase and PostHog.
+- [x] Contribute to final reporting funnel configuration.
+- [x] Confirm field-week availability and participant assignment.
+- [x] Agree to the frozen team prediction.
+- [x] Submit the individual HW2 Google form.
+
+### Outstanding work
+
+- [ ] Send the production link to Log-05.
+- [ ] Record actual link delivery and opening.
+- [ ] Observe genuine independent student usage.
+- [ ] Support reconciliation of genuine successful reports.
+- [ ] Evaluate independent reporting-history retrieval when sufficient evidence exists.
+- [ ] Support the mid-week analytics review.
+- [ ] Evaluate the frozen team prediction by Lab 8.
+
+### Limitations
+
+Standalone issue-level reviewer documentation for S1 and S3 remains outstanding.
+
+Successful custom-description submission was not independently tested during the S5 review.
+
+Username-only login does not securely verify student identity.
+
+The application source included in the official team repository was compared against the original repository but was not independently rebuilt. The original development history remains in the separate application repository.
+
+Including the source snapshot does not retroactively establish daily merges into the official team repository.
+
+Technical verification does not establish independent student adoption, usability or retention.
+
+Formal usability testing and additional discovery interviews remain separate outstanding course deliverables.
+
+*Last updated: 29 November 2026.*
