@@ -197,3 +197,54 @@ The MVP boundary is Decision 11. Add Decision 12 to record the prototype track:
 `Wk6 · Prototype track: B — published Lovable clickable prototype exists, but fewer than three independent usability sessions are documented; preserve the frozen Dryer D2 test and document at least three real sessions before Week 7 · evidence: 02-design/prototype-plan.md, 02-design/user-testing/test-plan.md, 03-build/sprints/sprint-1.md · owner: AG/NJ/GP`
 
 **Planning integrity:** Assignments are agreed drafting intentions based on current team information, not claims that any unfinished event has been built. Fill actual hours and outcomes only from the team's real work.
+
+
+## Sprint 1 execution update — 29 November 2026
+
+### GP implementation and independent verification
+
+| Story | Implementation owner | Independent reviewer | Execution status | Evidence |
+|---|---|---|---|---|
+| S2 — Username login | NJ | GP | Completed and independently verified | [Issue #2](https://github.com/Avto30/pdfse-f26-gan/issues/2) |
+| S4 — Machine selection | GP | NJ | Completed, deployed and independently verified | [Commit 52092e3](https://github.com/NitaJ5/Laundry/commit/52092e3ce5b7d57da1dfd08b22c49a03b592282d), [Issue #4](https://github.com/Avto30/pdfse-f26-gan/issues/4) |
+| S5 — Problem selection | GP | NJ | Completed, deployed and independently verified | [Commit 639dc7d](https://github.com/NitaJ5/Laundry/commit/639dc7df70b26c8b20fae0f25a36df4473e2791a), [Issue #5](https://github.com/Avto30/pdfse-f26-gan/issues/5) |
+
+### S4 implementation outcome
+
+GP implemented student_selected_laundry_machine with participant_id, building, machine_type and machine_id.
+
+Incomplete and invalid selections are excluded from the event. Unchanged machine selections are guarded against.
+
+TypeScript, production build and all 24 existing automated tests passed. NJ independently reviewed the implementation and verified the deployed event on an iPhone using mobile data.
+
+One unexpected extra event occurred during desktop testing. Two subsequent controlled tests produced exactly one event each. The original cause remains unconfirmed and is documented in Issue #4.
+
+### S5 implementation outcome
+
+GP implemented student_selected_problem_type with participant_id, machine_type and selection_kind.
+
+Both predefined and custom problem selections produced the expected PostHog events. Empty custom descriptions prevented submission. Typing custom descriptions and selecting the already-selected option produced no additional problem-selection events during testing.
+
+Custom problem description text is excluded from the event payload.
+
+TypeScript, production build and all 24 existing automated tests passed. NJ independently reviewed the implementation and verified the deployed event on an iPhone using mobile data.
+
+A minor cosmetic indentation issue remains. A successful custom-description submission was not tested during this session.
+
+### S2 independent review outcome
+
+GP independently tested the production username-login flow on a mobile phone. Successful explicit login generated the expected PostHog event. Session restoration and empty username validation generated no additional successful-login events.
+
+GP reviewed the login callback, input validation and analytics configuration. Mobile interface screenshots were not captured. Server-side login failure handling was reviewed in code rather than tested directly.
+
+### Completion and remaining dependencies
+
+- S2: 7/7 acceptance criteria completed.
+- S4: 10/10 acceptance criteria completed.
+- S5: 9/9 acceptance criteria completed.
+- All three issues are closed and contain independent review evidence.
+- GP's two application implementation commits are deployed to production.
+- The journey funnel still requires confirmation that S4 and S5 have been incorporated.
+- Internal technical testing does not constitute independent student usability or field-week adoption evidence.
+
+The original sprint planning information is retained above. Actual working hours and external participant outcomes must be documented separately using genuine evidence.
