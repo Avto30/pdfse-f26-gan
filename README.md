@@ -15,7 +15,7 @@
 | Live product | [KIU Laundry on Vercel](https://laundrykiu.vercel.app) — Developed, deployed and tested on mobile data |
 | Application source code | [NitaJ5/Laundry](https://github.com/NitaJ5/Laundry) — Separate application repository |
 | North Star metric | Implemented and observed in production; post-fix reconciliation passed with three Supabase reports and three matching PostHog events |
-| Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/79J4Sfi-pUs7j1g6GvNde8U5tx8amg) — Public access verified; full journey funnel pending S4 and S5 |
+| Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) — Public access verified without authentication; full journey funnel configuration pending |
 | Formal usability testing | Pending |
 | 12-month model | Planned for Week 12 |
 | Pitch deck | Planned for Week 13 |
@@ -85,7 +85,7 @@ The metric does not directly measure machine repairs, reduced waiting times, or 
 
 The North Star decision is recorded in [DECISIONS.md](DECISIONS.md) (Decision 10).
 
-The [Analytics Event Schema](03-build/analytics/event-schema.md) defines six events, four of which have been implemented and observed in production.
+The [Analytics Event Schema](03-build/analytics/event-schema.md) defines six events, all of which have been implemented and observed in production.
 
 The North Star event student_submitted_problem_report fires after successful database persistence.
 
@@ -109,7 +109,7 @@ The historical missing event remains documented and was not deleted or backfille
 
 ### Analytics Dashboard
 
-*Public dashboard:* [KIU Laundry — North Star Dashboard](https://eu.posthog.com/shared/79J4Sfi-pUs7j1g6GvNde8U5tx8amg)
+*Public dashboard:* [KIU Laundry — North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ)
 
 The dashboard contains three insights:
 
@@ -119,7 +119,7 @@ The dashboard contains three insights:
 | Journey Funnel — Report Submission | Measures progression through the reporting journey |
 | Weekly Retention — Returning Reporters | Measures whether participants return to submit another report in subsequent weeks |
 
-The journey funnel currently contains username login, reporting form opening, and successful report submission. Machine-selection and problem-selection events will be added after S4 and S5 are implemented.
+The journey funnel currently contains username login, reporting form opening, and successful report submission. Machine-selection and problem-selection events have been implemented and independently verified in production but still need to be incorporated into the dashboard funnel.
 
 The current funnel begins with an explicit username login. Returning participants with an active session may bypass that step.
 
@@ -215,7 +215,7 @@ The application associates reports with persistent participant UUIDs.
 | Reporting statistics | Database-backed participant reporting history and weekly statistics |
 | Analytics | PostHog — production event instrumentation, reporting funnel, weekly trends and retention |
 
-The database-backed reporting system is implemented. Four of the six planned PostHog events have been implemented and observed in production.
+The database-backed reporting system is implemented. All six planned PostHog events have been implemented and observed in production.
 
 ### Functional Verification
 
@@ -270,8 +270,8 @@ The privacy checks apply to newly captured events and do not imply that previous
 - Reports do not automatically create maintenance requests.
 - The system does not provide real-time machine availability.
 - The system does not automatically detect or diagnose machine faults.
-- Machine-selection and problem-selection analytics remain pending.
-- Remaining independent reviews and full journey funnel verification are required.
+- Machine-selection and problem-selection analytics have been implemented and independently verified; dashboard funnel integration remains pending.
+- Independent phone verification of the statistics-opening event and full journey funnel verification remain outstanding.
 - PostHog timezone and weekly grouping boundaries require verification against the North Star definition.
 - Successful technical reconciliation does not establish real student adoption or retention.
 - Real student usability testing is still required.
@@ -307,17 +307,19 @@ All three team members have development responsibilities:
 | Story | Owner | Reviewer | Current status |
 |---|---|---|---|
 | S1 — Successful submission / North Star | NJ | AG | Implemented and independently verified in production against Supabase |
-| S2 — Username login | NJ | GP | Implemented and observed in production; GP review pending |
+| S2 — Username login | NJ | GP | Implemented, deployed and independently verified in production |
 | S3 — Reporting form opening | NJ | AG | Implemented and independently observed in production |
-| S4 — Machine selection | GP | NJ | Implementation and verification pending |
-| S5 — Problem selection | GP | NJ | Implementation and verification pending |
-| S6 — Deployment, statistics event and reconciliation | AG | NJ | Statistics event implemented and independently tested; reconciliation passed; full journey verification and remaining gate documentation pending |
+| S4 — Machine selection | GP | NJ | Implemented, deployed and independently verified in production |
+| S5 — Problem selection | GP | NJ | Implemented, deployed and independently verified in production |
+| S6 — Deployment, statistics event and reconciliation | AG | NJ | Statistics event implemented and observed in production; reconciliation passed; independent phone verification and final dashboard configuration pending |
 
 ### Implementation Evidence
 
 - [S1 — North Star instrumentation](https://github.com/NitaJ5/Laundry/commit/92888833ec5f309a6a9784df2d0fb677b2f69cec)
 - [S2 — Username login analytics](https://github.com/NitaJ5/Laundry/commit/165dcfab72de658f5689ee89fea9f3c43f6f0288)
 - [S3 — Reporting form analytics](https://github.com/NitaJ5/Laundry/commit/1bdc692b2921613e65a740e510c9619e709703b9)
+- [S4 — Machine-selection analytics](https://github.com/NitaJ5/Laundry/commit/52092e3ce5b7d57da1dfd08b22c49a03b592282d)
+- [S5 — Problem-selection analytics](https://github.com/NitaJ5/Laundry/commit/639dc7df70b26c8b20fae0f25a36df4473e2791a)
 - [S6 — Statistics-opening analytics](https://github.com/NitaJ5/Laundry/commit/04fcffe4694f3ab1ea09aa59bfed2ef51e18289d)
 
 Each story must satisfy the Sprint 1 definition of done before being marked fully completed.
@@ -342,9 +344,12 @@ Implementation, deployment, and personal testing do not replace the required ind
 | 4 | PostHog and Supabase counts reconcile | Post-fix window matched 3 vs. 3; original mismatch documented |
 | 5 | Public analytics dashboard exists and is linked in README | Dashboard created, public access verified, and link included above |
 
-The full reporting funnel still requires S4 and S5.
+All five technical gate rungs have supporting evidence. Public dashboard accessibility was reverified without authentication on 29 November 2026.
 
-Sprint 2, remaining independent reviews, and the final gate decision must also be documented.
+S4 and S5 are implemented and independently verified. Their integration into the full reporting funnel remains pending.
+
+Sprint 2 planning and the technical gate decision are documented. Participant recruitment, prediction confirmation, remaining independent verification and final dashboard configuration must still be completed.
+
 
 The technical gate evidence does not establish independent student adoption or successful field testing.
 
@@ -361,10 +366,10 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 - *Official course deliverables:* https://github.com/Avto30/pdfse-f26-gan
 - *Independent application source code:* https://github.com/NitaJ5/Laundry
 - *Live product:* https://laundrykiu.vercel.app
-- *Public analytics dashboard:* https://eu.posthog.com/shared/79J4Sfi-pUs7j1g6GvNde8U5tx8amg
+- *Public analytics dashboard:* https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ
 - *Original clickable prototype:* https://kiulaundryproblemreportingprototype.lovable.app
 - *Course repository:* https://github.com/ZA-KIU-Classroom/PDFSE-F26
 
-The team's immediate priorities are completing the remaining analytics events, independent teammate reviews, Sprint 2 planning, individual Homework 2 submissions, and outstanding course deliverables.
+The team's immediate priorities are finalizing the analytics dashboard, completing the remaining independent verification, confirming Sprint 2 working hours and predictions, conducting field-week participant testing, submitting individual Homework 2 files, and resolving outstanding course deliverables.
 
 Formal usability testing and field-week participant research remain necessary before drawing conclusions about student adoption.
