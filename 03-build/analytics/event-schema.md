@@ -261,3 +261,4 @@ S5 retains a minor cosmetic indentation issue. Successful custom-description sub
 S2 server-side login failure handling was reviewed in code rather than tested directly.
 
 All testing described here used internal test activity and must not be counted as independent student adoption evidence.
+
