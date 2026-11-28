@@ -6,42 +6,63 @@
 
 *Production URL:* https://laundrykiu.vercel.app
 
-*Analytics dashboard:* https://eu.posthog.com/shared/79J4Sfi-pUs7j1g6GvNde8U5tx8amg
+*Analytics dashboard:* https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ
 
 *Sprint period:* Lab 7 to Lab 8
 
-*Planning status:* Initial draft, 28 November 2026. Participant availability, team working hours and predictions require confirmation before field testing begins.
+*Planning status:* Updated on 29 November 2026. Production analytics implementation and technical verification are completed. Team availability, participant selection, planned contact dates and the field-week prediction have been agreed. Actual link delivery, independent usage and remaining course requirements are pending.
 
 ## Sprint 1 review
 
 | Story | Owner | Done by our definition? | If not: which clause is missing, and what happened |
 |---|---|---|---|
-| S1 — Successful submission / North Star | NJ | Yes, for the observed production journey | AG completed the reporting journey on a phone using mobile data. The report was saved and its identifiers matched the PostHog event. Additional negative-path verification remains advisable. |
-| S2 — Username login | NJ | No | Implementation and production event capture confirmed. Independent GP phone review remains pending. |
-| S3 — Reporting form opening | NJ | Yes | AG independently opened the reporting form on the production phone site and the event was observed in PostHog. |
-| S4 — Machine selection | GP | No | Implementation, deployment and independent NJ phone verification remain pending. |
-| S5 — Problem selection | GP | No | Implementation, deployment and independent NJ phone verification remain pending. |
-| S6 — Deployment, statistics event and reconciliation | AG | No | Statistics event implemented and independently tested. Reconciliation passed and the dashboard is publicly accessible. Full journey instrumentation, required phone verification and resolution of the course code-location requirement remain pending. |
+| S1 — Successful submission / North Star | NJ | Yes, for the tested production journey | AG independently completed the reporting journey on a phone using mobile data. The saved report matched the PostHog event. Additional negative-path verification remains advisable. |
+| S2 — Username login | NJ | Yes | GP independently verified explicit username login and its analytics event. Server-side failure handling was reviewed in code. |
+| S3 — Reporting form opening | NJ | Yes | AG independently verified the form-opening event on the production phone site. |
+| S4 — Machine selection | GP | Yes | NJ independently verified production event capture and required properties. One unexpected extra desktop event was not reproduced during subsequent controlled testing. |
+| S5 — Problem selection | GP | Yes | NJ independently verified predefined and custom problem-selection events. A minor cosmetic issue remains. Successful custom-description submission was not tested during the review. |
+| S6 — Deployment, statistics event and reconciliation | AG | Technical verification completed; final closure pending | NJ independently verified the statistics event on a phone and reconciled one successful submission against Supabase. The five-event funnel, timezone, internal test filtering and public dashboard have been verified. The separate application repository requirement remains unresolved. |
 
 ### Implementation evidence
 
 - [S1 — North Star event](https://github.com/NitaJ5/Laundry/commit/92888833ec5f309a6a9784df2d0fb677b2f69cec)
 - [S2 — Username login](https://github.com/NitaJ5/Laundry/commit/165dcfab72de658f5689ee89fea9f3c43f6f0288)
 - [S3 — Reporting form opening](https://github.com/NitaJ5/Laundry/commit/1bdc692b2921613e65a740e510c9619e709703b9)
+- [S4 — Machine selection](https://github.com/NitaJ5/Laundry/commit/52092e3ce5b7d57da1dfd08b22c49a03b592282d)
+- [S5 — Problem selection](https://github.com/NitaJ5/Laundry/commit/639dc7df70b26c8b20fae0f25a36df4473e2791a)
 - [S6 — Statistics opening](https://github.com/NitaJ5/Laundry/commit/04fcffe4694f3ab1ea09aa59bfed2ef51e18289d)
 - [Analytics verification and reconciliation](../analytics/event-schema.md)
 
-*Slip rule:* Sprint 1 instrumentation was not fully completed by the intended checkpoint. The existing functional reporting journey was preserved, and the North Star event and database reconciliation were prioritized. S4, S5 and the remaining independent reviews are carried forward until completed. No unfinished journey event has been removed from the required scope.
+### Independent review evidence
+
+- [S2 — GP review](https://github.com/Avto30/pdfse-f26-gan/issues/2#issuecomment-7245321526)
+- [S4 — NJ review](https://github.com/Avto30/pdfse-f26-gan/issues/4#issuecomment-7244771129)
+- [S5 — NJ review](https://github.com/Avto30/pdfse-f26-gan/issues/5#issuecomment-7245177844)
+- [S6 — NJ review](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134)
+
+AG's independent S1 and S3 reviews are documented in the existing sprint and analytics documentation. Separate issue-level reviewer comments remain to be documented.
+
+### Slip rule
+
+Sprint 1 instrumentation was not fully completed by the intended checkpoint. The existing functional reporting journey was preserved, and the North Star event and database reconciliation were prioritized.
+
+The remaining instrumentation and independent technical reviews were carried forward and completed by 29 November 2026.
+
+No required journey event was removed from the scope.
+
+The remaining course repository requirement and documentation tasks must be resolved before declaring all Sprint 1 work complete.
+
+No new application functionality will be prioritized before collecting genuine field-week evidence unless a defect prevents the reporting journey from working.
 
 ## The gate
 
 | Rung | Reached? | Evidence: a link or a number | If not: owner, and by when |
 |---|---|---|---|
-| 1 — Production URL loads on a phone | Yes | AG opened https://laundrykiu.vercel.app using LTE | — |
-| 2 — Journey completes there | Yes | AG completed login, machine selection, problem selection and successful report submission | — |
-| 3 — North Star event in Activity, from production | Yes | student_submitted_problem_report observed with all required properties | — |
-| 4 — Counts reconcile | Yes | PostHog 3 = Supabase 3 in the post-fix window | — |
-| 5 — Dashboard, linked in README | Yes | [Public dashboard](https://eu.posthog.com/shared/79J4Sfi-pUs7j1g6GvNde8U5tx8amg) and [README](../../README.md) | — |
+| 1 — Production URL loads on a phone | Yes | AG opened the production website using LTE. NJ subsequently verified it on an iPhone using Mobile Safari and mobile data. | — |
+| 2 — Journey completes there | Yes | AG and NJ independently completed controlled production reporting journeys. | — |
+| 3 — North Star event in Activity, from production | Yes | student_submitted_problem_report observed with the expected properties. | — |
+| 4 — Counts reconcile | Yes | AG post-fix reconciliation: PostHog 3 = Supabase 3. Additional NJ reconciliation: PostHog 1 = Supabase 1. | — |
+| 5 — Dashboard, linked in README | Yes | [Public dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) and [README](../../README.md). Public access verified without authentication. | — |
 
 ### Reconciliation evidence
 
@@ -49,168 +70,375 @@ The original reconciliation window on 27 November 2026, 20:40–21:35 UTC, retur
 
 After correcting the PostHog project token configuration, a separate post-fix window of 20:50–21:50 UTC returned three Supabase reports and three matching PostHog events.
 
-The original discrepancy remains documented.
+The original missing event was not fabricated, deleted or backfilled. The discrepancy remains documented.
+
+On 29 November 2026, NJ independently submitted one controlled production report and verified one corresponding Supabase record and one PostHog event.
+
+The report ID, participant ID and submission timestamp matched across both systems.
+
+| Verification | Supabase | PostHog | Result |
+|---|---:|---:|---|
+| Original reconciliation | 4 | 3 | Discrepancy identified |
+| Post-fix reconciliation | 3 | 3 | Passed |
+| Additional independent NJ reconciliation | 1 | 1 | Passed |
 
 - [Saved reconciliation insight](https://eu.posthog.com/project/371831/insights/nCZCXBjm)
 - [Event schema and reconciliation documentation](../analytics/event-schema.md)
+- [Independent NJ verification](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134)
 
-The five technical gate rungs have supporting evidence. However, passing the technical gate does not mean all Sprint 1 stories, Lab 7 deliverables or independent usability tests have been completed.
+All five technical shipping-gate rungs have supporting evidence.
+
+Passing the technical gate does not establish independent student adoption, complete all course deliverables or replace formal prototype usability testing.
+
+### Final analytics configuration
+
+Verified on 29 November 2026:
+
+- All six planned analytics events are implemented and observed in production.
+- The complete five-event reporting funnel is configured.
+- The funnel uses unique users, sequential event ordering and a 14-day conversion window.
+- The project timezone is Asia/Tbilisi.
+- Weekly boundaries run from Monday to Sunday.
+- All four known internal test accounts have explicit exclusion rules.
+- Filtering verification returned four submission events with filtering disabled and zero with filtering enabled.
+- The public dashboard displays aggregate North Star, funnel and retention insights.
+- Participant-level North Star analysis is maintained in a separate private insight.
+- Public dashboard access was verified in an Incognito browser window without authentication.
+- No individual participant identifiers were displayed on the public dashboard.
+
+The North Star remains:
+
+Successfully submitted laundry equipment-problem reports per week per user.
+
+Distinct report IDs are counted to avoid counting repeated event delivery as additional successful reports.
+
+The public dashboard shows aggregate weekly successful report counts. The private insight provides the participant-level breakdown required by the exact North Star definition.
+
+No qualifying independent student activity was visible during the final dashboard verification.
+
 
 ## Real hours before Lab 8
 
-The following allocations are proposed and must be confirmed by each teammate against their actual availability.
+The team confirmed the following remaining availability on 29 November 2026.
 
-| Initials | Hours free (proposed) | When, specifically |
+| Initials | Hours free | When, specifically |
 |---|---:|---|
-| NJ | 3 h | Actual working window to be confirmed |
-| GP | 5 h | Actual working window to be confirmed |
-| AG | 4 h | Actual working window to be confirmed |
-| *Total* | *12 h* | Pending team confirmation |
+| NJ | 4 h | Monday, 30 November 2026 |
+| GP | 4 h | Monday, 30 November 2026 |
+| AG | 4 h | Monday, 30 November 2026 |
+| **Total** | **12 h** | **Confirmed** |
+
+The team will work collaboratively on field-week preparation, participant recruitment, analytics monitoring and remaining course documentation.
+
+These hours represent planned availability, not hours already worked.
+
 
 ## Stories this week
 
-The priority is to complete the remaining Sprint 1 instrumentation and independent reviews before adding new functionality.
+The initial Sprint 2 plan carried forward unfinished Sprint 1 analytics work.
 
-### S4 — Machine-selection analytics · owner GP · reviewer NJ · 1.5 h
+The technical implementation and review portions have now been completed. The remaining priority is genuine field-week usage, evidence collection and outstanding course documentation.
+
+### S4 — Machine-selection analytics · owner GP · reviewer NJ · original estimate 1.5 h
 
 *As* a KIU dormitory resident, *I* select the affected machine *so that* my report identifies the correct equipment.
 
 *Acceptance criteria:*
 
-- Selecting a valid machine generates student_selected_laundry_machine.
-- The event includes participant_id, building, machine_type and machine_id.
-- Empty or invalid machine selections do not generate a valid selection event.
-- NJ independently verifies the event on the production phone site.
+- [x] Selecting a valid machine generates student_selected_laundry_machine.
+- [x] The event includes participant_id, building, machine_type and machine_id.
+- [x] Empty or invalid machine selections do not generate a valid selection event in the controlled tests.
+- [x] NJ independently verifies the event on the production phone site.
 
-### S5 — Problem-selection analytics · owner GP · reviewer NJ · 2 h
+*Status:* Completed.
+
+*Evidence:* [Issue #4](https://github.com/Avto30/pdfse-f26-gan/issues/4).
+
+*Known limitation:* One unexpected extra desktop event occurred and was not reproduced during subsequent controlled testing.
+
+### S5 — Problem-selection analytics · owner GP · reviewer NJ · original estimate 2 h
 
 *As* a KIU dormitory resident, *I* select or describe the experienced problem *so that* my report explains what happened.
 
 *Acceptance criteria:*
 
-- Selecting a predefined problem generates student_selected_problem_type with selection_kind: predefined.
-- Selecting the custom problem option generates the same event with selection_kind: custom.
-- The event includes participant_id and machine_type.
-- Custom problem descriptions are not sent to PostHog.
-- NJ independently verifies both selection types on the production phone site.
+- [x] Selecting a predefined problem generates student_selected_problem_type with selection_kind: predefined.
+- [x] Selecting the custom problem option generates the same event with selection_kind: custom.
+- [x] The event includes participant_id and machine_type.
+- [x] Custom problem descriptions are not sent to PostHog.
+- [x] NJ independently verifies both selection types on the production phone site.
 
-### S2 — Complete independent login review · owner NJ · reviewer GP · 0.5 h
+*Status:* Completed.
 
-*Acceptance criteria:*
+*Evidence:* [Issue #5](https://github.com/Avto30/pdfse-f26-gan/issues/5).
 
-- GP completes an explicit username login on the production phone site.
-- The corresponding student_completed_username_login event is observed in PostHog.
-- The event contains the expected participant identifier and login_success: true.
-- Restoring an existing session does not generate an unnecessary login event.
+*Known limitations:* A minor cosmetic indentation issue remains. Successful custom-description submission was not tested during the independent review.
 
-### S6 — Complete dashboard and production verification · owner AG · reviewer NJ · 2 h
+### S2 — Complete independent login review · owner NJ · reviewer GP · original estimate 0.5 h
 
 *Acceptance criteria:*
 
-- Complete the remaining phone-based statistics-event verification.
-- Add S4 and S5 to the journey funnel after their implementation.
-- Verify all five journey events in the correct order.
-- Confirm the public dashboard remains accessible without authentication.
-- Exclude all teammate test participants from student adoption analytics.
-- Verify the project timezone and weekly grouping boundaries against the Asia/Tbilisi ISO-week metric definition.
-- Update the event schema and README with verified results.
-- Record the status of the course application code-location requirement.
+- [x] GP completes an explicit username login on the production phone site.
+- [x] The corresponding student_completed_username_login event is observed in PostHog.
+- [x] The event contains the expected participant identifier and login_success: true.
+- [x] Restoring an existing session does not generate an unnecessary login event.
 
-### Proposed sprint allocation
+*Status:* Completed.
 
-| Work | Hours |
+*Evidence:* [Issue #2](https://github.com/Avto30/pdfse-f26-gan/issues/2).
+
+*Known limitation:* Server-side login failure handling was reviewed in code rather than directly tested.
+
+### S6 — Complete dashboard and production verification · owner AG · reviewer NJ · original estimate 2 h
+
+*Acceptance criteria:*
+
+- [x] Complete the phone-based statistics-event verification.
+- [x] Add S4 and S5 to the journey funnel.
+- [x] Verify all five configured journey events in the correct order.
+- [x] Confirm public dashboard access without authentication.
+- [x] Configure exclusions for all four known internal test accounts.
+- [x] Verify the project timezone and weekly grouping boundaries.
+- [x] Update the event schema with verified results.
+- [x] Maintain a working public dashboard link in the README.
+- [x] Capture final public dashboard verification evidence.
+- [ ] Complete the final GitHub project board and issue updates.
+- [ ] Resolve the course application code-location requirement.
+
+*Status:* Technical verification completed. Final issue closure remains pending.
+
+*Evidence:* [Issue #6](https://github.com/Avto30/pdfse-f26-gan/issues/6) and [event schema](../analytics/event-schema.md).
+
+### Remaining field-week work
+
+| Task | Owner | Reviewer or supporting teammate | Status |
+|---|---|---|---|
+| Confirm Log-02 and arrange contact | GP | Team | Selected; contact planned for 30 November |
+| Confirm Log-05 and arrange contact | NJ | Team | Selected; contact planned for 30 November |
+| Confirm Log-06 and arrange contact | AG | Team | Confirmed; contact planned for 30 November |
+| Confirm actual remaining working hours | Team | Team | Confirmed: 4 h each on 30 November |
+| Agree and freeze the prediction | Team | Team | Frozen on 29 November 2026 |
+| Send production links after prediction confirmation | NJ / GP / AG | Team | Pending verification |
+| Monitor genuine usage | AG | NJ / GP | Pending |
+| Conduct the mid-week analytics review | AG | NJ / GP | Planned for 2 December, subject to Lab 8 timing |
+| Reconcile genuine successful reports against Supabase | AG | NJ | Pending |
+| Complete remaining documentation and course requirements | Team | Team | In progress |
+
+### Original proposed sprint allocation
+
+| Work | Originally estimated hours |
 |---|---:|
 | Remaining stories and implementation verification | 6 h |
 | Additional independent teammate reviews | 1.5 h |
 | Participant recruitment, field-week monitoring and documentation | 4.5 h |
 | *Total* | *12 h* |
 
-These allocations are estimates rather than hours already worked.
+These figures represent the initial planning estimates, not recorded hours worked.
+
+The confirmed remaining availability is 12 person-hours on 30 November (4 hours per teammate). This time is reserved for participant contact, field-week preparation and outstanding documentation. The original implementation estimates above are historical, not additional remaining hours. The time needed for the later analytics review is not included in the confirmed 30 November allocation.
 
 No new application feature is proposed before observing actual student behavior.
 
+
 ## Field week: who uses it
 
-The following candidates come from our existing discovery interviews and prototype testing plan.
+Participants are selected from existing discovery interviews. Each must be a KIU dormitory resident who uses shared laundry facilities and is not enrolled in the PDFSE course. Participation is voluntary. Only participant codes and roles are used in the public field-week documentation.
 
-Each participant must be a KIU dormitory resident who uses shared laundry facilities and is not enrolled in our PDFSE course.
-
-Eligibility, availability and invitations must be confirmed before treating any candidate as a recruited field-week participant.
-
-| Code name and role | Log or session they come from | How the link reaches them | Sent by, and by when | Opened? |
+| Code name and role | Log or session they come from | How the link reaches them | Planned sender and date | Opened? |
 |---|---|---|---|---|
-| Log-02 — KIU dormitory resident and shared laundry user | Discovery Interview 02 | Private direct message | GP; before field testing begins | Not yet verified |
-| Log-05 — KIU dormitory resident and shared laundry user | Discovery Interview 05 | Private direct message | NJ; before field testing begins | Not yet verified |
-| Log-06 — KIU dormitory resident and shared laundry user | Discovery Interview 06 | Private direct message | AG; before field testing begins | Not yet verified |
+| Log-02 — KIU dormitory resident and shared laundry user | Discovery Interview 02 | Private direct message | GP — 30 November 2026 | Not yet verified |
+| Log-05 — KIU dormitory resident and shared laundry user | Discovery Interview 05 | Private direct message | NJ — 30 November 2026 | Not yet verified |
+| Log-06 — KIU dormitory resident and shared laundry user | Discovery Interview 06 | Private direct message | AG — 30 November 2026 | Not yet verified |
 
-Additional eligible participants may be recruited, up to five in total.
+All three participants have been selected, and the team agreed on 29 November 2026 to contact them on 30 November 2026. Actual link delivery and opening will be recorded separately. Additional eligible participants may be recruited, up to five in total.
 
-Only code names and participant roles will appear in the public repository.
 
 ### What we tell them
 
-"We are testing a student laundry-problem reporting website for our university project: https://laundrykiu.vercel.app. If you experience a washing-machine or dryer problem, you can use it to report what happened; we count completed reports and anonymous-to-the-public usage events, and reporting does not guarantee maintenance or repair."
+"We are testing a student laundry-problem reporting website for our university project: https://laundrykiu.vercel.app.
 
-Participation is voluntary. Participants should not submit invented equipment problems merely to increase our metric.
+If you experience a washing-machine or dryer problem, you can use it to report what happened.
+
+We record completed reports and pseudonymous usage events to understand how the website is used. The public dashboard does not display individual participant identifiers.
+
+Reporting does not guarantee maintenance or repair, and participation is voluntary."
+
+Participants should not submit invented equipment problems merely to increase our metric.
 
 ### Field-week responsibilities
 
 - GP contacts Log-02.
 - NJ contacts Log-05.
 - AG contacts Log-06.
-- Each teammate records whether their participant received and opened the production link.
-- Actual reporting behavior is monitored through PostHog and reconciled against Supabase.
-- Internal teammate activity is excluded from field-week adoption analysis.
+- Each teammate confirms that their participant meets the eligibility requirements.
+- Each teammate records the actual contact date and whether the participant opened the production link.
+- AG monitors field-week analytics through PostHog.
+- NJ assists with database verification and reconciliation.
+- GP helps investigate reporting-journey issues if genuine participant evidence identifies a problem.
+- All internal teammate activity is excluded from field-week adoption analysis.
+- Additional internal test accounts must be excluded before interpreting field-week results.
 
 The field-week experiment is separate from the frozen prototype usability test.
 
+Internal technical tests must not be counted as independent student usage.
+
+
 ## Prediction
 
-The following is a proposed prediction. The team must confirm it and record the actual confirmation date before sending the field-week links or observing participant results.
+*Status:* Confirmed and frozen on 29 November 2026.
 
-*By Lab 8:* At least two distinct student_submitted_problem_report events from eligible independent participants, and at least three independent participants generating student_opened_problem_form.
+*By Lab 8:* At least two distinct successful equipment-problem reports from eligible independent participants and at least three independent participants generating student_opened_problem_form.
 
-*We are wrong if:* None of the recruited independent participants successfully submits a report by Lab 8.
+Successful reports will be counted using distinct report IDs.
 
-Students may not encounter equipment problems during the observation period. A low report count alone does not establish that the interface is unusable.
+*We are wrong if:* None of the recruited independent participants successfully submits a genuine equipment-problem report by Lab 8.
 
-*Mid-week look:* AG opens the dashboard midway between the start of field testing and Lab 8. The exact date is to be confirmed before field testing begins.
+If either target is missed, the full prediction will be considered unmet.
 
-AG records:
+Students may not encounter equipment problems during the observation period. A low report count alone does not establish that the reporting interface is unusable.
 
-- Number of independent participants who opened the reporting form.
+### Prediction confirmation
+
+- Confirmation date: 29 November 2026.
+- Confirmed by: Team GAN (NJ, GP, AG).
+- Field-week start date: 30 November 2026.
+- Field-week end: Lab 8.
+- Prediction status: Frozen.
+
+The prediction must remain unchanged after participant testing begins.
+
+### How we measure the prediction
+
+| Metric | Measurement |
+|---|---|
+| Independent participants opening the reporting form | Distinct eligible participant IDs associated with student_opened_problem_form |
+| Successful reports | Distinct report_id values associated with student_submitted_problem_report |
+| Exact North Star | Distinct successful reports per participant per ISO week |
+| Journey conversion | Sequential five-event PostHog funnel |
+| Returning reporters | Participants submitting successful reports in subsequent weeks |
+
+All metrics exclude known internal test accounts.
+
+The field-week observation period and recruited participant cohort must be distinguished from the dashboard's general date range and broader production traffic.
+
+Supabase remains the authoritative source for successfully saved reports.
+
+## Mid-week look
+
+*Owner:* AG, supported by NJ and GP.
+
+*Scheduled date:* 2 December 2026 (proposed; subject to confirmation of the Lab 8 date).
+
+The review is intended to take place between the start of field testing and Lab 8. If Lab 8 occurs on or before 2 December, AG will arrange an earlier review before the lab.
+
+AG will inspect the dashboard and record:
+
+- Number of eligible participants contacted.
+- Number of eligible participants who opened the production link.
+- Number of distinct independent participants opening the reporting form.
 - Number of distinct successful reports.
-- Where participants stopped in the reporting funnel.
+- Observed journey funnel progression and possible drop-off points.
+- Any discrepancy between PostHog successful-submission events and Supabase reports.
 - One evidence-based action to take, or no change if the evidence is insufficient.
 
 ### Mid-week observation
 
-Pending. No field-week results have been claimed.
+| Observation | Result |
+|---|---|
+| Date and time | Pending |
+| Independent participants contacted | Pending |
+| Participants opening the link | Pending |
+| Independent reporting-form users | Pending |
+| Distinct successful reports | Pending |
+| Reconciliation result | Pending |
+| Observed problem or drop-off | Pending |
+| Decision and supporting evidence | Pending |
 
-The confirmed prediction must remain unchanged after participant testing begins.
+No field-week results have been claimed.
+
+Empty charts before genuine independent usage are not evidence of failed instrumentation or student retention.
+
+Returning authenticated users may bypass the explicit login event. This limitation must be considered when interpreting funnel conversion.
+
+The participant-level North Star insight currently has a breakdown limit of 25. This is sufficient for the proposed field-week cohort but may need adjustment for a larger population.
 
 ## The DECISIONS.md line
 
-The Week 7 technical gate result is recorded in Decision 13 of [DECISIONS.md](../../DECISIONS.md).
+The Week 7 technical gate result is recorded in Decision 13 of [DECISIONS.md](../../DECISIONS.md):
 
-Wk7 · Gate passed: live at https://laundrykiu.vercel.app, north star event firing from production, PostHog 3 = database 3 · evidence: README links, 03-build/analytics/event-schema.md · owner: AG/NJ
+13. Wk7 · Gate passed: live at https://laundrykiu.vercel.app, north star event firing from production, PostHog 3 = database 3 in the post-fix reconciliation window of 27 November 2026, 20:50–21:50 UTC. The original reconciliation returned PostHog 3 versus database 4; the missing event remains documented. AG independently completed the reporting journey on a phone using mobile data. The public analytics dashboard was created, tested without authentication, and linked in the README. · evidence: README.md; 03-build/analytics/event-schema.md; https://eu.posthog.com/project/371831/insights/nCZCXBjm · owner: AG/NJ
 
-Decisions 14 and 15 document analytics privacy configuration, incremental instrumentation and the remaining implementation responsibilities.
+Decision 14 documents analytics privacy configuration.
+
+Decision 15 documents the original incremental instrumentation plan and statistics-opening implementation.
+
+Decision 16 records the completion of S4 and S5.
+
+Decision 17 records the independent S2 login verification.
+
+A subsequent decision must document the final analytics configuration, independent S6 verification and remaining course repository requirement.
+
+The confirmed field-week prediction should also be recorded before independent participant activity is observed.
 
 ## Before Lab 8
 
+### Completed technical work
+
 - [x] Production URL available.
+- [x] Production reporting journey verified on a phone.
 - [x] North Star event observed in production.
+- [x] Original reconciliation discrepancy documented.
 - [x] Post-fix database reconciliation passed.
+- [x] Additional independent NJ reconciliation passed.
 - [x] Public analytics dashboard linked in README.
 - [x] Statistics-opening event implemented.
-- [ ] Complete S4 and S5.
-- [ ] Complete all remaining independent teammate reviews.
-- [ ] Finalize the five-event journey funnel.
-- [ ] Confirm actual working hours and dates.
-- [ ] Confirm field-week participants.
-- [ ] Confirm and freeze the field-week prediction.
+- [x] S4 machine-selection analytics completed.
+- [x] S5 problem-selection analytics completed.
+- [x] Independent S2 login review completed.
+- [x] Independent S6 phone verification completed.
+- [x] All six analytics events observed in production.
+- [x] Five-event journey funnel configured.
+- [x] Asia/Tbilisi timezone verified.
+- [x] Monday–Sunday weekly grouping verified.
+- [x] All four known internal test accounts excluded through configured rules.
+- [x] Internal test-user filtering functionally verified for observed submissions.
+- [x] Public aggregate North Star insight configured.
+- [x] Private participant-level North Star insight configured.
+- [x] Public dashboard verified without authentication.
+- [x] Final dashboard screenshot captured.
+- [x] Event schema updated with final verification evidence.
+
+### Remaining documentation and course requirements
+
+- [ ] Document standalone issue-level S1 and S3 reviewer evidence.
+- [ ] Update DECISIONS.md with final analytics verification.
+- [ ] Update the GitHub project board.
+- [ ] Resolve the separate application repository requirement.
+- [ ] Complete final S6 acceptance-criteria review and issue closure.
+- [ ] Finalize remaining individual Homework 2 documentation.
+
+### Remaining field-week work
+
+- [x] Confirm actual remaining working hours and dates.
+- [x] Select all three field-week participants and agree on contact dates.
+- [x] Confirm and freeze the field-week prediction.
+- [x] Agree on the field-week start date: 30 November 2026.
+- [ ] Confirm the proposed mid-week review date (2 December) against the Lab 8 schedule.
 - [ ] Send production links to eligible participants.
+- [ ] Record actual link delivery and opening.
 - [ ] Complete the mid-week analytics check.
-- [ ] Resolve outstanding course deliverable requirements.
-- [ ] Complete and submit individual Homework 2 files.
+- [ ] Reconcile independent successful reports against Supabase.
+- [ ] Compare actual results against the frozen prediction by Lab 8.
+- [ ] Record an evidence-based decision about the next product iteration.
+
+## Current sprint conclusion
+
+The application is live, the reporting journey has been technically verified, and the planned analytics instrumentation is operational.
+
+The technical shipping gate has passed with supporting evidence.
+
+The next objective is to learn whether eligible independent students voluntarily use the reporting application when they experience genuine laundry equipment problems.
+
+Internal testing does not establish product adoption, conversion or retention.
+
+The team will evaluate these outcomes using genuine field-week activity rather than manufactured reports or retrospective changes to the prediction.
