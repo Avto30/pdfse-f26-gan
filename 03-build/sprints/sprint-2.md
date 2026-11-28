@@ -1,3 +1,4 @@
+
 # Sprint 2: The Field Week
 
 *Project:* KIU Laundry — Campus Laundry Problem Reporting
@@ -10,18 +11,22 @@
 
 *Sprint period:* Lab 7 to Lab 8
 
-*Planning status:* Updated on 29 November 2026. Production analytics implementation and technical verification are completed. Team availability, participant selection, planned contact dates and the field-week prediction have been agreed. Actual link delivery, independent usage and remaining course requirements are pending.
+*Last updated:* 29 November 2026
+
+*Planning status:* Production analytics implementation and technical verification are completed. Application source code has been included in the official team repository. All six Sprint 1 stories have been moved to Done on the GitHub project board. Team availability, participant selection, planned contact dates and the field-week prediction have been agreed. Actual participant contact, independent usage, experiment results and remaining documentation requirements are pending.
 
 ## Sprint 1 review
 
-| Story | Owner | Done by our definition? | If not: which clause is missing, and what happened |
+| Story | Owner | Done by our definition? | Review evidence and remaining limitations |
 |---|---|---|---|
-| S1 — Successful submission / North Star | NJ | Yes, for the tested production journey | AG independently completed the reporting journey on a phone using mobile data. The saved report matched the PostHog event. Additional negative-path verification remains advisable. |
+| S1 — Successful submission / North Star | NJ | Yes, for the tested production journey | AG independently completed the reporting journey on a phone using mobile data. The saved report matched the PostHog event. Additional negative-path verification remains advisable. Standalone issue-level reviewer documentation remains outstanding. |
 | S2 — Username login | NJ | Yes | GP independently verified explicit username login and its analytics event. Server-side failure handling was reviewed in code. |
-| S3 — Reporting form opening | NJ | Yes | AG independently verified the form-opening event on the production phone site. |
+| S3 — Reporting form opening | NJ | Yes | AG independently verified the form-opening event on the production phone site. Standalone issue-level reviewer documentation remains outstanding. |
 | S4 — Machine selection | GP | Yes | NJ independently verified production event capture and required properties. One unexpected extra desktop event was not reproduced during subsequent controlled testing. |
 | S5 — Problem selection | GP | Yes | NJ independently verified predefined and custom problem-selection events. A minor cosmetic issue remains. Successful custom-description submission was not tested during the review. |
-| S6 — Deployment, statistics event and reconciliation | AG | Technical verification completed; final closure pending | NJ independently verified the statistics event on a phone and reconciled one successful submission against Supabase. The five-event funnel, timezone, internal test filtering and public dashboard have been verified. The separate application repository requirement remains unresolved. |
+| S6 — Deployment, statistics event and reconciliation | AG | Yes | NJ independently verified the production journey and statistics event on a phone. Analytics configuration and reconciliation were completed. Application source was included under app/ in the official team repository. All 12 acceptance criteria were completed, Issue #6 was closed, and S6 was moved to Done. |
+
+All six Sprint 1 stories have been moved to Done on the GitHub project board.
 
 ### Implementation evidence
 
@@ -32,6 +37,8 @@
 - [S5 — Problem selection](https://github.com/NitaJ5/Laundry/commit/639dc7df70b26c8b20fae0f25a36df4473e2791a)
 - [S6 — Statistics opening](https://github.com/NitaJ5/Laundry/commit/04fcffe4694f3ab1ea09aa59bfed2ef51e18289d)
 - [Analytics verification and reconciliation](../analytics/event-schema.md)
+- [Application source in the official team repository](../../app/)
+- [Sprint 1 GitHub project board](https://github.com/users/Avto30/projects/1)
 
 ### Independent review evidence
 
@@ -42,6 +49,33 @@
 
 AG's independent S1 and S3 reviews are documented in the existing sprint and analytics documentation. Separate issue-level reviewer comments remain to be documented.
 
+### Application repository resolution
+
+The functional application was originally developed in the separate [NitaJ5/Laundry repository](https://github.com/NitaJ5/Laundry).
+
+On 29 November 2026, the application source was included in the official team repository under `app/`.
+
+The copied source corresponds to the original application commit:
+
+`639dc7df70b26c8b20fae0f25a36df4473e2791a`
+
+The application source, dependencies, database migrations and build configuration were compared against the original repository.
+
+Environment files and Lovable-specific project metadata were excluded. Hidden configuration files were restored, including `.gitignore`, `.prettierrc` and `.prettierignore`.
+
+The original repository retains the development history and remains connected to the existing Vercel deployment.
+
+The copied application was not independently rebuilt. Including the source snapshot does not retroactively establish daily merges into the official team repository.
+
+Future application changes must also be synchronized with the official team repository.
+
+The repository resolution is documented in:
+
+- [Issue #6 — Repository resolution](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531)
+- [Completed Issue #6](https://github.com/Avto30/pdfse-f26-gan/issues/6)
+- [README.md](../../README.md)
+- [DECISIONS.md — Decision 20](../../DECISIONS.md)
+
 ### Slip rule
 
 Sprint 1 instrumentation was not fully completed by the intended checkpoint. The existing functional reporting journey was preserved, and the North Star event and database reconciliation were prioritized.
@@ -50,7 +84,9 @@ The remaining instrumentation and independent technical reviews were carried for
 
 No required journey event was removed from the scope.
 
-The remaining course repository requirement and documentation tasks must be resolved before declaring all Sprint 1 work complete.
+The application source was subsequently included in the official team repository, S6 was closed, and all six stories were moved to Done.
+
+Standalone S1 and S3 issue-level review documentation remains outstanding.
 
 No new application functionality will be prioritized before collecting genuine field-week evidence unless a defect prevents the reporting journey from working.
 
@@ -108,14 +144,13 @@ Verified on 29 November 2026:
 
 The North Star remains:
 
-Successfully submitted laundry equipment-problem reports per week per user.
+**Successfully submitted laundry equipment-problem reports per week per user.**
 
 Distinct report IDs are counted to avoid counting repeated event delivery as additional successful reports.
 
-The public dashboard shows aggregate weekly successful report counts. The private insight provides the participant-level breakdown required by the exact North Star definition.
+The public dashboard shows aggregate weekly successful report counts. The [private insight](https://eu.posthog.com/project/371831/insights/ixBBURXm) provides the participant-level breakdown required by the exact North Star definition.
 
 No qualifying independent student activity was visible during the final dashboard verification.
-
 
 ## Real hours before Lab 8
 
@@ -131,7 +166,6 @@ The team confirmed the following remaining availability on 29 November 2026.
 The team will work collaboratively on field-week preparation, participant recruitment, analytics monitoring and remaining course documentation.
 
 These hours represent planned availability, not hours already worked.
-
 
 ## Stories this week
 
@@ -202,12 +236,17 @@ The technical implementation and review portions have now been completed. The re
 - [x] Update the event schema with verified results.
 - [x] Maintain a working public dashboard link in the README.
 - [x] Capture final public dashboard verification evidence.
-- [ ] Complete the final GitHub project board and issue updates.
-- [ ] Resolve the course application code-location requirement.
+- [x] Complete the final S6 GitHub project board and issue updates.
+- [x] Include the required application source code in the official team repository.
 
-*Status:* Technical verification completed. Final issue closure remains pending.
+*Status:* Completed. Independent verification passed, all twelve Issue #6 acceptance criteria were completed, the issue was closed, and S6 was moved to Done.
 
-*Evidence:* [Issue #6](https://github.com/Avto30/pdfse-f26-gan/issues/6) and [event schema](../analytics/event-schema.md).
+*Evidence:*
+
+- [Issue #6](https://github.com/Avto30/pdfse-f26-gan/issues/6)
+- [Independent NJ review](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134)
+- [Application repository resolution](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531)
+- [Event schema](../analytics/event-schema.md)
 
 ### Remaining field-week work
 
@@ -222,6 +261,7 @@ The technical implementation and review portions have now been completed. The re
 | Monitor genuine usage | AG | NJ / GP | Pending |
 | Conduct the mid-week analytics review | AG | NJ / GP | Planned for 2 December, subject to Lab 8 timing |
 | Reconcile genuine successful reports against Supabase | AG | NJ | Pending |
+| Document standalone S1 and S3 reviews | AG | NJ | Pending |
 | Complete remaining documentation and course requirements | Team | Team | In progress |
 
 ### Original proposed sprint allocation
@@ -235,14 +275,17 @@ The technical implementation and review portions have now been completed. The re
 
 These figures represent the initial planning estimates, not recorded hours worked.
 
-The confirmed remaining availability is 12 person-hours on 30 November (4 hours per teammate). This time is reserved for participant contact, field-week preparation and outstanding documentation. The original implementation estimates above are historical, not additional remaining hours. The time needed for the later analytics review is not included in the confirmed 30 November allocation.
+The confirmed remaining availability is 12 person-hours on 30 November (4 hours per teammate). This time is reserved for participant contact, field-week preparation and outstanding documentation.
+
+The original implementation estimates above are historical, not additional remaining hours. The time needed for the later analytics review is not included in the confirmed 30 November allocation.
 
 No new application feature is proposed before observing actual student behavior.
 
-
 ## Field week: who uses it
 
-Participants are selected from existing discovery interviews. Each must be a KIU dormitory resident who uses shared laundry facilities and is not enrolled in the PDFSE course. Participation is voluntary. Only participant codes and roles are used in the public field-week documentation.
+Participants are selected from existing discovery interviews. Each must be a KIU dormitory resident who uses shared laundry facilities and is not enrolled in the PDFSE course.
+
+Participation is voluntary. Only participant codes and roles are used in the public field-week documentation.
 
 | Code name and role | Log or session they come from | How the link reaches them | Planned sender and date | Opened? |
 |---|---|---|---|---|
@@ -250,8 +293,11 @@ Participants are selected from existing discovery interviews. Each must be a KIU
 | Log-05 — KIU dormitory resident and shared laundry user | Discovery Interview 05 | Private direct message | NJ — 30 November 2026 | Not yet verified |
 | Log-06 — KIU dormitory resident and shared laundry user | Discovery Interview 06 | Private direct message | AG — 30 November 2026 | Not yet verified |
 
-All three participants have been selected, and the team agreed on 29 November 2026 to contact them on 30 November 2026. Actual link delivery and opening will be recorded separately. Additional eligible participants may be recruited, up to five in total.
+All three participants have been selected, and the team agreed on 29 November 2026 to contact them on 30 November 2026.
 
+Actual link delivery and opening will be recorded separately.
+
+Additional eligible participants may be recruited, up to five in total.
 
 ### What we tell them
 
@@ -282,7 +328,6 @@ The field-week experiment is separate from the frozen prototype usability test.
 
 Internal technical tests must not be counted as independent student usage.
 
-
 ## Prediction
 
 *Status:* Confirmed and frozen on 29 November 2026.
@@ -304,6 +349,7 @@ Students may not encounter equipment problems during the observation period. A l
 - Field-week start date: 30 November 2026.
 - Field-week end: Lab 8.
 - Prediction status: Frozen.
+- Decision reference: Decision 19 in DECISIONS.md.
 
 The prediction must remain unchanged after participant testing begins.
 
@@ -329,7 +375,9 @@ Supabase remains the authoritative source for successfully saved reports.
 
 *Scheduled date:* 2 December 2026 (proposed; subject to confirmation of the Lab 8 date).
 
-The review is intended to take place between the start of field testing and Lab 8. If Lab 8 occurs on or before 2 December, AG will arrange an earlier review before the lab.
+The review is intended to take place between the start of field testing and Lab 8.
+
+If Lab 8 occurs on or before 2 December, AG will arrange an earlier review before the lab.
 
 AG will inspect the dashboard and record:
 
@@ -376,9 +424,13 @@ Decision 16 records the completion of S4 and S5.
 
 Decision 17 records the independent S2 login verification.
 
-A subsequent decision must document the final analytics configuration, independent S6 verification and remaining course repository requirement.
+Decision 18 documents final analytics configuration and independent S6 verification.
 
-The confirmed field-week prediction should also be recorded before independent participant activity is observed.
+Decision 19 documents the confirmed field-week prediction and participant responsibilities.
+
+Decision 20 documents the application repository resolution, S6 issue closure and final project board update.
+
+Previous decisions preserve the historical development process. Later decisions supersede outdated statuses without removing earlier evidence.
 
 ## Before Lab 8
 
@@ -407,15 +459,33 @@ The confirmed field-week prediction should also be recorded before independent p
 - [x] Public dashboard verified without authentication.
 - [x] Final dashboard screenshot captured.
 - [x] Event schema updated with final verification evidence.
+- [x] Application source included under app/ in the official team repository.
+- [x] Application source compared against the original repository.
+- [x] Environment files excluded and hidden configuration files restored.
+- [x] All twelve S6 acceptance criteria completed.
+- [x] Issue #6 closed.
+- [x] All six Sprint 1 stories moved to Done on the project board.
 
-### Remaining documentation and course requirements
+### Documentation and course requirements
 
 - [ ] Document standalone issue-level S1 and S3 reviewer evidence.
-- [ ] Update DECISIONS.md with final analytics verification.
-- [ ] Update the GitHub project board.
-- [ ] Resolve the separate application repository requirement.
-- [ ] Complete final S6 acceptance-criteria review and issue closure.
-- [ ] Finalize remaining individual Homework 2 documentation.
+- [x] Update DECISIONS.md with final analytics verification.
+- [x] Update DECISIONS.md with the frozen field-week prediction.
+- [x] Update DECISIONS.md with the repository resolution and S6 completion.
+- [x] Update the GitHub project board.
+- [x] Include application source code in the official team repository.
+- [x] Complete final S6 acceptance-criteria review and issue closure.
+- [x] Finalize individual Homework 2 reports.
+- [x] Submit individual Homework 2 forms.
+- [x] Update README.md with the final Sprint 1 status.
+- [ ] Complete the remaining documentation consistency checks.
+- [ ] Update the AI usage log with recent AI-assisted work.
+
+The application source was included in the official team repository on 29 November 2026.
+
+The original development history remains in the separate application repository. Future application changes must also be synchronized with the official team repository.
+
+Formal usability testing and additional discovery interviews remain separate outstanding course deliverables.
 
 ### Remaining field-week work
 
@@ -437,8 +507,16 @@ The application is live, the reporting journey has been technically verified, an
 
 The technical shipping gate has passed with supporting evidence.
 
+The application source is included in the official team repository. S6 has been independently reviewed and closed, and all six Sprint 1 stories have been moved to Done on the project board.
+
+All three team members have completed their individual Homework 2 reports and submitted their forms.
+
 The next objective is to learn whether eligible independent students voluntarily use the reporting application when they experience genuine laundry equipment problems.
 
 Internal testing does not establish product adoption, conversion or retention.
 
 The team will evaluate these outcomes using genuine field-week activity rather than manufactured reports or retrospective changes to the prediction.
+
+Formal usability testing, additional discovery interviews and remaining documentation requirements must still be completed.
+
+*Last updated: 29 November 2026.*
