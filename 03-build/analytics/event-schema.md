@@ -14,14 +14,14 @@ The metric measures successful reporting activity, not equipment repairs or veri
 
 ## Events
 
-PostHog instrumentation has been implemented for four of the six planned events. Production verification is ongoing. An event is marked Live only after the required independent phone-based verification and PostHog Activity check.
+PostHog instrumentation has been implemented for all six planned events, and all six have been observed in production. Five events have completed the required independent phone-based verification. S6 statistics-opening phone verification remains to be confirmed.
 
 | Step | Event (actor_verb_object) | Fired by | Properties (never a name, phone, email, or message text) | Owner | Live |
 |---|---|---|---|---|---|
-| Acquisition / access | student_completed_username_login | Student, after successful username login | participant_id, login_success: true | Nita | Production observed; GP review pending |
+| Acquisition / access | student_completed_username_login | Student, after successful explicit username login | participant_id, login_success: true | Nita | Yes — GP independently verified |
 | Activation (precursor) | student_opened_problem_form | Student, when the reporting form becomes available after authentication | participant_id | Nita | Yes |
-| Activation (precursor) | student_selected_laundry_machine | Student, when a valid machine identifier is selected | participant_id, building, machine_type, machine_id | Gigi | No |
-| Activation (precursor) | student_selected_problem_type | Student, when selecting a predefined problem or the custom problem option | participant_id, machine_type, selection_kind (predefined or custom) | Gigi | No |
+| Activation (precursor) | student_selected_laundry_machine | Student, when a valid equipment selection is completed or changed | participant_id, building, machine_type, machine_id | Gigi | Yes — NJ independently verified |
+| Activation (precursor) | student_selected_problem_type | Student, when selecting a predefined problem or the custom problem option | participant_id, machine_type, selection_kind (predefined or custom) | Gigi | Yes — NJ independently verified |
 | Activation (north star) ★ | student_submitted_problem_report | Student, after the server confirms that the report was successfully saved in Supabase | participant_id, report_id, building, machine_type, machine_id, submitted_at | Nita | Yes |
 | Retention / engagement precursor | student_opened_reporting_statistics | Student, when explicitly opening the statistics panel from the reporting form | participant_id | Avto | Production observed; independent review completed; phone verification to be confirmed |
 
@@ -68,7 +68,7 @@ Supabase remains the authoritative source of saved reports.
 
 *Who runs the check in Week 7:* Avto, with Nita assisting with database verification and independently reviewing S6. Gigi assists with application event verification.
 
-*Current verification status:* Four of the six analytics events have been implemented and observed in production. The post-fix reconciliation returned three distinct saved reports and three matching PostHog submission events. The original discrepancy remains documented below. S4 and S5 implementation and remaining independent reviews are pending.
+*Current verification status:* All six planned analytics events have been implemented and observed in production. S2, S4 and S5 have completed independent phone-based verification. The post-fix reconciliation returned three distinct saved reports and three matching PostHog submission events. The original discrepancy remains documented below. S6 phone verification, full journey funnel configuration and metric timezone verification remain outstanding.
 
 ## Gate reconcile (Lab 7)
 
@@ -230,17 +230,34 @@ The existing automated tests passed, but the production walkthrough provides the
 
 | Event or task | Owner | Remaining work |
 |---|---|---|
-| student_completed_username_login | NJ | Independent GP phone review |
-| student_selected_laundry_machine | GP | Implementation, deployment, and independent NJ phone review |
-| student_selected_problem_type | GP | Implementation, deployment, and independent NJ phone review |
 | student_opened_reporting_statistics | AG | Confirm required phone-based verification |
-| Journey funnel | AG | Add S4 and S5 after GP implementation |
-| Internal test filtering | AG | Exclude any additional teammate test accounts |
+| Journey funnel | AG | Incorporate S4 and S5 and verify the full funnel |
+| Internal test filtering | AG | Confirm all internal test accounts are excluded |
 | Metric timezone and week boundaries | AG | Verify Asia/Tbilisi and Monday week start |
-| Dashboard documentation | AG | Add public dashboard link to README.md |
 
 The outstanding implementation and verification work is to be completed during the remaining HW2 work.
 
 The original reconciliation discrepancy remains documented. The later production testing window successfully reconciled.
 
 Internal technical checks do not constitute independent student usability sessions or field-week adoption evidence.
+
+
+## Additional event verification — 29 November 2026
+
+| Event | Implementation evidence | Independent review |
+|---|---|---|
+| student_completed_username_login | NJ implementation | [GP review — Issue #2](https://github.com/Avto30/pdfse-f26-gan/issues/2#issuecomment-7245321526) |
+| student_selected_laundry_machine | [GP commit 52092e3](https://github.com/NitaJ5/Laundry/commit/52092e3ce5b7d57da1dfd08b22c49a03b592282d) | [NJ review — Issue #4](https://github.com/Avto30/pdfse-f26-gan/issues/4#issuecomment-7244771129) |
+| student_selected_problem_type | [GP commit 639dc7d](https://github.com/NitaJ5/Laundry/commit/639dc7df70b26c8b20fae0f25a36df4473e2791a) | [NJ review — Issue #5](https://github.com/Avto30/pdfse-f26-gan/issues/5#issuecomment-7245177844) |
+
+Both GP implementation commits passed TypeScript checks, production builds and all 24 existing automated tests.
+
+Production testing confirmed the required event properties and predefined/custom problem classification. Invalid selections and empty custom descriptions were tested.
+
+S4 produced one unexpected extra event during desktop testing. Subsequent controlled tests did not reproduce it.
+
+S5 retains a minor cosmetic indentation issue. Successful custom-description submission was not tested during this session.
+
+S2 server-side login failure handling was reviewed in code rather than tested directly.
+
+All testing described here used internal test activity and must not be counted as independent student adoption evidence.
