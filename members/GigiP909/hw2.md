@@ -2,7 +2,7 @@
 
 **Project:** KIU Laundry — Campus Laundry Problem Reporting  
 **Production:** https://laundrykiu.vercel.app  
-**Analytics dashboard:** [KIU Laundry — North Star Dashboard](https://eu.posthog.com/shared/79J4Sfi-pUs7j1g6GvNde8U5tx8amg)
+**Analytics dashboard:** [KIU Laundry — North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ)
 
 ## 1. Ship report
 
