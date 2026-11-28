@@ -7,6 +7,8 @@
 
 **Public analytics dashboard:** https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ
 
+**Application source:** https://github.com/Avto30/pdfse-f26-gan/tree/main/app
+
 ## 1. Ship report
 
 | What I shipped | Story or rung | Commit link(s), from my account | Live at the production URL? | Walked or checked by |
@@ -18,6 +20,17 @@
 | Completed dashboard configuration, timezone verification and internal participant exclusions | S6 | [Final analytics schema](https://github.com/Avto30/pdfse-f26-gan/commit/82b1e9333f7360bbde76c60d8de4ac3c59a2b033) | Yes | AG, NJ |
 | Finalized the Sprint 2 field-week plan | Lab 7 | [Sprint 2 commit](https://github.com/Avto30/pdfse-f26-gan/commit/581b198f095c8d9d12be3d1eb57c3a8a1b316502) | N/A — documentation | Team GAN |
 | Documented final analytics verification and the frozen field-week prediction | Lab 7 | [Decisions commit](https://github.com/Avto30/pdfse-f26-gan/commit/630292a158e64bfae552772f7125077706ea7f97) | N/A — documentation | Team GAN |
+
+### Additional completion evidence
+
+Following the final technical verification, the team included the application source under `app/` in the official team repository.
+
+I documented the repository resolution in Issue #6, completed the final acceptance-criteria review, closed the issue and moved S6 to Done on the GitHub project board.
+
+- [Application source](../../app/)
+- [Repository resolution comment](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531)
+- [Completed Issue #6](https://github.com/Avto30/pdfse-f26-gan/issues/6)
+- [GitHub project board](https://github.com/users/Avto30/projects/1)
 
 ### Verification results
 
@@ -36,29 +49,35 @@
 - Filtering verification returned four submission events without filtering and zero with filtering.
 - The public dashboard was verified without authentication.
 - Individual participant-level North Star analysis is maintained separately in a private insight.
+- Application source code was included in the official team repository and compared against the original repository.
+- All twelve S6 acceptance criteria were completed.
+- Issue #6 was closed and S6 was moved to Done.
 
-**Current shipping gate:** Rung 5.
+**Current shipping gate:** Rung 5 — all five technical gate requirements have supporting evidence.
 
-**S6 status:** 11 of 12 acceptance criteria are checked. Technical verification is completed. The separate application repository requirement remains unresolved, so the issue remains open.
+**S6 status:** Completed and independently reviewed. All 12/12 acceptance criteria are checked, Issue #6 is closed, and the project board has been updated.
 
 Evidence:
 
 - [Final event schema](../../03-build/analytics/event-schema.md)
 - [Independent NJ review](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134)
 - [My final S6 verification comment](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247403459)
+- [Application repository resolution](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531)
 - [Public dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ)
 
 All these checks represent internal technical testing, not independent student adoption.
 
 **The piece I am least sure works for a real person, and how I will know by Lab 8:**
 
-I am least certain whether students will voluntarily submit reports when they experience equipment problems. By Lab 8, I will compare the number of eligible independent participants opening the reporting form with the number of distinct successful reports. Our frozen team prediction is at least three independent reporting-form users and two distinct genuine successful reports. If nobody submits a genuine report, our falsification condition is met.
+I am least certain whether students will voluntarily submit reports when they experience equipment problems. By Lab 8, I will compare the number of eligible independent participants opening the reporting form with the number of distinct successful reports. Our frozen team prediction is at least three independent reporting-form users and two distinct genuine successful reports. If nobody submits a genuine report, our falsification condition is met. If either target is missed, the full prediction will be considered unmet.
 
 **One thing I did that was not my assigned story:**
 
 I independently reviewed Nita's S1 and S3 analytics events and checked whether they corresponded to actual production actions. This helped verify the reporting journey beyond my assigned statistics-event implementation.
 
 Evidence: [Event schema](../../03-build/analytics/event-schema.md) and [Sprint 2 review](../../03-build/sprints/sprint-2.md).
+
+Standalone issue-level documentation of these two reviews remains outstanding.
 
 ## 2. Pattern journal, Weeks 5 to 7
 
@@ -82,7 +101,9 @@ Evidence:
 
 ### Week 7 · Ship to learn
 
-I independently tested production reporting using mobile data and compared PostHog events against Supabase records. The initial discrepancy of three analytics events versus four database records revealed that successful database persistence did not guarantee analytics delivery. My shortcut was to use a clearly defined post-fix testing window and controlled internal test reports to verify instrumentation without waiting for independent field-week activity. Beyond my statistics-event implementation, I reviewed S1 and S3, configured analytics privacy settings, verified the dashboard and documented the reconciliation results. The final dashboard separates internal testing from genuine student activity and provides a measurable basis for field-week learning.
+I independently tested production reporting using mobile data and compared PostHog events against Supabase records. The initial discrepancy of three analytics events versus four database records revealed that successful database persistence did not guarantee analytics delivery. My shortcut was to use a clearly defined post-fix testing window and controlled internal test reports to verify instrumentation without waiting for independent field-week activity. Beyond my statistics-event implementation, I reviewed S1 and S3, configured analytics privacy settings, verified the dashboard and documented the reconciliation results.
+
+The final dashboard separates internal testing from genuine student activity and provides a measurable basis for field-week learning. I also documented the application repository resolution and completed the final S6 issue and project board updates.
 
 Evidence:
 
@@ -90,6 +111,8 @@ Evidence:
 - [Final analytics documentation](https://github.com/Avto30/pdfse-f26-gan/commit/82b1e9333f7360bbde76c60d8de4ac3c59a2b033)
 - [Independent NJ verification](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134)
 - [Sprint 2 field-week plan](../../03-build/sprints/sprint-2.md)
+- [Repository resolution](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531)
+- [Completed S6 issue](https://github.com/Avto30/pdfse-f26-gan/issues/6)
 
 ## 3. My DECISIONS.md lines
 
@@ -135,6 +158,10 @@ I completed the final PostHog project settings, participant exclusions and analy
 
 I finalized the Sprint 2 documentation, confirmed my participant assignment and agreed to monitor and reconcile genuine field-week activity.
 
+20. Wk7 · Resolved the application code-location requirement on 29 November 2026 by including the application source under app/ in the official team repository. The copied source corresponds to original application commit 639dc7df70b26c8b20fae0f25a36df4473e2791a. Application files were compared against the original repository, environment files were intentionally excluded, and hidden configuration files were restored. The existing Vercel deployment remains unchanged. Future application changes must be synchronized with the team repository. Following independent NJ verification, all twelve S6 acceptance criteria were completed, Issue #6 was closed, and S6 was moved to Done. The source snapshot does not retroactively establish daily merges into the official team repository. · evidence: README.md; app/; https://github.com/Avto30/pdfse-f26-gan/issues/6; https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531 · owner: AG/NJ
+
+I documented the application repository resolution, completed the S6 acceptance-criteria review, closed Issue #6 and updated the GitHub project board.
+
 ## 4. My person this week
 
 **Participant:** Log-06 — KIU dormitory resident and shared laundry user, previously interviewed during discovery.
@@ -161,6 +188,8 @@ The mid-week analytics review is provisionally scheduled for 2 December 2026, su
 
 ## Remaining work and limitations
 
+### Completed work
+
 - [x] Implement statistics-opening analytics.
 - [x] Complete independent S6 phone verification.
 - [x] Complete the five-event reporting funnel.
@@ -170,14 +199,37 @@ The mid-week analytics review is provisionally scheduled for 2 December 2026, su
 - [x] Capture final dashboard verification evidence.
 - [x] Finalize analytics documentation.
 - [x] Finalize the Sprint 2 plan.
-- [x] Document Decisions 18 and 19.
+- [x] Document Decisions 18, 19 and 20.
 - [x] Confirm my Log-06 participant and planned contact date.
 - [x] Submit the individual HW2 Google form.
-- [ ] Complete remaining GitHub project board updates.
-- [ ] Resolve the separate application repository requirement.
-- [ ] Complete S6 closure after satisfying its remaining acceptance criterion.
-- [ ] Send the production link to Log-06 and record actual delivery.
-- [ ] Complete the mid-week analytics review.
-- [ ] Evaluate genuine independent student adoption by Lab 8.
+- [x] Include the application source in the official team repository.
+- [x] Document the application repository resolution.
+- [x] Complete all twelve S6 acceptance criteria.
+- [x] Close Issue #6.
+- [x] Complete the GitHub project board updates.
+- [x] Update the README with the completed technical work.
 
-The original analytics reconciliation discrepancy remains documented. Passing the technical shipping gate does not establish independent student adoption, usability or retention.
+### Outstanding work
+
+- [ ] Document standalone S1 and S3 issue-level reviewer evidence.
+- [ ] Confirm the mid-week review date against the Lab 8 schedule.
+- [ ] Send the production link to Log-06 and record actual delivery.
+- [ ] Record whether the participant opens the production link.
+- [ ] Complete the mid-week analytics review.
+- [ ] Reconcile genuine independent reports against Supabase.
+- [ ] Evaluate genuine independent student adoption by Lab 8.
+- [ ] Record an evidence-based decision about the next product iteration.
+
+### Limitations
+
+The original analytics reconciliation discrepancy remains documented.
+
+The application source was included in the official team repository on 29 November 2026. The copied application was compared against the original source but was not independently rebuilt. The original repository retains the development history and remains connected to Vercel.
+
+Including the source snapshot does not retroactively establish daily merges into the official team repository.
+
+Passing the technical shipping gate does not establish independent student adoption, usability or retention.
+
+Formal usability testing and additional discovery interviews remain separate outstanding course requirements.
+
+*Last updated: 29 November 2026.*
