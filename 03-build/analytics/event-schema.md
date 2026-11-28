@@ -14,7 +14,7 @@ The metric measures successful reporting activity, not equipment repairs or veri
 
 ## Events
 
-PostHog instrumentation has been implemented for all six planned events, and all six have been observed in production. Five events have completed the required independent phone-based verification. S6 statistics-opening phone verification remains to be confirmed.
+PostHog instrumentation has been implemented for all six planned events, and all six have been observed in production. Independent technical reviews have been completed for S1–S6. On 29 November 2026, NJ completed and documented the independent S6 phone verification and reconciled a successful production submission against Supabase. These checks represent internal technical testing, not independent student adoption.
 
 | Step | Event (actor_verb_object) | Fired by | Properties (never a name, phone, email, or message text) | Owner | Live |
 |---|---|---|---|---|---|
@@ -23,7 +23,7 @@ PostHog instrumentation has been implemented for all six planned events, and all
 | Activation (precursor) | student_selected_laundry_machine | Student, when a valid equipment selection is completed or changed | participant_id, building, machine_type, machine_id | Gigi | Yes — NJ independently verified |
 | Activation (precursor) | student_selected_problem_type | Student, when selecting a predefined problem or the custom problem option | participant_id, machine_type, selection_kind (predefined or custom) | Gigi | Yes — NJ independently verified |
 | Activation (north star) ★ | student_submitted_problem_report | Student, after the server confirms that the report was successfully saved in Supabase | participant_id, report_id, building, machine_type, machine_id, submitted_at | Nita | Yes |
-| Retention / engagement precursor | student_opened_reporting_statistics | Student, when explicitly opening the statistics panel from the reporting form | participant_id | Avto | Production observed; independent review completed; phone verification to be confirmed |
+| Retention / engagement precursor | student_opened_reporting_statistics | Student, when explicitly opening the statistics panel from the reporting form | participant_id | Avto | Yes — [NJ independently verified](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134) |
 
 ## Rules we are following
 
@@ -68,7 +68,11 @@ Supabase remains the authoritative source of saved reports.
 
 *Who runs the check in Week 7:* Avto, with Nita assisting with database verification and independently reviewing S6. Gigi assists with application event verification.
 
-*Current verification status:* All six planned analytics events have been implemented and observed in production. S2, S4 and S5 have completed independent phone-based verification. The post-fix reconciliation returned three distinct saved reports and three matching PostHog submission events. The original discrepancy remains documented below. S6 phone verification, full journey funnel configuration and metric timezone verification remain outstanding.
+*Current verification status:* All six planned analytics events have been implemented and observed in production. Independent S6 phone verification was completed by NJ on 29 November 2026. The original post-fix reconciliation returned three distinct Supabase reports and three matching PostHog submission events. A subsequent independent NJ production test returned one matching Supabase record and one corresponding PostHog event, with identical report IDs, participant IDs and submission timestamps.
+
+The complete five-event journey funnel is configured. PostHog uses the Asia/Tbilisi timezone and Monday–Sunday weekly boundaries. All four known internal test accounts have explicit exclusion rules. Functional filtering verification returned four submission events with filtering disabled and zero with filtering enabled.
+
+The original reconciliation discrepancy remains documented below. All verification described here represents internal technical testing rather than genuine student adoption.
 
 ## Gate reconcile (Lab 7)
 
@@ -143,43 +147,86 @@ AG configured and verified the following PostHog privacy and analytics settings:
 - Individual participant breakdowns are maintained privately.
 - The public dashboard displays aggregated results without individual participant identifiers.
 
-*Internal filter set in PostHog:*
 
-- User not in Internal / Test users.
-- participant_id does not equal NJ's test participant UUID.
-- participant_id does not equal AG's test participant UUID.
+*Internal filter set in PostHog — verified on 29 November 2026:*
 
-Additional internal test accounts must be excluded before their activity is included in field-week analysis.
+- User not in Internal / Test users cohort.
+- Explicit participant_id exclusion for teststudent01.
+- Explicit participant_id exclusion for teststudent02.
+- Explicit participant_id exclusion for hw2_test_nj.
+- Explicit participant_id exclusion for hw2_test_ag.
 
-*Test records:* NJ's and AG's internal test accounts, identified by their corresponding participant UUIDs in the private PostHog project and reconciliation evidence. Full participant identifiers are not reproduced in this document.
+All four known internal test accounts were identified in the Supabase participants table. Their exclusion rules were verified in PostHog project settings.
+
+| Filtering verification | Submission events |
+|---|---:|
+| Internal test-user filtering disabled | 4 |
+| Internal test-user filtering enabled | 0 |
+
+Both queries used the same seven-day date range and the student_submitted_problem_report event.
+
+All four observed submission events were successfully excluded. The other two test accounts had no submission events in the selected period, so their exclusion rules were verified through configuration rather than individual submission tests.
+
+Internal filtering remains enabled for adoption analytics. The private reconciliation insight retains test activity for technical verification.
+
+Any newly created internal test accounts must be excluded before field-week analysis. Full participant UUIDs are intentionally omitted from public documentation.
+  
 
 ### Dashboard
 
-*Dashboard:* [KIU Laundry — North Star Dashboard](https://eu.posthog.com/shared/79J4Sfi-pUs7j1g6GvNde8U5tx8amg)
+*Public dashboard:* [KIU Laundry — North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ)
 
-AG created the three-tile analytics dashboard:
+*Private North Star insight:* [Weekly Reports per User](https://eu.posthog.com/project/371831/insights/ixBBURXm)
+
+*Last verified:* 29 November 2026.
 
 | Tile | Configuration | Status |
 |---|---|---|
-| North Star — Weekly Successful Reports | Weekly distinct report_id count | Configured |
-| Journey Funnel — Report Submission | Explicit login, form opening, successful submission | Configured; S4 and S5 pending |
-| Weekly Retention — Returning Reporters | Successful submission followed by another successful submission during subsequent weeks | Configured |
+| North Star — Weekly Successful Reports | Weekly distinct report_id count without participant breakdown | Configured |
+| Journey Funnel — Report Submission | Complete five-event sequential reporting journey | Configured |
+| Weekly Retention — Returning Reporters | Successful submission followed by subsequent successful submissions, tracked over four weeks | Configured |
 
-All three tiles exclude internal test accounts.
+#### Journey funnel
 
-The public dashboard displays aggregate weekly counts of distinct successfully submitted reports.
+The complete funnel contains the following events in sequential order:
 
-The private North Star insight retains the participant-level breakdown required by the exact per-user metric.
+1. student_completed_username_login
+2. student_opened_problem_form
+3. student_selected_laundry_machine
+4. student_selected_problem_type
+5. student_submitted_problem_report
 
-Public dashboard access was tested without authentication.
+The funnel aggregates unique users, uses a 14-day conversion window and calculates overall conversion. Internal test-user filtering is enabled.
 
-The journey funnel will be expanded to include machine-selection and problem-selection events after Gigi completes S4 and S5.
+Returning participants with an existing authenticated session may bypass explicit login. The optional statistics-opening event is tracked separately.
 
-The current funnel begins with explicit username login. Returning participants with an existing authenticated session may bypass that step.
+#### Metric configuration
 
-Empty charts before independent student testing are expected and must not be interpreted as evidence of failed instrumentation or student retention.
+- Timezone: Asia/Tbilisi (UTC+04:00).
+- Weekly boundaries: Monday to Sunday.
+- Aggregation: uniqExact(properties.report_id).
+- Time grouping: Weekly.
+- North Star and funnel date range: Last 30 days.
+- All four known internal test accounts have explicit exclusion rules.
 
-The PostHog project timezone and weekly grouping boundaries still need to be checked against the Asia/Tbilisi ISO-week metric definition.
+#### Public and private analytics
+
+The public dashboard displays aggregate weekly counts without participant identifiers.
+
+The separate private North Star insight uses a participant_id breakdown to measure distinct successful reports per week per participant. Its current breakdown limit is 25, which is sufficient for the planned field-week cohort but may require adjustment as participation grows.
+
+The private participant-level insight is not attached to the public dashboard.
+
+Public dashboard access was verified in an Incognito browser window without authentication. All three intended tiles were visible, with no individual participant identifiers displayed.
+
+The retention chart confirmed Monday–Sunday weekly boundaries after the project settings were updated.
+
+#### Current data limitations
+
+No qualifying independent student activity was visible during final dashboard verification. Internal test submissions were excluded successfully.
+
+Empty charts and zero-sized retention cohorts do not establish student adoption, conversion or retention. These outcomes must be evaluated using genuine field-week activity.
+
 
 ### S6 statistics event
 
@@ -203,43 +250,81 @@ The event does not fire when the statistics panel is closed.
 | Production deployment | Ready |
 | Production analytics event | Observed |
 
-*Independent production verification:*
 
-NJ independently tested the deployed statistics feature using an existing internal test participant.
+*Independent production verification — 29 November 2026:*
 
-| Action | Statistics events generated |
-|---|---:|
-| Open statistics | 1 |
-| Hide statistics | 0 |
-| Reopen statistics | 1 |
-| Total | 2 |
+NJ independently tested the deployed statistics feature on an iPhone using Mobile Safari, mobile data and an existing internal test account.
 
-Both events contained the expected participant_id.
+| Action | Total observed statistics events | New events | Result |
+|---|---:|---:|---|
+| Initial baseline | 4 | — | Confirmed |
+| Open statistics | 5 | 1 | Passed |
+| Hide statistics | 5 | 0 | Passed |
+| Reopen statistics | 6 | 1 | Passed |
 
-No additional laundry report was submitted during this verification.
+The inspected event contained the expected pseudonymous participant_id. No username, email, password or custom problem description was observed in the inspected properties.
 
-The existing automated tests passed, but the production walkthrough provides the direct evidence for the new analytics event.
+NJ also reviewed the implementation in src/routes/index.tsx and confirmed that the event is captured only when the statistics panel is explicitly opened.
+
+### Additional independent submission reconciliation
+
+After completing the statistics-opening test, NJ performed a separate controlled production submission on 29 November 2026.
+
+| Verification | Result |
+|---|---|
+| Production report submission | Successful |
+| Corresponding PostHog event | Observed |
+| Matching Supabase records | 1 |
+| Report ID match | Passed |
+| Participant ID match | Passed |
+| Submission timestamp match | Passed |
+
+The independent reconciliation returned one saved database record and one corresponding analytics event.
+
+This additional check does not replace or erase the original reconciliation discrepancy.
+
+All activity was internal technical testing, not independent student adoption.
 
 *Implementation:* [S6 commit by Avto30](https://github.com/NitaJ5/Laundry/commit/04fcffe4694f3ab1ea09aa59bfed2ef51e18289d).
 
+*Independent reviewer evidence:* [NJ verification — Issue #6](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134).
+
+*Reviewer verdict:* PASS for controlled statistics-opening behavior and production submission reconciliation.
+
+
+
 ### Review and remaining work
 
-*Checked by:* AG and NJ.
+*Checked by:* AG, NJ and GP.
 
-*Events and reviews still pending:*
+*Last verification date:* 29 November 2026.
 
-| Event or task | Owner | Remaining work |
-|---|---|---|
-| student_opened_reporting_statistics | AG | Confirm required phone-based verification |
-| Journey funnel | AG | Incorporate S4 and S5 and verify the full funnel |
-| Internal test filtering | AG | Confirm all internal test accounts are excluded |
-| Metric timezone and week boundaries | AG | Verify Asia/Tbilisi and Monday week start |
+| Task | Status |
+|---|---|
+| Implementation of all six analytics events | Completed |
+| Independent S6 phone verification | Passed |
+| Five-event journey funnel | Configured and verified |
+| Exclusion of all four known internal test accounts | Configured and verified |
+| Asia/Tbilisi timezone | Verified |
+| Monday–Sunday weekly boundaries | Verified |
+| Public aggregate dashboard | Verified without authentication |
+| Private participant-level North Star insight | Configured |
+| Post-fix database and analytics reconciliation | Passed |
+| Additional independent submission reconciliation | Passed |
 
-The outstanding implementation and verification work is to be completed during the remaining HW2 work.
+### Known limitations and follow-up
 
-The original reconciliation discrepancy remains documented. The later production testing window successfully reconciled.
+- The original reconciliation discrepancy of four Supabase reports and three PostHog events remains documented.
+- Two internal test accounts had no submission events during filtering verification. Their exclusion rules were verified through configuration.
+- Returning authenticated participants may bypass the explicit login step in the funnel.
+- The private participant-level insight currently has a breakdown limit of 25.
+- Separate issue-level reviewer comments for S1 and S3 remain to be documented.
+- Newly created internal test accounts must be excluded from adoption analytics.
+- Genuine student adoption, conversion and retention remain to be evaluated during field-week testing.
+- Future completed weeks should be reconciled against Supabase using consistent participant IDs, report IDs and ISO-week boundaries.
 
-Internal technical checks do not constitute independent student usability sessions or field-week adoption evidence.
+Internal technical verification must not be interpreted as independent student adoption or usability evidence.
+
 
 
 ## Additional event verification — 29 November 2026
