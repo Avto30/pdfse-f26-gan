@@ -21,7 +21,7 @@
 | Fixed an accidental reference causing a production page crash | Bug fix | [Commit](https://github.com/NitaJ5/Laundry/commit/5d369f8c9a6a22caf5f8f123cf6447adbe7beea1) | Yes | NJ |
 | Independently reviewed machine-selection analytics | S4, reviewer | [README evidence](https://github.com/Avto30/pdfse-f26-gan/commit/aa50b8df4a333d98a593c6b6ad8e954f6ab7a846) | Yes | NJ; [review findings](https://github.com/Avto30/pdfse-f26-gan/issues/4#issuecomment-7244771129) |
 | Independently reviewed problem-selection analytics | S5, reviewer | [README evidence](https://github.com/Avto30/pdfse-f26-gan/commit/aa50b8df4a333d98a593c6b6ad8e954f6ab7a846) | Yes | NJ; [review findings](https://github.com/Avto30/pdfse-f26-gan/issues/5#issuecomment-7245177844) |
-| Independently verified statistics analytics and reconciled a production submission | S6, reviewer / Rung 4 | This homework records my review; [GitHub reviewer evidence](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134) | Yes | NJ |
+| Independently verified statistics analytics and reconciled a production submission | S6, reviewer / Rung 4 | [HW2 documentation commit](https://github.com/Avto30/pdfse-f26-gan/commit/0adb834cc2b1ce929c65ca1e65dc5bfabf8862e1); [GitHub reviewer evidence](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134) | Yes | NJ |
 | Updated implementation statuses, verification limitations and public dashboard links | Documentation / Rung 5 | [Commit](https://github.com/Avto30/pdfse-f26-gan/commit/aa50b8df4a333d98a593c6b6ad8e954f6ab7a846) | N/A | NJ |
 
 ### Verification results
