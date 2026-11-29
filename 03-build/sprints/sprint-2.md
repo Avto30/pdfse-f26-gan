@@ -17,14 +17,16 @@
 
 ## Sprint 1 review
 
+
 | Story | Owner | Done by our definition? | Review evidence and remaining limitations |
 |---|---|---|---|
-| S1 — Successful submission / North Star | NJ | Yes, for the tested production journey | AG independently completed the reporting journey on a phone using mobile data. The saved report matched the PostHog event. Additional negative-path verification remains advisable. Standalone issue-level reviewer documentation remains outstanding. |
+| S1 — Successful submission / North Star | NJ | Yes | AG independently verified successful production reporting, database reconciliation and invalid-input behavior. Database failure handling was reviewed in code. All 9 acceptance criteria are checked and Issue #1 is closed. |
 | S2 — Username login | NJ | Yes | GP independently verified explicit username login and its analytics event. Server-side failure handling was reviewed in code. |
-| S3 — Reporting form opening | NJ | Yes | AG independently verified the form-opening event on the production phone site. Standalone issue-level reviewer documentation remains outstanding. |
+| S3 — Reporting form opening | NJ | Yes | AG independently verified the production form-opening event on a phone and reviewed duplicate-protection logic. All 6 acceptance criteria are checked and Issue #3 is closed. |
 | S4 — Machine selection | GP | Yes | NJ independently verified production event capture and required properties. One unexpected extra desktop event was not reproduced during subsequent controlled testing. |
 | S5 — Problem selection | GP | Yes | NJ independently verified predefined and custom problem-selection events. A minor cosmetic issue remains. Successful custom-description submission was not tested during the review. |
 | S6 — Deployment, statistics event and reconciliation | AG | Yes | NJ independently verified the production journey and statistics event on a phone. Analytics configuration and reconciliation were completed. Application source was included under app/ in the official team repository. All 12 acceptance criteria were completed, Issue #6 was closed, and S6 was moved to Done. |
+
 
 All six Sprint 1 stories have been moved to Done on the GitHub project board.
 
@@ -46,8 +48,13 @@ All six Sprint 1 stories have been moved to Done on the GitHub project board.
 - [S4 — NJ review](https://github.com/Avto30/pdfse-f26-gan/issues/4#issuecomment-7244771129)
 - [S5 — NJ review](https://github.com/Avto30/pdfse-f26-gan/issues/5#issuecomment-7245177844)
 - [S6 — NJ review](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7246656134)
+- [S1 — AG independent review](https://github.com/Avto30/pdfse-f26-gan/issues/1#issuecomment-7247822200)
+- [S1 — Additional negative-path verification](https://github.com/Avto30/pdfse-f26-gan/issues/1#issuecomment-7247866812)
+- [S3 — AG independent review](https://github.com/Avto30/pdfse-f26-gan/issues/3#issuecomment-7247881557)
 
-AG's independent S1 and S3 reviews are documented in the existing sprint and analytics documentation. Separate issue-level reviewer comments remain to be documented.
+
+
+All six Sprint 1 stories have documented independent reviewer evidence. All 53 acceptance criteria are checked, and all six GitHub issues are closed. Code-based verification limitations remain documented in the corresponding reviewer comments.
 
 ### Application repository resolution
 
@@ -86,7 +93,7 @@ No required journey event was removed from the scope.
 
 The application source was subsequently included in the official team repository, S6 was closed, and all six stories were moved to Done.
 
-Standalone S1 and S3 issue-level review documentation remains outstanding.
+Standalone S1 and S3 issue-level reviews were documented and both issues were closed on 29 November 2026.
 
 No new application functionality will be prioritized before collecting genuine field-week evidence unless a defect prevents the reporting journey from working.
 
@@ -261,7 +268,7 @@ The technical implementation and review portions have now been completed. The re
 | Monitor genuine usage | AG | NJ / GP | Pending |
 | Conduct the mid-week analytics review | AG | NJ / GP | Planned for 2 December, subject to Lab 8 timing |
 | Reconcile genuine successful reports against Supabase | AG | NJ | Pending |
-| Document standalone S1 and S3 reviews | AG | NJ | Pending |
+| Document standalone S1 and S3 reviews | AG | NJ | Completed |
 | Complete remaining documentation and course requirements | Team | Team | In progress |
 
 ### Original proposed sprint allocation
@@ -468,7 +475,7 @@ Previous decisions preserve the historical development process. Later decisions 
 
 ### Documentation and course requirements
 
-- [ ] Document standalone issue-level S1 and S3 reviewer evidence.
+- [x] Document standalone issue-level S1 and S3 reviewer evidence.
 - [x] Update DECISIONS.md with final analytics verification.
 - [x] Update DECISIONS.md with the frozen field-week prediction.
 - [x] Update DECISIONS.md with the repository resolution and S6 completion.
@@ -479,7 +486,7 @@ Previous decisions preserve the historical development process. Later decisions 
 - [x] Submit individual Homework 2 forms.
 - [x] Update README.md with the final Sprint 1 status.
 - [ ] Complete the remaining documentation consistency checks.
-- [ ] Update the AI usage log with recent AI-assisted work.
+- [X] Update the AI usage log with recent AI-assisted work.
 
 The application source was included in the official team repository on 29 November 2026.
 
