@@ -285,7 +285,13 @@ Evidence:
 
 ### Limitations
 
-Standalone issue-level reviewer documentation for S1 and S3 remains outstanding.
+AG completed and documented the independent S1 and S3 reviews on 29 November 2026. All acceptance criteria were completed, and both issues were closed.
+
+- [S1 independent review](https://github.com/Avto30/pdfse-f26-gan/issues/1#issuecomment-7247822200)
+- [S1 negative-path verification](https://github.com/Avto30/pdfse-f26-gan/issues/1#issuecomment-7247866812)
+- [S3 independent review](https://github.com/Avto30/pdfse-f26-gan/issues/3#issuecomment-7247881557)
+
+Database failure handling and form-opening duplicate protection were reviewed through source-code inspection.
 
 Successful custom-description submission was not independently tested during the S5 review.
 
