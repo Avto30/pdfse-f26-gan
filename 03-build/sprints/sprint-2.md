@@ -485,7 +485,7 @@ Previous decisions preserve the historical development process. Later decisions 
 - [x] Finalize individual Homework 2 reports.
 - [x] Submit individual Homework 2 forms.
 - [x] Update README.md with the final Sprint 1 status.
-- [ ] Complete the remaining documentation consistency checks.
+- [X] Complete the remaining documentation consistency checks.
 - [X] Update the AI usage log with recent AI-assisted work.
 
 The application source was included in the official team repository on 29 November 2026.
