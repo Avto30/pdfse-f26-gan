@@ -90,13 +90,37 @@ It must fire only after Supabase confirms the saved record. Repeated delivery of
 
 The event's `report_id` allows reconciliation against database records, while `participant_id` supports counting successfully submitted reports per participant per ISO week using the Asia/Tbilisi time zone.
 
+
 ### Instrumentation status
 
-The existing application implements the reporting journey and saves reports in Supabase.
+*Last verified: 29 November 2026.*
 
-The five journey events in this document describe the intended analytics instrumentation. PostHog event capture has not yet been independently verified.
+The deployed application implements the complete five-step reporting journey and successfully saves equipment-problem reports in Supabase.
 
-The existing database records and participant statistics demonstrate technical functionality, but they do not establish that students will independently choose to submit reports in ordinary use.
+All five journey events and the additional statistics-opening event have been implemented and observed in production.
+
+- All six Sprint 1 stories have been independently reviewed.
+- All 53 acceptance criteria have been completed.
+- The complete five-event reporting funnel is configured in PostHog.
+- The North Star event fires after successful database persistence.
+- Post-fix reconciliation returned three matching Supabase reports and PostHog events.
+- Additional independent reconciliation returned one matching report and analytics event.
+- Internal test accounts are excluded from adoption analytics.
+- All five technical shipping-gate rungs have passed.
+
+Evidence:
+
+- [Analytics event schema](analytics/event-schema.md)
+- [Sprint 1 completion report](sprints/sprint-1.md)
+- [Sprint 2 plan](sprints/sprint-2.md)
+- [Public analytics dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ)
+
+Certain failure scenarios were verified through source-code inspection rather than direct production testing.
+
+Technical functionality has been verified, but independent student adoption and formal usability remain to be evaluated.
+
+The original MVP boundary and cut list remain unchanged.
+
 
 ## The DECISIONS.md line
 
