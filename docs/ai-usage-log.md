@@ -19,4 +19,13 @@ This log records how AI tools supported our team's documentation, analysis, and 
 
 **Wk7** · Nita Javelidze · ChatGPT · Assisted with analytics implementation guidance, debugging, SQL queries, controlled production testing, GitHub evidence verification, and drafting and revising Homework 2, including the pattern journal. I reviewed the generated content against my actual contributions and testing results.
 
+**Wk7** · Avtandili Gogoladze · ChatGPT · Assisted with statistics-opening analytics implementation guidance, PostHog configuration, production testing, Supabase reconciliation, dashboard configuration, timezone verification and internal test-user filtering. Technical results were checked against actual production events and database records.
+
+**Wk7** · Avtandili Gogoladze · ChatGPT · Assisted with reviewing course requirements, checking GitHub repositories and commit evidence, preparing the Sprint 2 field-week plan, documenting the frozen prediction, and drafting and revising my individual Homework 2 report.
+
+**Wk7** · Avtandili Gogoladze · ChatGPT · Assisted with including the application source code in the official team repository, comparing the copied files against the original repository, restoring missing configuration files, documenting the repository resolution, completing S6 acceptance criteria, and updating the README, DECISIONS.md and Sprint 2 documentation.
+
+**Wk7** · Team GAN · ChatGPT · Assisted with final documentation consistency checks across shared project files and individual Homework 2 reports. AI-generated drafts were based on existing project documentation, GitHub evidence and team-confirmed information. Outstanding requirements and testing limitations were preserved. No independent participant activity or experiment results were fabricated.
+
+
 **Note:** AI assistance was used for writing, structuring, analyzing documentation, and generating the clickable prototype. Interview findings were based on the team's collected evidence, and AI-generated text was reviewed against the available interview logs. The team remains responsible for the submitted work.
