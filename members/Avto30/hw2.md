@@ -77,7 +77,13 @@ I independently reviewed Nita's S1 and S3 analytics events and checked whether t
 
 Evidence: [Event schema](../../03-build/analytics/event-schema.md) and [Sprint 2 review](../../03-build/sprints/sprint-2.md).
 
-Standalone issue-level documentation of these two reviews remains outstanding.
+Both independent reviews were documented on 29 November 2026. All acceptance criteria were completed, and both issues were closed.
+
+- [S1 independent review](https://github.com/Avto30/pdfse-f26-gan/issues/1#issuecomment-7247822200)
+- [S1 negative-path verification](https://github.com/Avto30/pdfse-f26-gan/issues/1#issuecomment-7247866812)
+- [S3 independent review](https://github.com/Avto30/pdfse-f26-gan/issues/3#issuecomment-7247881557)
+
+Database failure handling and form-opening duplicate protection were verified through source-code inspection.
 
 ## 2. Pattern journal, Weeks 5 to 7
 
@@ -211,7 +217,7 @@ The mid-week analytics review is provisionally scheduled for 2 December 2026, su
 
 ### Outstanding work
 
-- [ ] Document standalone S1 and S3 issue-level reviewer evidence.
+- [x] Document standalone S1 and S3 issue-level reviewer evidence.
 - [ ] Confirm the mid-week review date against the Lab 8 schedule.
 - [ ] Send the production link to Log-06 and record actual delivery.
 - [ ] Record whether the participant opens the production link.
