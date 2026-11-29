@@ -77,7 +77,7 @@ My independent phone walkthrough and code review established the expected login-
 
 **The field-week person I am responsible for:** Log-02 — a KIU Computer Science student, Building F dormitory resident and regular user of the shared laundry facilities. I personally interviewed this participant during discovery. He is available for testing and is not enrolled in the PDFSE course.
 
-**How and when the link reaches them:** I will contact Log-02 through a private direct message on 29 November 2026, after the team confirms and freezes its field-week prediction. I will share the production URL and explain the voluntary reporting task, clarifying that submitted reports do not guarantee maintenance or repair.
+**How and when the link reaches them:** I will contact Log-02 through a private direct message on 30 November 2026, following the team's confirmation and freezing of the field-week prediction on 29 November 2026. I will share the production URL (https://laundrykiu.vercel.app) and explain the voluntary reporting task, clarifying that submitted reports do not guarantee maintenance or repair.
 
 I will follow up before Lab 8, record whether he opened the website and examine his reporting activity against our agreed prediction. I will not encourage invented problem reports.
 
