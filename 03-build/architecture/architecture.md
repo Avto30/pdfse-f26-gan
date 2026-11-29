@@ -1,4 +1,3 @@
-
 # Architecture
 
 **Project:** KIU Laundry — Campus Laundry Problem Reporting
@@ -13,53 +12,46 @@
 
 **Analytics schema:** `03-build/analytics/event-schema.md`
 
-This document describes the existing technical implementation and the remaining instrumentation work needed to support the selected MVP journey.
+This document describes the technical architecture of the deployed KIU Laundry application, including its verified production analytics instrumentation. The final architecture verification was completed on 29 November 2026.
 
 The objective is to deliver a functioning reporting journey at a public URL, not to introduce a new technology stack.
 
 ## The diagram
 
+
 ```mermaid
 flowchart LR
     STUDENT["KIU student's phone/browser"]
-
     UI["React + TypeScript UI
     TanStack Start on Vercel"]
-
     SERVER["TanStack Start server functions
     Session validation and report handling"]
-
     DB[("Supabase PostgreSQL
     Participants, sessions, reports")]
-
     PH["PostHog analytics
-    Planned, not yet verified"]
+    Implemented and verified"]
 
     STUDENT -->|"HTTPS: open app, log in, fill form"| UI
-
     UI -->|"Server function calls"| SERVER
-
     SERVER -->|"Validated database RPC calls"| DB
-
     DB -->|"Participant data, saved report, statistics"| SERVER
-
     SERVER -->|"Responses and session cookie"| STUDENT
-
-    UI -.->|"Planned interaction events"| PH
-
-    SERVER -.->|"Planned successful-submission event"| PH
+    SERVER -->|"Successful report response"| UI
+    UI -->|"Interaction events and successful-submission event"| PH
 ```
 
 **Diagram legend:**
 
-- Solid arrows represent the existing application's principal data flow.
-- Dashed arrows represent planned PostHog instrumentation, not functionality that has been confirmed as deployed.
+- Solid arrows represent the application's implemented data flow.
+- Analytics arrows represent implemented production event capture. Successful-submission analytics are captured after confirmation of database persistence.
 - Supabase credentials remain on the server, not in the student's browser.
 - No email, SMS, WhatsApp, maintenance notification, or external messaging service is part of the MVP journey.
 
 The application uses the original reporting concept but is a separate implementation from the Lovable clickable prototype.
 
 The Lovable prototype simulates submissions. The Vercel application uses database-backed submissions.
+
+**Historical planning note:** The following sections preserve the original Week 6 architecture plan. Earlier statements about outstanding instrumentation, reconciliation and source-code placement are superseded by the final architecture verification section dated 29 November 2026.
 
 ## The stack, one line per layer
 
@@ -303,7 +295,7 @@ Verify that:
 
 Previously completed functional tests remain valid evidence of the implementation tested at that time. New verification is required for changes to analytics or deployment configuration.
 
-## Current architecture status
+## Architecture status at the Week 6 planning checkpoint
 
 **Implemented in the application:**
 
@@ -326,3 +318,56 @@ Previously completed functional tests remain valid evidence of the implementatio
 Live machine availability, verified equipment diagnostics, reservations, maintenance integration, external notifications, and guaranteed repairs.
 
 The architecture supports the team's current experiment: whether KIU dormitory residents can independently submit structured reports about specific equipment problems.
+
+
+## Final architecture verification — 29 November 2026
+
+This update supersedes earlier planning statements concerning unfinished analytics instrumentation, reconciliation and application-source placement.
+
+### Current implementation status
+
+- All six planned PostHog events are implemented and observed in production.
+- All six Sprint 1 stories have been independently reviewed and closed.
+- All 53 acceptance criteria have been completed.
+- The complete five-event reporting funnel is configured.
+- The North Star event is captured by the frontend after successful database persistence is confirmed.
+- Post-fix database reconciliation returned three matching Supabase reports and PostHog events.
+- Additional independent reconciliation returned one matching report and analytics event.
+- The original reconciliation discrepancy remains documented.
+- Asia/Tbilisi timezone and Monday–Sunday weekly boundaries have been verified.
+- All four known internal test accounts have explicit analytics exclusion rules.
+- The public analytics dashboard displays aggregate results without individual participant identifiers.
+- The exact participant-level North Star analysis is maintained privately.
+- All five technical shipping-gate rungs have passed.
+
+### Application repository
+
+The application source was included under app/ in the official team repository on 29 November 2026.
+
+The copied source corresponds to original application commit 639dc7df70b26c8b20fae0f25a36df4473e2791a.
+
+The original NitaJ5/Laundry repository retains the development history and remains connected to Vercel.
+
+Environment files were intentionally excluded, hidden configuration files were restored, and the copied application files were compared against the original repository.
+
+Future application changes must also be synchronized with the official team repository.
+
+### Evidence
+
+- [Application source](../../app/)
+- [Project README](../../README.md)
+- [Analytics event schema](../analytics/event-schema.md)
+- [Final Sprint 1 completion report](../sprints/sprint-1.md)
+- [Sprint 2 plan](../sprints/sprint-2.md)
+- [Repository resolution](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531)
+- [Public analytics dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ)
+
+### Remaining limitations
+
+- Username-only login is not secure student identity verification.
+- Certain failure scenarios were reviewed through source-code inspection rather than direct production testing.
+- The copied application was not independently rebuilt.
+- The source snapshot does not retroactively establish daily merges into the official team repository.
+- Independent student adoption, formal usability and long-term retention remain to be evaluated.
+
+The original technical planning sections are retained as historical documentation. The current implementation status is defined by this final verification update.
