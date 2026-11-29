@@ -318,7 +318,10 @@ All activity was internal technical testing, not independent student adoption.
 - Two internal test accounts had no submission events during filtering verification. Their exclusion rules were verified through configuration.
 - Returning authenticated participants may bypass the explicit login step in the funnel.
 - The private participant-level insight currently has a breakdown limit of 25.
-- Separate issue-level reviewer comments for S1 and S3 remain to be documented.
+- Independent S1 and S3 reviewer comments have been documented, and both issues are closed. S1 database failure handling and S3 duplicate protection were reviewed through source-code inspection rather than full production stress testing.
+  - [S1 independent review](https://github.com/Avto30/pdfse-f26-gan/issues/1#issuecomment-7247822200)
+  - [S1 negative-path verification](https://github.com/Avto30/pdfse-f26-gan/issues/1#issuecomment-7247866812)
+  - [S3 independent review](https://github.com/Avto30/pdfse-f26-gan/issues/3#issuecomment-7247881557)
 - Newly created internal test accounts must be excluded from adoption analytics.
 - Genuine student adoption, conversion and retention remain to be evaluated during field-week testing.
 - Future completed weeks should be reconciled against Supabase using consistent participant IDs, report IDs and ISO-week boundaries.
