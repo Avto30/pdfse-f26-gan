@@ -244,8 +244,52 @@ GP reviewed the login callback, input validation and analytics configuration. Mo
 - S5: 9/9 acceptance criteria completed.
 - All three issues are closed and contain independent review evidence.
 - GP's two application implementation commits are deployed to production.
-- The journey funnel still requires confirmation that S4 and S5 have been incorporated.
-- Internal technical testing does not constitute independent student usability or field-week adoption evidence.
+- The complete five-event journey funnel has been configured and verified, including S4 and S5.
+- - Internal technical testing does not constitute independent student usability or field-week adoption evidence.
 
 The original sprint planning information is retained above. Actual working hours and external participant outcomes must be documented separately using genuine evidence.
+
+## Final Sprint 1 completion update — 29 November 2026
+
+All six Sprint 1 stories have been implemented, deployed and independently reviewed.
+
+| Story | Owner | Reviewer | Acceptance criteria | Issue status |
+|---|---|---|---|---|
+| S1 — Successful submission | NJ | AG | 9/9 | [Closed](https://github.com/Avto30/pdfse-f26-gan/issues/1) |
+| S2 — Username login | NJ | GP | 7/7 | [Closed](https://github.com/Avto30/pdfse-f26-gan/issues/2) |
+| S3 — Reporting form opening | NJ | AG | 6/6 | [Closed](https://github.com/Avto30/pdfse-f26-gan/issues/3) |
+| S4 — Machine selection | GP | NJ | 10/10 | [Closed](https://github.com/Avto30/pdfse-f26-gan/issues/4) |
+| S5 — Problem selection | GP | NJ | 9/9 | [Closed](https://github.com/Avto30/pdfse-f26-gan/issues/5) |
+| S6 — Deployment and analytics verification | AG | NJ | 12/12 | [Closed](https://github.com/Avto30/pdfse-f26-gan/issues/6) |
+| **Total** | | | **53/53** | **6/6 closed** |
+
+### Final outcomes
+
+- All six stories moved to Done on the GitHub project board.
+- All six analytics events implemented and observed in production.
+- All five technical shipping-gate rungs passed.
+- Complete five-event reporting funnel configured.
+- Public analytics dashboard verified and linked in the README.
+- Post-fix reconciliation returned three matching reports and analytics events.
+- Additional independent reconciliation returned one matching report and analytics event.
+- Application source included under app/ in the official team repository.
+- Field-week prediction and participant responsibilities documented.
+
+### Evidence
+
+- [Sprint 2 plan](sprint-2.md)
+- [Event schema and reconciliation](../analytics/event-schema.md)
+- [Project README](../../README.md)
+- [DECISIONS.md](../../DECISIONS.md)
+- [GitHub project board](https://github.com/users/Avto30/projects/1)
+
+### Limitations
+
+Certain failure scenarios and duplicate-protection behavior were verified through source-code inspection rather than direct production testing.
+
+The application source snapshot does not retroactively establish daily merges into the official team repository.
+
+Internal technical verification does not establish independent student adoption or replace formal usability testing.
+
+This final update supersedes earlier implementation-status statements while preserving the original sprint planning history.
 
