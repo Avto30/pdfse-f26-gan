@@ -591,3 +591,55 @@ All controlled technical tests remain excluded from
 independent student adoption analysis.
 
 The frozen field-week prediction remains unchanged.
+## Initial Field-Week Observation — 4 December 2026
+
+### Recruitment
+
+All three selected participants were contacted on
+3 December 2026.
+
+Individual website-opening status remains unverified.
+
+### Analytics Review
+
+Observation date: 4 December 2026, approximately
+01:03–01:04 Tbilisi time.
+
+PostHog date range: Last 7 days.
+
+- Participants contacted: 3
+- Unfiltered successful submission events: 5
+- Filtered reporting-form opening events: 0
+- Filtered successful submission events: 0
+- Supabase total saved reports: 9
+- Additional saved reports since the previous check: 0
+
+The internal-user exclusion filter was enabled and
+verified.
+
+The latest database report remains the controlled
+internal submission from 4 December at 00:15:44
+Tbilisi time.
+
+### Interpretation
+
+No qualifying independent reporting activity has
+been recorded at the time of this observation.
+
+The absence of recorded reporting events does not
+establish that participants did not visit the website.
+
+The original field-week schedule was missed.
+Recruitment occurred after the scheduled Lab 8 week.
+
+The original prediction cannot be claimed as achieved
+within its intended deadline.
+
+The team will continue observing genuine participant
+activity while completing the remaining lab requirements.
+
+No artificial reports will be requested, and the
+original frozen prediction will remain unchanged.
+
+This is an initial observation, not the final readout
+of the delayed field experiment.
