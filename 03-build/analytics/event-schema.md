@@ -396,3 +396,87 @@ latest application changes.
 
 All controlled activity is excluded from independent
 field-week adoption analysis.
+
+## Production submission and statistics recheck — 4 December 2026
+
+NJ performed a controlled production verification following
+the recent application changes.
+
+An existing internal test account was used.
+
+### Submission and database verification
+
+| Verification | Result |
+|---|---|
+| Database report count before submission | 8 |
+| Database report count after submission | 9 |
+| New matching database records | 1 |
+| Successful submission confirmation | Passed |
+| Custom problem description persistence | Passed |
+| PostHog successful submission events | 1 |
+| Report ID match | Passed |
+| Participant ID match | Passed |
+| Submission timestamp match | Passed |
+| Equipment properties match | Passed |
+| Internal-user exclusion | Passed |
+
+The controlled report was submitted on 4 December 2026
+at 00:15:44 Georgian time.
+
+The database timestamp was
+2026-12-03 20:15:44.116201 UTC.
+
+The report concerned Building E, Dryer D4(R), with an
+explicitly labelled internal test description.
+
+The custom description was stored in Supabase but was
+not present in the inspected PostHog custom event properties.
+
+The reconciliation returned one saved database record and
+one corresponding PostHog successful submission event.
+
+With internal-user filtering enabled, the last-hour
+submission count decreased from one to zero.
+
+### Statistics verification
+
+During an initial attempt, the statistics button and
+participant account controls disappeared from the interface.
+
+NJ repeated the test in a fresh Chrome Incognito session.
+
+The issue was not reproduced during the fresh-session test.
+The exact cause remains unconfirmed.
+
+| Verification | Result |
+|---|---|
+| Open statistics panel | Passed |
+| Display weekly statistics | Passed |
+| Display all-time statistics | Passed |
+| Hide statistics panel | Passed |
+| Reopen statistics panel | Passed |
+| Statistics-opening analytics event | Observed |
+| Required participant_id property | Present |
+
+Four recent statistics-opening events were visible in
+PostHog, including earlier attempts and the fresh-session
+test.
+
+### Conclusion
+
+All six planned custom analytics events have now been
+observed in production following the recent application
+changes.
+
+Successful report submission, database persistence and
+the North Star event were reconciled successfully.
+
+The production confirmation wording still incorrectly
+describes reports as simulated and requires correction.
+
+The earlier session issue and PostHog memory-persistence
+warning remain documented limitations.
+
+All activity described here was controlled internal
+technical testing and must not count toward independent
+student adoption or the frozen field-week prediction.
