@@ -238,10 +238,36 @@ The frozen task, time limit, success criteria and decision rule remain unchanged
 
 ## Final Evaluation After 5 Sessions
 
-- Sessions conducted: 4
-- Successful sessions: 1
+- Sessions conducted: 5
+- Successful sessions: 2
 - Failed sessions: 3
-- Decision: Revision threshold reached. Final evaluation remains pending completion of the remaining eligible independent sessions.
+- Observed success rate: 40%
+- Required success rate: 80% (4 out of 5)
+- Decision: The frozen success criterion was not satisfied. The reporting interaction requires investigation and revision before developing additional features.
+
+### Key findings
+
+- All five participants successfully submitted simulated reports.
+- Two participants selected incorrect equipment.
+- Two participants expressed uncertainty during username entry.
+- One participant received interviewer clarification during login.
+- Two participants completed the correct reporting action independently within the time limit.
+- Both successful participants expected their reports to reach someone responsible for inspecting or repairing the equipment.
+
+### Proposed improvements
+
+1. Improve username-entry instructions.
+2. Improve the visual distinction between washing machines and dryers.
+3. Display the selected equipment more prominently before submission.
+4. Clarify what happens after a report is submitted without promising maintenance or repair that the application cannot guarantee.
+
+### Limitations
+
+Session 2 involved interviewer clarification and was not fully independent. Participant eligibility must be confirmed. The observed success rate describes the five recorded attempts rather than five independently verified eligible sessions.
+
+Further independent usability testing is required to evaluate the proposed improvements.
+
+The frozen task, time limit, success criteria and decision rule remain unchanged.
 
 ## Evidence Integrity
 
