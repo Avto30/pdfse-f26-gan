@@ -51,7 +51,8 @@ The prototype will use simulated machine identifiers and will not submit reports
 - Laundry notifications or reminders
 - AI chatbots
 - Payments or subscriptions
-- Full student authentication and verified identity systems- Maintenance dashboards
+- Full student authentication and verified identity systems
+- Maintenance dashboards
 - Promises of automatic repair requests
 
 Viewing other students' reports may be explored in a later version, but it is not part of this first prototype.
