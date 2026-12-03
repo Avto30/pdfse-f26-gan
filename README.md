@@ -1,4 +1,3 @@
-
 # GAN
 
 *Project:* Campus Laundry Problems / KIU Laundry
@@ -19,9 +18,8 @@
 | North Star metric | Implemented and verified against Supabase records |
 | Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) — Configured and publicly accessible |
 | Sprint 1 | All six stories moved to Done on the project board |
-| Sprint 2 | Field-week plan and prediction documented |
+| Sprint 2 | Field-week plan and prediction documented; field testing pending |
 | Homework 2 | Individual reports and forms submitted by all three members |
-| Formal usability testing | Pending |
 | 12-month model | Planned for Week 12 |
 | Pitch deck | Planned for Week 13 |
 | One-pager | Planned for Week 15 |
@@ -30,7 +28,7 @@
 
 Our team investigated the experiences of KIU dormitory residents using shared laundry facilities.
 
-We conducted six documented real student interviews and analyzed the findings to identify recurring problems. Additional discovery interviews are required to meet the course target of ten.
+We conducted six documented real student interviews and analyzed the findings to identify recurring problems. Additional discovery interviews are required to meet the published course target of ten.
 
 The main findings include:
 
@@ -152,19 +150,20 @@ Public dashboard access was verified without authentication on 29 November 2026.
 
 No qualifying independent student adoption activity had been established at the time of final technical verification.
 
-## Original Clickable Prototype — Lovable
+## Clickable Prototype — Lovable
 
-*Prototype:* [KIU Laundry Problem Reporting Prototype](https://kiulaundryproblemreportingprototype.lovable.app)
+*Published prototype V2:* [KIU Laundry Problem Reporting Prototype](https://kiulaundryproblemreportingprototype.lovable.app/)
 
 Our team created the original clickable prototype using Lovable, based on the existing prototype plan.
 
-This version was designed to test a reporting interaction without building the full application or connecting a database.
+The original version was designed to test a reporting interaction without requiring the full production application or production database.
 
 ### Prototype Screens
 
-1. *Reporting start screen:* Students begin reporting a problem with shared laundry equipment.
-2. *Problem reporting form:* Students select a building, machine type, machine identifier, and experienced problem.
-3. *Submission confirmation:* The prototype displays the selected building, machine, reported problem, and submission time.
+1. *Username entry:* Students enter a name or username to continue.
+2. *Reporting start screen:* Students begin reporting a problem with shared laundry equipment.
+3. *Problem reporting form:* Students select a building, machine type, machine identifier, and experienced problem.
+4. *Submission confirmation:* The prototype displays the selected building, machine, reported problem, and submission time.
 
 The prototype includes:
 
@@ -176,7 +175,7 @@ The prototype includes:
 - An option to describe a different problem.
 - Validation preventing incomplete submissions.
 
-The original clickable prototype uses simulated reports and does not save reports to the production database or send maintenance requests.
+The clickable prototype uses simulated reports and does not submit reports to the production database or send maintenance requests.
 
 ### Prototype Development and Internal Review
 
@@ -196,6 +195,7 @@ These checks do not count as formal usability sessions with independent student 
 
 - [Prototype Plan](02-design/prototype-plan.md)
 - [Usability Test Plan](02-design/user-testing/test-plan.md)
+- [Usability Findings](02-design/user-testing/usability-findings.md)
 
 ## Deployed Application — KIU Laundry
 
@@ -207,7 +207,7 @@ These checks do not count as formal usability sessions with independent student 
 
 After developing the original clickable prototype, the team continued toward a functional, database-backed application.
 
-The original Lovable prototype and the deployed application are different implementations of the same reporting concept.
+The Lovable prototype and the deployed application are different implementations of the same reporting concept.
 
 ### Application Repository Structure
 
@@ -319,15 +319,12 @@ The privacy checks apply to newly captured events and do not imply that previous
 - Successful technical reconciliation does not establish real student adoption or retention.
 - The copied application source has not been independently rebuilt.
 - Independent usability testing of the deployed production application remains outstanding.
-- 
+
 ## Usability Testing
 
-On 3 December 2026, the team conducted six usability
-attempts using the original frozen Dryer D2 reporting
-scenario.
+On 3 December 2026, the team conducted six usability attempts using the original frozen Dryer D2 reporting scenario.
 
-One assisted attempt was excluded from the independent
-evaluation and replaced with an additional session.
+One assisted attempt was excluded from the independent evaluation and replaced with an additional session.
 
 | Metric | Result |
 |---|---|
@@ -340,20 +337,19 @@ evaluation and replaced with an additional session.
 | Required success rate | 80% |
 | Decision | Revision required |
 
-The independent evaluation remains subject to confirmation
-of the replacement participant's eligibility and independence.
+The independent evaluation remains subject to confirmation of the replacement participant's eligibility and independence.
+
+The original frozen task, 90-second time limit, success criteria and decision rule remain unchanged.
 
 ### Main Findings
 
 - Two participants selected incorrect equipment.
 - Two participants experienced uncertainty during username entry.
-- Three successful participants expected reporting to lead
-  to equipment inspection, maintenance or accountability.
+- Three successful participants expected reporting to lead to equipment inspection, maintenance or accountability.
 
 ### Prototype V2 Improvements
 
-Nita revised the prototype using ChatGPT-assisted instructions
-and Lovable.
+Nita revised the prototype using ChatGPT-assisted instructions and Lovable.
 
 The improvements include:
 
@@ -362,21 +358,15 @@ The improvements include:
 - Full equipment names and identifiers.
 - Clear highlighting of selected equipment.
 - A report summary before submission.
-- Confirmation wording explaining that reporting does not
-  guarantee inspection or repair.
+- Confirmation wording explaining that reporting does not guarantee inspection or repair.
 
-A submission bug was discovered during internal verification
-and subsequently fixed.
+A submission bug was discovered during internal verification and subsequently fixed.
 
-The revised prototype was published on 3 December 2026.
-Nita verified the published desktop reporting process,
-and Gigi independently verified functionality on his phone.
+The revised prototype was published on 3 December 2026. Nita verified the published desktop reporting process, and Gigi independently verified functionality on his phone.
 
-These internal checks do not establish an improved
-participant usability success rate.
+These internal checks do not establish an improved participant usability success rate.
 
-The Lovable prototype revision is separate from the
-production Vercel application.
+The Lovable prototype revision is separate from the production Vercel application.
 
 ### Testing Evidence
 
@@ -461,7 +451,7 @@ By Lab 8:
 
 The full prediction is not met if either target is missed. If no participant submits a report, the core reporting prediction is wrong.
 
-Internal teammate testing does not count toward these targets.
+Internal teammate testing and simulated prototype submissions do not count toward these targets.
 
 ### Planned Responsibilities
 
@@ -472,7 +462,11 @@ Internal teammate testing does not count toward these targets.
 | AG | Interview Log 06 | 4 hours |
 | Total | Three planned participant contacts | 12 hours |
 
-The field-week activities are scheduled to begin on 30 November 2026.
+The field-week activities were originally scheduled to begin on 30 November 2026. Actual participant contact and field testing remain outstanding as of 3 December 2026.
+
+The participant assignments and frozen prediction remain unchanged.
+
+Previous prototype usability testing must be distinguished from genuine voluntary reporting through the production application.
 
 Participant contact, product usage and experiment results must be documented using actual evidence. Planned contacts do not count as completed recruitment or adoption.
 
@@ -490,9 +484,11 @@ All three members submitted their individual Homework 2 forms.
 
 ## Project Decisions and Documentation
 
-Our research findings, hypothesis verdicts, prototype direction, and product decisions are documented in [DECISIONS.md](DECISIONS.md).
+Our research findings, hypothesis verdicts, prototype direction, usability results and product decisions are documented in [DECISIONS.md](DECISIONS.md).
 
-The team uses interview evidence, functional verification, analytics reconciliation, and future usability findings to determine which assumptions are supported and which need further investigation.
+The team uses interview evidence, functional verification, analytics reconciliation and usability findings to determine which assumptions are supported and which need further investigation.
+
+Decisions 21 and 22 document the original usability results, replacement session and evidence-based revision decision.
 
 AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 
@@ -503,7 +499,7 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 - *Original application repository:* https://github.com/NitaJ5/Laundry
 - *Live product:* https://laundrykiu.vercel.app
 - *Public analytics dashboard:* https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ
-- *Original clickable prototype:* https://kiulaundryproblemreportingprototype.lovable.app
+- *Published clickable prototype V2:* https://kiulaundryproblemreportingprototype.lovable.app/
 - *Course repository:* https://github.com/ZA-KIU-Classroom/PDFSE-F26
 
 ## Next Steps
@@ -512,14 +508,11 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 - Contact the planned eligible participants.
 - Observe genuine student reporting activity.
 - Evaluate the frozen field-week prediction using real evidence.
-- Evaluate the effectiveness of the prototype improvements
-  through future independent usability testing.
-- Maintain synchronized application code in the official
-  team repository.
+- Confirm the replacement usability participant's eligibility and independence.
+- Evaluate the effectiveness of the prototype improvements through future independent usability testing.
+- Maintain synchronized application code in the official team repository.
 - Continue documenting project decisions and AI-assisted work.
 
-Prototype usability testing and internal technical verification
-do not establish genuine student adoption or retention.
+Prototype usability testing and internal technical verification do not establish genuine student adoption or retention.
 
 *Last updated: 3 December 2026.*
-*Last updated: 29 November 2026.*
