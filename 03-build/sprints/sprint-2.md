@@ -550,3 +550,44 @@ The team will evaluate these outcomes using genuine field-week activity rather t
 Formal usability testing, additional discovery interviews and remaining documentation requirements must still be completed.
 
 *Last updated: 29 November 2026.*
+
+## Production source synchronization — 4 December 2026
+
+The usability improvements implemented through Lovable on
+3 December also affected the application repository connected
+to the production Vercel deployment.
+
+The team subsequently reverified all six custom analytics
+events, successful report submission, database persistence,
+statistics functionality and internal-user filtering.
+
+NJ corrected the production confirmation wording to remove
+the inappropriate reference to simulated reports.
+
+The updated production deployment was verified as Ready
+and Current in Vercel.
+
+GP synchronized the latest application source with the
+official team repository under app/.
+
+### Synchronization evidence
+
+- Production source commit: 9cf3254de0d7e042bfe5e999e581ccaef2c4b2f7
+- Team repository commit: 3038cb2fd8ce266f5e3f0d48f7f625495b16e49c
+- Existing files updated: 11
+- New regression test files added: 2
+- Identical files verified through Git hashes: 102
+- Unexpected source differences: 0
+
+Environment files and Lovable-specific metadata remain
+excluded. Existing team configuration files were preserved.
+
+The synchronized application was not independently rebuilt.
+
+The earlier session-persistence issue and PostHog
+memory-persistence warning remain documented limitations.
+
+All controlled technical tests remain excluded from
+independent student adoption analysis.
+
+The frozen field-week prediction remains unchanged.
