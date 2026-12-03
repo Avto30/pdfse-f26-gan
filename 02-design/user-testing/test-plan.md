@@ -121,16 +121,36 @@ Internal technical checks, teammate reviews, and database verification are not c
 - Prototype readiness: Verified on 3 December 2026.
 - Total usability attempts: 6.
 - Assisted attempts excluded from independent evaluation: 1.
-- Independent sessions: 5.
+- Eligible independent sessions: 5.
 - Successful independent sessions: 3.
 - Failed independent sessions: 2.
 - Independent success rate: 60%.
 - Required success rate: 80%.
 - Decision threshold: Revision required.
-- Original participant eligibility: Confirmed by the team.
-- Replacement participant eligibility and independence: Subject to confirmation.
-- Reporting interaction improvements: Pending.
+- Original participant eligibility: Confirmed.
+- Replacement participant eligibility and independence: Confirmed on 4 December 2026.
+- Reporting interaction improvements: Implemented and internally verified.
 
+The team confirmed that New-03 is a KIU dormitory
+resident who uses shared laundry facilities, is not
+enrolled in PDFSE, and independently completed the
+frozen task in approximately 50 seconds.
+
+Prototype V2 incorporates the evidence-based improvements
+identified during usability testing.
+
+The revised prototype has been internally verified on
+desktop and mobile. Its effectiveness has not yet been
+measured through additional independent usability tests.
+
+The original frozen task, success criteria and decision
+rule remain unchanged.
+
+Detailed evidence:
+- [Usability findings](usability-findings.md)
+- [Prototype plan](../prototype-plan.md)
+
+*Last updated: 4 December 2026.*
 Detailed evidence is recorded in
 [usability-findings.md](usability-findings.md).
 
