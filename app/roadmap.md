@@ -1,4 +1,10 @@
 # Prototype delivery
+- [x] Fix embedded-preview participant sessions and verify valid submissions reach confirmation.
+- [x] Prevent concurrent submissions and keep statistics refresh independent of confirmation.
+- [x] Test the entire username-to-confirmation journey on mobile and desktop, plus incomplete input and retry safeguards.
+- [x] Clarify username entry and equipment selection without changing validation or options.
+- [x] Add a live pre-submission summary and clarify simulated submission and maintenance limitations.
+- [x] Verify the usability updates on mobile and desktop, including a saved report.
 - [ ] Add username-only cookie sessions after the opening Report a Problem action.
 - [ ] Persist validated reports and derive participant ISO-week statistics in Asia/Tbilisi.
 - [ ] Provide restricted administrator export and verify persistence, isolation, boundaries, and reporting.

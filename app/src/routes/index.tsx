@@ -80,6 +80,7 @@ function Index() {
   const [showUsernameReminder, setShowUsernameReminder] = useState(false);
   const [showStatisticsOnForm, setShowStatisticsOnForm] = useState(false);
   const requestId = useRef<string | null>(null);
+  const submitting = useRef(false);
   const trackedFormParticipant = useRef<string | null>(null);
 
   const [selection, setSelection] = useState<ReportSelection>(emptySelection);
@@ -141,7 +142,7 @@ function Index() {
   }
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (busy) return;
+    if (busy || submitting.current) return;
     setAttempted(true);
     if (Object.values(validateReport(selection)).some(Boolean) || !selection.type) return;
     if (!participant) {
@@ -149,6 +150,7 @@ function Index() {
       return;
     }
     requestId.current ??= crypto.randomUUID();
+    submitting.current = true;
     setBusy(true);
     setSaveError("");
     try {
@@ -157,6 +159,8 @@ function Index() {
       });
 
       setReport(result);
+      setScreen("confirmation");
+      window.scrollTo({ top: 0 });
 
       captureEvent("student_submitted_problem_report", {
         participant_id: result.userId,
@@ -167,9 +171,8 @@ function Index() {
         submitted_at: result.submittedAt,
       });
 
-      await queryClient.invalidateQueries({ queryKey: ["participant-activity", participant.id] });
-      setScreen("confirmation");
-      window.scrollTo({ top: 0 });
+      // Statistics refresh is secondary: a saved report must confirm immediately.
+      void queryClient.invalidateQueries({ queryKey: ["participant-activity", participant.id] }).catch(() => {});
     } catch (failure) {
       setSaveError(
         failure instanceof Error
@@ -177,6 +180,7 @@ function Index() {
           : "Your report could not be saved. Please try again.",
       );
     } finally {
+      submitting.current = false;
       setBusy(false);
     }
   }
@@ -408,15 +412,15 @@ onClick={() => {
                         type="button"
                         variant="choice"
                         size="touch"
-                        className="type-option"
+                        className={`type-option equipment-${type.toLowerCase()}`}
                         aria-pressed={selection.type === type}
                         onClick={() => chooseType(type)}
                       >
                         {type === "Washer" ? <WashingMachine /> : <Wind />}
                         <span>
-                          {type}
+                          {type === "Washer" ? "Washing machine" : "Dryer"}
                           <span className="type-abbreviation">
-                            {type === "Washer" ? "WM" : "DR"}
+                            {type === "Washer" ? "Left · W1–W6" : "Right · D1–D7"}
                           </span>
                         </span>
                         {selection.type === type && <Check className="type-check" />}
@@ -444,10 +448,17 @@ onClick={() => {
                     {selection.type &&
                       machines[selection.type].map((id) => (
                         <option key={id} value={id}>
-                          {id}
+                          {selection.type === "Washer" ? "Washing machine" : "Dryer"} · {id}
                         </option>
                       ))}
                   </select>
+                  {selection.type && selection.machine && (
+                    <div className={`selected-equipment equipment-${selection.type.toLowerCase()}`} role="status">
+                      {selection.type === "Washer" ? <WashingMachine aria-hidden="true" /> : <Wind aria-hidden="true" />}
+                      <span><span className="selected-equipment-label">Selected equipment</span><strong>{selection.type === "Washer" ? "Washing machine" : "Dryer"} · {selection.machine}</strong></span>
+                      <Check aria-label="Selected" />
+                    </div>
+                  )}
                   <p id="machine-note" className="field-help">
                     Washing machines from the left and dryers from the right.
                   </p>
@@ -512,6 +523,15 @@ onClick={() => {
                   )}
                 </fieldset>
               </fieldset>
+              <section className="review-summary" aria-labelledby="review-title" aria-live="polite" aria-atomic="true">
+                <h2 id="review-title">Your report summary</h2>
+                <dl>
+                  <div><dt>Building</dt><dd>{selection.building || "Not selected"}</dd></div>
+                  <div><dt>Machine type</dt><dd>{selection.type === "Washer" ? "Washing machine" : selection.type || "Not selected"}</dd></div>
+                  <div><dt>Machine identifier</dt><dd>{selection.machine || "Not selected"}</dd></div>
+                  <div><dt>Problem</dt><dd>{selection.issue === otherProblem ? selection.customDescription.trim() || "Description not entered" : selection.issue || "Not selected"}</dd></div>
+                </dl>
+              </section>
               <Button
                 variant="report"
                 size="touch"
@@ -533,7 +553,7 @@ onClick={() => {
             </div>
             <div className="eyebrow">CAMPUS STUDY</div>
             <h1 id="confirmation-title">Report submitted</h1>
-            <p className="intro">Your report has been saved.</p>
+<p className="intro">Your report has been successfully saved for the campus study.</p>
             <dl className="report-summary">
               <div>
                 <dt>Building</dt>
@@ -541,11 +561,12 @@ onClick={() => {
               </div>
               <div>
                 <dt>Machine type</dt>
-                <dd>{report.type}</dd>
+                <dd>{report.type === "Washer" ? "Washing machine" : "Dryer"}</dd>
               </div>
               <div>
                 <dt>Machine</dt>
                 <dd>
+                  {report.type === "Washer" ? "Washing machine" : "Dryer"}
                   <span className="machine-tag">{report.machine}</span>
                 </dd>
               </div>
@@ -575,7 +596,7 @@ onClick={() => {
             </dl>
             <div className="confirmation-notice">
               <Info size={20} />
-              <p>Your report is recorded for the campus study. It does not guarantee repair.</p>
+              <p>Reporting helps document equipment problems for the campus study. It does not guarantee inspection or repair.</p>
             </div>
             <Button variant="report" size="touch" className="primary-action" onClick={reset}>
               Back to start
