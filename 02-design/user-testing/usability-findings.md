@@ -205,36 +205,27 @@ Within 90 seconds, without assistance, the participant:
 
 ## After 3 Sessions: Apply the Decision Rule
 
-- Sessions conducted: 5
-- Successful sessions: 2
+## After 3 Sessions: Apply the Decision Rule
+
+- Sessions conducted: 3
+- Successful sessions: 0
 - Failed sessions: 3
-- Observed success rate: 40%
-- Required success rate: 80% (4 out of 5)
-- Decision: The frozen success criterion was not satisfied. The reporting interaction requires investigation and revision before developing additional features.
+- Decision: The frozen failure threshold has been reached. The reporting interaction requires investigation and revision.
 
-### Key findings
+### Observed issues
 
-- All five participants successfully submitted simulated reports.
-- Two participants selected incorrect equipment.
-- Two participants expressed uncertainty during username entry.
-- One participant received interviewer clarification during login.
-- Two participants completed the correct reporting action independently within the time limit.
-- Both successful participants expected their reports to reach someone responsible for inspecting or repairing the equipment.
+- Sessions 1 and 3 resulted in reports being submitted for incorrect equipment.
+- Sessions 2 and 3 revealed uncertainty about what to enter in the username field.
+- All three participants successfully submitted simulated reports.
+- Session 2 involved interviewer clarification and was therefore not fully independent.
 
-### Proposed improvements
+### Next action
 
-1. Improve username-entry instructions to reduce uncertainty during login.
-2. Improve the visual distinction between washing machines and dryers and make machine identifiers clearer.
-3. Investigate whether displaying the selected equipment more prominently before submission reduces incorrect reports.
-4. Clarify what happens after a report is submitted without promising maintenance or repair that the application cannot guarantee.
+Investigate equipment-selection clarity and username-entry instructions before developing additional features.
 
-### Limitations
+The causes of incorrect equipment selection have not yet been established. Continue collecting evidence under the original frozen test conditions.
 
-Session 2 involved interviewer clarification and was not fully independent. The eligibility of the replacement participant and new testers must also be confirmed. The reported success rate describes the five observed attempts rather than five independently verified eligible sessions.
-
-The findings identify potential usability problems but do not establish their precise causes or demonstrate that the proposed improvements will resolve them. Further independent usability testing is required.
-
-The frozen task, time limit, success criteria and decision rule remain unchanged.
+Participant eligibility and the need for a replacement independent session remain subject to verification.
 
 ## Final Evaluation After 5 Sessions
 
