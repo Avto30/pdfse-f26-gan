@@ -285,25 +285,6 @@ Experiment design, measurement method and frozen decision rules are documented i
 
 No artificial equipment-problem reports will be requested or counted as genuine adoption.
 
-### Proposed next recruitment
-
-| Next person | Channel and evidence | Sent by | Sent? |
-|---|---|---|---|
-| To be identified | Private direct message, previously used for recruitment | AG | Not yet |
-| To be identified | Private direct message, previously used for recruitment | GP | Not yet |
-| To be identified | Private direct message, previously used for recruitment | NJ | Not yet |
-
-Private direct messaging is an available recruitment channel. Its effectiveness has not yet been established.
-
-**Proposed target before Lab 9:** Three additional eligible independent students holding a working production link.
-
-**Exact message sent:** Pending experiment design, freeze and actual recruitment.
-
-This section will be finalized after the next participants have been selected and the messages have actually been sent.
-
-No planned recruitment activity is counted as completed.
-
----
 
 **Current conclusion:** State B.
 
