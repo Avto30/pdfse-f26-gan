@@ -12,8 +12,7 @@
 |---|---|
 | Discovery | Initial research and synthesis completed; six real interview logs documented |
 | Prototype | [V2 published](https://kiulaundryproblemreportingprototype.lovable.app/) and internally verified on desktop and mobile |
-| Formal usability testing | Six attempts conducted; five provisionally independent sessions; 60% success rate; revision implemented |
-| Live product | [KIU Laundry](https://laundrykiu.vercel.app) — Deployed and independently tested |
+| Formal usability testing | Six attempts conducted; five eligible independent sessions; 60% success rate; revision implemented || Live product | [KIU Laundry](https://laundrykiu.vercel.app) — Deployed and independently tested |
 | Application source code | Included in the official team repository under [app/](app/) |
 | North Star metric | Implemented and verified against Supabase records |
 | Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) — Configured and publicly accessible |
@@ -353,7 +352,7 @@ One assisted attempt was excluded from the independent evaluation and replaced w
 | Required success rate | 80% |
 | Decision | Revision required |
 
-The independent evaluation remains subject to confirmation of the replacement participant's eligibility and independence.
+The replacement participant's eligibility and independence were confirmed by the team on 4 December 2026. The final evaluation consists of five eligible independent participants.
 
 The original frozen task, 90-second time limit, success criteria and decision rule remain unchanged.
 
@@ -528,7 +527,6 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 - Observe genuine independent participant activity during the field experiment.
 - Complete the field-week analytics review.
 - Evaluate the frozen prediction using real evidence.
-- Confirm the replacement usability participant's eligibility and independence.
 - Evaluate prototype improvements through future independent usability testing.
 - Monitor the documented session and analytics reliability concerns.
 - Maintain synchronized application source and project documentation.
