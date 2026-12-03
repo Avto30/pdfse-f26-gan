@@ -47,9 +47,17 @@ flowchart LR
 - Supabase credentials remain on the server, not in the student's browser.
 - No email, SMS, WhatsApp, maintenance notification, or external messaging service is part of the MVP journey.
 
-The application uses the original reporting concept but is a separate implementation from the Lovable clickable prototype.
+The Lovable prototype and the deployed Vercel application
+serve different testing purposes but share connected
+application development history.
 
-The Lovable prototype simulates submissions. The Vercel application uses database-backed submissions.
+The Lovable revisions implemented on 3 December 2026
+also affected the production application repository.
+
+The Vercel application uses database-backed submissions.
+Simulated usability-test activity must not count as
+genuine student adoption. Prototype database isolation
+has not been independently verified.
 
 **Historical planning note:** The following sections preserve the original Week 6 architecture plan. Earlier statements about outstanding instrumentation, reconciliation and source-code placement are superseded by the final architecture verification section dated 29 November 2026.
 
@@ -371,3 +379,64 @@ Future application changes must also be synchronized with the official team repo
 - Independent student adoption, formal usability and long-term retention remain to be evaluated.
 
 The original technical planning sections are retained as historical documentation. The current implementation status is defined by this final verification update.
+
+## Architecture verification update — 4 December 2026
+
+The reporting architecture and technology stack remain
+unchanged.
+
+The evidence-based usability revisions improved username
+entry, equipment selection, report summaries and
+submission confirmation.
+
+Session handling and submission reliability were also
+updated.
+
+All six analytics events were reverified in production.
+One controlled successful submission was reconciled
+against one matching Supabase database record.
+
+The corrected production application was deployed
+successfully through Vercel.
+
+### Current application source
+
+- Production source commit: 9cf3254de0d7e042bfe5e999e581ccaef2c4b2f7
+- Official team repository synchronization: 3038cb2fd8ce266f5e3f0d48f7f625495b16e49c
+- Existing files updated: 11
+- Regression test files added: 2
+- Identical files verified through Git hashes: 102
+- Unexpected source differences: 0
+
+Environment files and Lovable-specific metadata remain
+excluded from the official team repository.
+
+Existing team configuration files were preserved.
+The synchronized application was not independently rebuilt.
+
+### Usability evidence
+
+The team completed six prototype usability attempts.
+
+After excluding one assisted attempt, five eligible
+independent sessions remained: three successes and
+two failures.
+
+The required 80% success threshold was not achieved.
+The resulting V2 improvements were implemented and
+internally verified.
+
+Independent testing of the effectiveness of V2 and
+genuine student adoption remain outstanding.
+
+### Evidence
+
+- [Production source](https://github.com/NitaJ5/Laundry/commit/9cf3254de0d7e042bfe5e999e581ccaef2c4b2f7)
+- [Team repository synchronization](https://github.com/Avto30/pdfse-f26-gan/commit/3038cb2fd8ce266f5e3f0d48f7f625495b16e49c)
+- [Analytics verification](../analytics/event-schema.md)
+- [Usability findings](../../02-design/user-testing/usability-findings.md)
+- [Sprint 2 verification](../sprints/sprint-2.md)
+
+The earlier architecture sections are retained as
+historical planning evidence. This update describes
+the latest verified implementation status.
