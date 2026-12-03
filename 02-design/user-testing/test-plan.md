@@ -47,29 +47,31 @@ After the task, we will ask what the tester expected to happen after submitting 
 
 ## Five testers
 
-All five testers must match our ICP: KIU dormitory residents who use shared campus laundry facilities.
+All testers must match our ICP: KIU dormitory residents who use shared campus laundry facilities.
 
 None may be enrolled in the PDFSE-F26 course. At least two must be new participants who were not interviewed during Discovery.
 
-Real names and contact information will remain in private team communication. Only participant codes will appear in the public repository.
+Real names and contact information remain in private team communication. Only participant codes appear in the public repository.
 
-The following candidates, runners, loggers, and dates are proposed. Actual invitations and bookings have not yet been verified.
+| # | Code name | Role | Session runner | Session logger | Actual session date | Status |
+|---|---|---|---|---|---|---|
+| 1 | Log-02 | KIU dormitory resident | Gigi | Nita | 3 Dec 2026 | Done |
+| 2 | Log-05 | KIU dormitory resident | Nita | Avto | 3 Dec 2026 | Done |
+| 3 | Extra-01 | Laundry user | Nita | Gigi | 3 Dec 2026 | Done |
+| 4 | New-01 | KIU dormitory resident | Nita | Gigi | 3 Dec 2026 | Done |
+| 5 | New-02 | KIU dormitory resident | Avto | Nita | 3 Dec 2026 | Done |
 
-| # | Code name | Role (as in our ICP) | Why they fit the ICP | Session runner (asks) | Session logger (writes) | Target day | Status (messaged / booked / done) |
-|---|---|---|---|---|---|---|---|
-| 1 | Log-02 | KIU dormitory resident and shared laundry user | Interview 02 documents recurring use of shared washers and dryers, equipment problems, and repeated availability checks | Gigi | Nita | 23 Nov 2026 | Recontact pending |
-| 2 | Log-05 | KIU dormitory resident and shared laundry user | Interview 05 documents frequent laundry use and problems with equipment condition and availability | Nita | Avto | 24 Nov 2026 | Recontact pending |
-| 3 | Log-06 | KIU dormitory resident and shared laundry user | Interview 06 documents regular use of campus laundry, waiting, and repeated trips to find machines | Avto | Gigi | 25 Nov 2026 | Recontact pending |
-| 4 | New-01 | Prospective KIU dormitory resident using shared laundry | New participant required; eligibility and absence from discovery interviews must be confirmed | Nita | Gigi | 26 Nov 2026 | Recruitment pending |
-| 5 | New-02 | Prospective KIU dormitory resident using shared laundry | New participant required; eligibility and absence from discovery interviews must be confirmed | Avto | Nita | 27 Nov 2026 | Recruitment pending |
+**Recruitment and scheduling update:**
 
-**Recruitment note:**
+The five usability attempts were conducted on 3 December 2026 rather than the originally proposed November dates.
 
-The three returning candidates were identified in the existing prototype plan. Their previous discovery participation does not confirm their availability or consent for usability testing.
+The originally planned participant Log-06 was replaced by Extra-01 for prototype usability testing. This replacement does not change the existing Lab 7 field-week participant assignments.
 
-The two new participant slots have not yet been filled.
+All five attempts are documented in [usability-findings.md](usability-findings.md).
 
-Before finalizing this plan, the team must confirm the participants' eligibility and contact at least three candidates specifically about prototype usability testing. Once a message has actually been sent, update the relevant status to `messaged`. Change it to `booked` only after the session is arranged, and `done` only after the session takes place.
+Participant eligibility and independence remain subject to final confirmation. Session 2 involved interviewer clarification, and an additional independent session may be required.
+
+The original frozen task, success criteria and decision rule remain unchanged.
 
 ## Session protocol (same every time)
 
@@ -89,8 +91,9 @@ Before finalizing this plan, the team must confirm the participants' eligibility
 
 The original frozen scenario specifies Dryer D2 but does not specify a building.
 
-The updated prototype requires building selection. The team will verify that the simulated Dryer D2 is accessible in the selected building before conducting sessions, without changing the frozen task wording or success threshold.
+The updated prototype requires building selection. On 3 December 2026, Nita verified that Dryer D2 was accessible in Buildings F, E, and G. Participants could independently select any building without receiving guidance.
 
+The original frozen task wording, success criteria and time threshold remained unchanged.
 The building chosen by each participant will be recorded. A building-selection problem will be documented as an observation.
 
 Each formal session will be documented in:
@@ -104,10 +107,17 @@ Internal technical checks, teammate reviews, and database verification are not c
 ## Current status
 
 - Original clickable prototype: Built and published.
-- Frozen task and decision rule: Documented.
-- Five candidate testing slots: Proposed.
-- Confirmed usability-test invitations: Not yet verified.
-- Confirmed session bookings: Not yet verified.
-- Completed formal participant sessions: Not yet verified.
+- Frozen task and decision rule: Documented and unchanged.
+- Prototype readiness: Verified on 3 December 2026.
+- Five participant usability attempts: Conducted and documented.
+- Successful attempts: 2.
+- Failed attempts: 3.
+- Observed success rate: 40%.
+- Required success rate: 80%.
+- Decision threshold: Revision required.
+- Participant eligibility and independent-session limitations: Pending final verification.
+- Reporting interaction improvements: Pending.
 
-The plan will be updated as actual recruitment and testing evidence becomes available.
+Detailed observations, results, limitations and proposed improvements are recorded in [usability-findings.md](usability-findings.md).
+
+*Last updated: 3 December 2026.*
