@@ -205,8 +205,6 @@ Within 90 seconds, without assistance, the participant:
 
 ## After 3 Sessions: Apply the Decision Rule
 
-## After 3 Sessions: Apply the Decision Rule
-
 - Sessions conducted: 3
 - Successful sessions: 0
 - Failed sessions: 3
