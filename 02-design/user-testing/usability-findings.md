@@ -303,6 +303,18 @@ The team confirmed the eligibility of the original five participants and confirm
 
 Session 6 was conducted to replace the assisted attempt.
 
+On 4 December 2026, the team confirmed that New-03
+matches the ICP, is not enrolled in PDFSE, and completed
+the frozen task independently in approximately 50 seconds.
+
+The final evaluation of five eligible independent
+participants is therefore confirmed: three successes
+and two failures.
+
+The evidence-based prototype improvements have been
+implemented in V2 and internally verified on desktop
+and mobile. Further independent testing is required
+to measure their effectiveness.
 The original decision remains unchanged: investigate and revise the reporting interaction before developing additional features.
 
 Three successful participants expressed expectations that reporting would lead to equipment inspection, maintenance, or accountability. This reinforces the importance of clearly communicating what happens after a report is submitted.
