@@ -18,16 +18,27 @@ The Week 7 shipping ladder is: (1) public URL works on mobile data; (2) full rep
 
 ## Real hours before the Week 7 lab
 
-The team has agreed on a provisional Sprint 1 capacity of 16.5 person-hours: 14.5 hours for development and 2 hours for independent reviews.
+The team confirmed the original Sprint 1 planned
+capacity of 16.5 person-hours on 4 December 2026:
+14.5 hours for development and 2 hours for
+independent reviews.
 
-| Initials | Hours free (planned) | When, specifically |
-|---|---|---|
-| NJ | 6.5 h (6 development + 0.5 review) | To be scheduled before the Week 7 lab |
-| GP | 4 h (3.5 development + 0.5 review) | To be scheduled before the Week 7 lab |
-| AG | 6 h (5 development + 1 review) | To be scheduled before the Week 7 lab |
-| **Total** | **16.5 h** | Exact working days and times still to be confirmed |
+| Initials | Development | Independent review | Total planned |
+|---|---:|---:|---:|
+| NJ | 6 h | 0.5 h | 6.5 h |
+| GP | 3.5 h | 0.5 h | 4 h |
+| AG | 5 h | 1 h | 6 h |
+| **Total** | **14.5 h** | **2 h** | **16.5 h** |
 
-These are agreed planning allocations, not hours already worked. Each teammate will record their actual work windows before the sprint begins.
+The team estimates that the actual effort may have
+exceeded the original planned capacity.
+
+Exact individual working hours and working windows
+were not recorded, so no precise retrospective
+actual-hour totals are claimed.
+
+All six Sprint 1 stories were completed and
+independently reviewed.
 
 ### Story estimates
 
@@ -289,6 +300,35 @@ Certain failure scenarios and duplicate-protection behavior were verified throug
 
 The application source snapshot does not retroactively establish daily merges into the official team repository.
 
+## Sprint 1 closure confirmation — 4 December 2026
+
+- Original planned capacity: 16.5 person-hours.
+- Completed stories: 6/6.
+- Closed GitHub issues: 6/6.
+- Documented acceptance criteria completed: 53/53.
+- Production analytics events verified: 6/6.
+- Technical shipping-gate rungs passed: 5/5.
+- MVP boundary: Unchanged.
+- Application source: Synchronized with the official team repository.
+- Formal prototype usability evaluation: Completed with five eligible independent participants.
+- Evidence-based prototype revision: Implemented and internally verified.
+
+The team confirmed the original sprint capacity.
+Exact actual working hours remain unrecorded.
+
+The original sprint planning history and documented
+technical limitations are retained.
+
+Sprint 1 is closed. Subsequent product evaluation
+and field-week activities belong to Sprint 2.
+
+### Evidence
+
+- [MVP boundary](../mvp-boundary.md)
+- [Architecture](../architecture/architecture.md)
+- [Analytics event schema](../analytics/event-schema.md)
+- [Usability findings](../../02-design/user-testing/usability-findings.md)
+- [Sprint 2](sprint-2.md)
 Internal technical verification does not establish independent student adoption or replace formal usability testing.
 
 This final update supersedes earlier implementation-status statements while preserving the original sprint planning history.
