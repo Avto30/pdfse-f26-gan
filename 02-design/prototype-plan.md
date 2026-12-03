@@ -182,28 +182,86 @@ These checks are separate from formal participant testing.
 
 ### Formal Usability Testing
 
-Our main experiment remains whether a KIU dormitory resident can independently complete a laundry equipment-problem report.
+On 3 December 2026, the team conducted six usability
+attempts using the original frozen Dryer D2 scenario.
 
-The original scenario involves Dryer D2 completing its cycle but leaving the student's clothes wet.
+Before testing, Nita verified that Dryer D2 was accessible
+in Buildings F, E, and G. Participants could independently
+select any building.
 
-Because the updated prototype requires building selection, the team must agree on the building for this scenario before conducting formal sessions.
+One assisted attempt was excluded from the independent
+evaluation and replaced with an additional session.
 
-**Building selection verification — 3 December 2026**
+Results:
+- Independent sessions: 5
+- Successful sessions: 3
+- Failed sessions: 2
+- Observed independent success rate: 60%
+- Required success rate: 80%
 
-Nita verified that Dryer D2 is accessible in Buildings F, E, and G. The reporting form, wet-clothes problem selection, simulated submission, and confirmation screen all work as expected.
+The replacement participant's eligibility and independence
+remain subject to final confirmation.
 
-Participants may independently select any of the three buildings. The selected building will be recorded during each usability session. No building-selection guidance will be provided.
+The decision threshold required revision of the reporting
+interaction before developing additional features.
 
-The original frozen task, 90-second time limit, success criteria, and decision rule remain unchanged.
+Detailed evidence:
+- [Test plan](user-testing/test-plan.md)
+- [Usability findings](user-testing/usability-findings.md)
+- Decisions 21 and 22 in DECISIONS.md.
 
-This internal verification does not count as a formal participant usability test.
+### Prototype V2 — Evidence-Based Revision
 
-The original success conditions, time limit, and decision rule remain unchanged unless a revision is explicitly agreed upon before formal testing.
+On 3 December 2026, Nita revised the Lovable prototype
+using ChatGPT-assisted instructions based on the observed
+usability problems.
 
-Participants will receive the scenario without being told which buttons or selections to use.
+Implemented improvements:
 
-Formal usability testing has not yet been conducted. Real participant results will be recorded in 02-design/user-testing/usability-findings.md.
+- Clearer username-entry instructions.
+- Stronger visual distinction between washing machines
+  and dryers.
+- Full equipment names and identifiers.
+- Clear highlighting of the selected equipment.
+- A report summary before submission.
+- Improved confirmation wording explaining that reporting
+  does not guarantee inspection or repair.
+
+During internal verification, Nita discovered a submission
+bug that prevented the confirmation page from appearing.
+
+Lovable identified login-session loss as the reported cause
+and implemented a fix. Nita subsequently verified successful
+submission and confirmation.
+
+### Publication and Internal Verification
+
+The revised prototype was published on 3 December 2026.
+
+Public prototype:
+https://kiulaundryproblemreportingprototype.lovable.app/
+
+- Nita verified the published desktop reporting process,
+  including login, equipment selection, report summary,
+  submission and confirmation.
+- Gigi independently tested the published prototype on
+  his phone and confirmed that it worked.
+
+These checks are internal functional verification, not
+additional formal participant usability sessions.
 
 ### Current Status
 
-The first clickable prototype has been built and internally checked. Whether students can independently complete the reporting interaction remains unvalidated until formal usability testing is conducted.
+Prototype V2 has been implemented, published and internally
+verified on desktop and mobile.
+
+The original frozen task, success criteria and decision
+rule remain unchanged.
+
+The improvements have not yet been evaluated through
+additional independent participant usability tests.
+
+Prototype submissions remain separate from genuine
+production reports collected during Lab 7.
+
+Last updated: 3 December 2026.
