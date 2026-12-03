@@ -203,6 +203,38 @@ Within 90 seconds, without assistance, the participant:
 
 **Additional observation:** Similar to Session 4, the participant expected report submission to lead to equipment inspection or repair. This indicates a potential difference between user expectations and the current functionality of the application.
 
+### Session 6 · New-03 · Replacement independent participant
+
+**Date:** 3 December 2026
+**Runner:** NJ
+**Logger:** AG
+
+**Task read:** "You have just finished using dryer D2. The drying cycle completed, but your clothes are still wet. Here is an early prototype of a laundry information system. Show me what you would do, if anything, using it."
+
+| Time | What they did | What they said | Note |
+|---|---|---|---|
+| 0:00 | Task read | — | Session started |
+| Not recorded | Entered a username successfully | — | Login completed |
+| Not recorded | Selected Dryer D2 | — | Correct machine |
+| Not recorded | Selected the corresponding wet-clothes problem | — | Correct problem |
+| Approximately 0:50 | Successfully submitted the report | — | Reporting action completed |
+
+**Time to first tap:** Not recorded.
+
+**Time to completion:** Approximately 50 seconds.
+
+**Assistance requested:** None reported.
+
+**Assistance provided:** None reported.
+
+**Result vs rule:** PASS — the participant successfully completed the correct reporting action within 90 seconds without reported assistance.
+
+**Answer to "What were you expecting to happen?":** The participant expected someone to take responsibility and properly look after the machines. This is a paraphrase of the participant's response.
+
+**Additional observation:** This is the third successful participant who expected reporting to result in equipment inspection, maintenance, or accountability.
+
+**Replacement note:** This session was conducted to replace Session 2 in the independent usability evaluation because Session 2 involved interviewer clarification. The original findings remain documented.
+
 ## After 3 Sessions: Apply the Decision Rule
 
 - Sessions conducted: 3
@@ -257,6 +289,25 @@ Session 2 involved interviewer clarification and was not fully independent. Part
 Further independent usability testing is required to evaluate the proposed improvements.
 
 The frozen task, time limit, success criteria and decision rule remain unchanged.
+## Final Independent Usability Evaluation
+
+- Total attempts conducted: 6
+- Assisted attempts excluded: 1 (Session 2)
+- Independent sessions: 5
+- Successful independent sessions: 3
+- Failed independent sessions: 2
+- Independent success rate: 60%
+- Required success rate: 80%
+
+The team confirmed the eligibility of the original five participants and confirmed that New-01 and New-02 had not previously participated in Discovery.
+
+Session 6 was conducted to replace the assisted attempt.
+
+The original decision remains unchanged: investigate and revise the reporting interaction before developing additional features.
+
+Three successful participants expressed expectations that reporting would lead to equipment inspection, maintenance, or accountability. This reinforces the importance of clearly communicating what happens after a report is submitted.
+
+All six original session records are retained to preserve evidence integrity.
 
 ## Evidence Integrity
 
