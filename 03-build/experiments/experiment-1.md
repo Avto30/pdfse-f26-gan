@@ -173,8 +173,35 @@ Follow-up conversations with the original field-week participants will be record
 
 ## Run log
 
-Actual observations only. Add one entry for each day of the experiment.
+| Participant | Sender | Invitation sent | Eligibility | Exact invitation time |
+|---|---|---|---|---|
+| Exp1-01 | AG | Yes | Confirmed | Unknown |
+| Exp1-02 | GP | Yes | Confirmed | Unknown |
+| Exp1-03 | NJ | Yes | Confirmed | Unknown |
 
+All three teammates confirmed that their assigned
+participants meet the frozen eligibility requirements:
+
+- KIU dormitory resident.
+- Uses shared campus laundry facilities.
+- Not enrolled in PDFSE.
+- Not a member of Team GAN.
+- Not part of the original field-week recruitment cohort.
+
+Total confirmed eligible participants: 3.
+
+Exact invitation timestamps remain unavailable.
+
+Based on the reported sequence of recruitment and
+documentation, the invitations were sent after the
+experiment freeze and before the recruitment
+documentation commit on 4 December 2026.
+
+This is a timeline inferred from the reported sequence,
+not independently verified message timestamps.
+
+The experiment design, thresholds and observation
+deadline remain unchanged.
 ### 4 December 2026 — Launch
 
 - Experiment 1 was frozen before recruitment in commit `399e4f2379abf0f42afeec93fd3c6a2b70b904bc`, at 02:10:31 Asia/Tbilisi time.
@@ -191,6 +218,7 @@ Actual observations only. Add one entry for each day of the experiment.
 **Launch observations:**
 
 - Recruitment messages sent: 3.
+- Confirmed eligible participants: 3.
 - Production links sent: 3.
 - Confirmed message deliveries: unknown.
 - Confirmed website openings: unknown.
