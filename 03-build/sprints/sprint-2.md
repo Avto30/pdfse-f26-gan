@@ -290,21 +290,44 @@ No new application feature is proposed before observing actual student behavior.
 
 ## Field week: who uses it
 
-Participants are selected from existing discovery interviews. Each must be a KIU dormitory resident who uses shared laundry facilities and is not enrolled in the PDFSE course.
+Participants were selected from existing discovery interviews.
+Each participant must be a KIU dormitory resident who uses
+shared laundry facilities and is not enrolled in PDFSE.
 
-Participation is voluntary. Only participant codes and roles are used in the public field-week documentation.
+Participation is voluntary. Only participant codes and roles
+are used in public documentation.
 
-| Code name and role | Log or session they come from | How the link reaches them | Planned sender and date | Opened? |
-|---|---|---|---|---|
-| Log-02 — KIU dormitory resident and shared laundry user | Discovery Interview 02 | Private direct message | GP — 30 November 2026 | Not yet verified |
-| Log-05 — KIU dormitory resident and shared laundry user | Discovery Interview 05 | Private direct message | NJ — 30 November 2026 | Not yet verified |
-| Log-06 — KIU dormitory resident and shared laundry user | Discovery Interview 06 | Private direct message | AG — 30 November 2026 | Not yet verified |
+| Participant | Discovery evidence | Contact method | Sender | Actual contact date | Opened? |
+|---|---|---|---|---|---|
+| Log-02 | Discovery Interview 02 | Private direct message | GP | 3 December 2026 | Not yet verified |
+| Log-05 | Discovery Interview 05 | Private direct message | NJ | 3 December 2026 | Not yet verified |
+| Log-06 | Discovery Interview 06 | Private direct message | AG | 3 December 2026 | Not yet verified |
 
-All three participants have been selected, and the team agreed on 29 November 2026 to contact them on 30 November 2026.
+### Recruitment update
 
-Actual link delivery and opening will be recorded separately.
+All three teammates confirmed that they sent the production
+application link to their assigned participants on
+3 December 2026.
 
-Additional eligible participants may be recruited, up to five in total.
+Production URL:
+https://laundrykiu.vercel.app
+
+The actual contact date was later than the originally
+planned date of 30 November 2026.
+
+Log-02 and Log-05 previously participated in prototype
+usability testing. This prior exposure will be considered
+when interpreting field-week behavior.
+
+Participants were invited to report genuine equipment
+problems voluntarily rather than repeat simulated
+usability-test submissions.
+
+Website openings, reporting-form activity and successful
+genuine reports remain subject to verification.
+
+The original frozen prediction and participant assignments
+remain unchanged.
 
 ### What we tell them
 
