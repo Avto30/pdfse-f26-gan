@@ -69,8 +69,18 @@ The originally planned participant Log-06 was replaced by Extra-01 for prototype
 
 All five attempts are documented in [usability-findings.md](usability-findings.md).
 
-Participant eligibility and independence remain subject to final confirmation. Session 2 involved interviewer clarification, and an additional independent session may be required.
+The team confirmed the eligibility of the original five participants,
+including that New-01 and New-02 had not previously participated
+in Discovery.
 
+An additional participant, New-03, completed the frozen usability
+task on 3 December 2026 in approximately 50 seconds, with Nita
+as runner and Avto as logger.
+
+This session replaces Session 2 in the independent usability
+evaluation because Session 2 involved interviewer clarification.
+
+All six attempts remain documented in usability-findings.md.
 The original frozen task, success criteria and decision rule remain unchanged.
 
 ## Session protocol (same every time)
@@ -109,15 +119,19 @@ Internal technical checks, teammate reviews, and database verification are not c
 - Original clickable prototype: Built and published.
 - Frozen task and decision rule: Documented and unchanged.
 - Prototype readiness: Verified on 3 December 2026.
-- Five participant usability attempts: Conducted and documented.
-- Successful attempts: 2.
-- Failed attempts: 3.
-- Observed success rate: 40%.
+- Total usability attempts: 6.
+- Assisted attempts excluded from independent evaluation: 1.
+- Independent sessions: 5.
+- Successful independent sessions: 3.
+- Failed independent sessions: 2.
+- Independent success rate: 60%.
 - Required success rate: 80%.
 - Decision threshold: Revision required.
-- Participant eligibility and independent-session limitations: Pending final verification.
+- Original participant eligibility: Confirmed by the team.
+- Replacement participant eligibility and independence: Subject to confirmation.
 - Reporting interaction improvements: Pending.
 
-Detailed observations, results, limitations and proposed improvements are recorded in [usability-findings.md](usability-findings.md).
+Detailed evidence is recorded in
+[usability-findings.md](usability-findings.md).
 
 *Last updated: 3 December 2026.*
