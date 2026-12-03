@@ -207,18 +207,45 @@ These checks do not count as formal usability sessions with independent student 
 
 After developing the original clickable prototype, the team continued toward a functional, database-backed application.
 
-The Lovable prototype and the deployed application are different implementations of the same reporting concept.
+The Lovable prototype and the deployed application serve different testing purposes but share connected application development history.
 
 ### Application Repository Structure
 
-The initial copied application corresponded to source commit 639dc7df70b26c8b20fae0f25a36df4473e2791a.
+The functional application was initially developed in the
+NitaJ5/Laundry repository and deployed using Vercel.
 
-On 4 December 2026, GP synchronized the updated production source corresponding to commit 9cf3254de0d7e042bfe5e999e581ccaef2c4b2f7.
+On 29 November 2026, the application source was included
+in the official team repository under app/.
 
-The synchronization updated 11 existing files and added two regression test files. Git hash comparison confirmed 102 identical files, with no unexpected source differences.
+The initial copied application corresponded to source
+commit 639dc7df70b26c8b20fae0f25a36df4473e2791a.
+
+On 4 December 2026, GP synchronized the updated production
+source corresponding to commit
+9cf3254de0d7e042bfe5e999e581ccaef2c4b2f7.
+
+The synchronization updated 11 existing files and added
+two regression test files.
+
+Git hash comparison confirmed 102 identical files,
+with no unexpected source differences.
+
+Environment files and Lovable-specific metadata were
+excluded. Existing team configuration files were preserved.
+
+The original repository retains the development history
+and remains connected to the Vercel deployment.
+
+The synchronized application was not independently rebuilt.
+The source snapshot does not retroactively establish daily
+merges into the official team repository.
+
+Future application changes must also be synchronized with
+the official team repository.
 
 - [Production source](https://github.com/NitaJ5/Laundry/commit/9cf3254de0d7e042bfe5e999e581ccaef2c4b2f7)
 - [Team repository synchronization](https://github.com/Avto30/pdfse-f26-gan/commit/3038cb2fd8ce266f5e3f0d48f7f625495b16e49c)
+- [Original repository resolution](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531)
 
 ### Implemented User Journey
 
