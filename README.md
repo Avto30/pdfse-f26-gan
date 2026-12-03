@@ -12,7 +12,8 @@
 |---|---|
 | Discovery | Initial research and synthesis completed; six real interview logs documented |
 | Prototype | [V2 published](https://kiulaundryproblemreportingprototype.lovable.app/) and internally verified on desktop and mobile |
-| Formal usability testing | Six attempts conducted; five eligible independent sessions; 60% success rate; revision implemented || Live product | [KIU Laundry](https://laundrykiu.vercel.app) — Deployed and independently tested |
+| Formal usability testing | Six attempts conducted; five eligible independent sessions; 60% success rate; revision implemented |
+| Live product | [KIU Laundry](https://laundrykiu.vercel.app) — Deployed and independently tested |
 | Application source code | Included in the official team repository under [app/](app/) |
 | North Star metric | Implemented and verified against Supabase records |
 | Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) — Configured and publicly accessible |
