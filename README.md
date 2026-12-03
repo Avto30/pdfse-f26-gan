@@ -18,8 +18,12 @@
 | North Star metric | Implemented and verified against Supabase records |
 | Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) — Configured and publicly accessible |
 | Sprint 1 | All six stories moved to Done on the project board |
-| Sprint 2 | Three participants contacted; initial analytics observation completed; no independent reporting activity recorded as of 4 December 2026 |
-| Homework 2 | Individual reports and forms submitted by all three members |
+| Sprint 2 | Field-week readout completed; prediction unmet within the measured windows; State B |
+| Lab 8 field-week review | Completed; PostHog and Supabase reconciled at zero non-internal successful reports |
+| Experiment 1 | Frozen and launched on 4 December 2026; three additional recruitment messages sent; results pending |
+| AI feature | AI Reporting Guide selected; standalone evaluation planned |
+| AI Prompt V0 | Completed and committed |
+| AI evaluation set | 10 initial cases completed; expansion and formal evaluation planned for Lab 9 || Homework 2 | Individual reports and forms submitted by all three members |
 | 12-month model | Planned for Week 12 |
 | Pitch deck | Planned for Week 13 |
 | One-pager | Planned for Week 15 |
@@ -498,8 +502,12 @@ on 4 December, and one controlled internal report
 was successfully reconciled between Supabase and PostHog.
 
 The original field-week schedule was missed.
-The frozen prediction remains unchanged and will
-be evaluated in the Lab 8 readout.
+The frozen prediction remains unchanged and was
+evaluated in the completed Lab 8 readout.
+
+The prediction was unmet within both measured
+observation windows. The exact official Lab 8
+cutoff remains unverified.
 
 The absence of recorded reporting events does not
 establish that participants did not visit the website.
@@ -511,7 +519,121 @@ Previous prototype usability testing must be distinguished from genuine voluntar
 Participant contact, product usage and experiment results must be documented using actual evidence. Planned contacts do not count as completed recruitment or adoption.
 
 See the [Sprint 2 Plan](03-build/sprints/sprint-2.md) for the complete experiment plan and responsibilities.
+## Lab 8 — First Real-Data Review
 
+### Field-week results
+
+The final Lab 8 field-week readout was completed
+on 4 December 2026.
+
+**Product state:** B — Live, but no recorded qualifying
+independent usage.
+
+| Measurement | Predicted | Observed |
+|---|---:|---:|
+| Distinct eligible independent participants opening the reporting form | At least 3 | 0 |
+| Distinct genuine successful equipment-problem reports | At least 2 | 0 |
+
+The final measured observation cutoff was
+4 December 2026 at 01:45:57 Asia/Tbilisi time.
+
+PostHog and Supabase reconciled at zero non-internal
+successful reports in both fixed observation windows.
+
+The frozen prediction was unmet within the measured
+periods.
+
+Three original participants were contacted, but
+message delivery, website openings and individual
+eligibility remain incompletely verified.
+
+The absence of recorded reporting activity does not
+prove that nobody visited the website or that
+students do not need the product.
+
+### Evidence-based decision
+
+The widest observable gap was between three production
+links being sent and zero recorded reporting-form
+participants.
+
+The team decided to defer additional reporting-interface
+feature development and prioritize recruitment and
+activation evidence.
+
+This decision is documented in Decision 26 of
+DECISIONS.md.
+
+### Experiment 1
+
+The team designed an experiment to test whether a more
+specific and actionable recruitment message encourages
+eligible independent students to open the reporting form.
+
+- Owner: GP.
+- Supporting teammates: AG / NJ.
+- Frozen: 4 December 2026 at 02:10:31 Asia/Tbilisi time.
+- Launched: 4 December 2026.
+- Additional recruitment messages sent: 3.
+- Success threshold: at least 2 of 3 eligible participants open the reporting form.
+- Failure threshold: 0 of 3 eligible participants open the reporting form, with sufficient evidence.
+- Inconclusive: 1 participant activates, fewer than 3 eligible participants are recruited, or evidence is insufficient.
+- Observation cutoff: 5 December 2026 at 23:59:59 Asia/Tbilisi time.
+
+Individual eligibility, exact invitation times and
+experiment outcomes remain pending verification.
+
+The experiment does not require artificial problem
+reports or changes to the live application.
+
+### AI feature preparation
+
+The team selected a narrowly scoped AI Reporting Guide
+for KIU dormitory students.
+
+The feature provides factual guidance about:
+
+- Username-based application access.
+- Correct equipment selection.
+- Supported equipment-problem categories.
+- Reporting and submission confirmation.
+- Actual product capabilities and limitations.
+
+The assistant must not invent machine availability,
+diagnose faults, guarantee maintenance, access private
+participant records or submit reports automatically.
+
+Students retain control over all reporting actions.
+
+The selected feature is recorded in Decision 27 of
+DECISIONS.md.
+
+Prompt V0 and ten initial evaluation cases have been
+completed. The feature is not integrated into the
+production application.
+
+Formal evaluation and expansion to at least twenty
+cases are planned for Lab 9.
+
+No improvement in AI accuracy, reporting activation
+or genuine adoption is claimed before evaluation.
+
+### Lab 8 documentation
+
+- [Field-week readout](03-build/analytics/break-readout.md)
+- [Experiment 1](03-build/experiments/experiment-1.md)
+- [Sprint 2 plan and final review](03-build/sprints/sprint-2.md)
+- [Decisions 26 and 27](DECISIONS.md)
+- [AI Prompt V0](03-build/evals/prompt-v0.md)
+- [Initial AI evaluation set](03-build/evals/eval-set.md)
+
+All required Lab 8 repository deliverables are present.
+
+Outstanding participant follow-ups, experiment measurement
+and external course submission confirmations are tracked
+separately.
+
+Genuine independent adoption remains unestablished.
 ## Homework 2
 
 Individual Homework 2 reports:
@@ -544,13 +666,39 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 
 ## Next Steps
 
-- Observe genuine independent participant activity during the field experiment.
-- Complete the final same-window reconciliation and field-week readout for Lab 8.
-- Evaluate the frozen prediction using real evidence.
+### Field evidence and Lab 8 closure
+
+- Verify original field-week participant eligibility and website-opening status.
+- Conduct and document the follow-up conversations identified in the Lab 8 readout.
+- Confirm Experiment 1 participant eligibility and actual invitation times.
+- Confirm outstanding course watch-checks and classroom requirements.
+
+### Lab 9 — Milestone 2
+
+- Monitor genuine independent participant activity.
+- Complete Experiment 1 measurement after its frozen observation period.
+- Expand the AI evaluation set to at least twenty cases.
+- Finalize AI authority boundaries, code checks and judge rubric.
+- Run the evaluation cases and record actual outputs.
+- Conduct independent human grading and AI judge calibration.
+- Analyze and document evaluation failures.
+- Define a measurable service-level objective.
+- Prepare the privacy notice and add the required live consent wording.
+- Record an evidence-based pivot-or-persevere decision.
+- Complete the Milestone 2 quality audit.
+- Push the m2-quality tag and submit the required Teams form.
+
+### Continuing product responsibilities
+
 - Evaluate prototype improvements through future independent usability testing.
-- Monitor the documented session and analytics reliability concerns.
+- Monitor documented session and analytics reliability concerns.
 - Maintain synchronized application source and project documentation.
 
-Prototype usability testing and internal technical verification do not establish genuine student adoption or retention.
+Prototype usability testing and internal technical
+verification do not establish genuine student adoption
+or retention.
+
+No artificial reporting activity will be counted as
+genuine adoption.
 
 *Last updated: 4 December 2026.*
