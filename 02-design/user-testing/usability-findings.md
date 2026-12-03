@@ -36,7 +36,7 @@ Within 90 seconds, without assistance, the participant:
 | Log-05 | NJ | AG | Done | FAIL |
 | Log-06 | AG | GP | Done | FAIL |
 | New-01 | NJ | GP | Done | Pass |
-| New-02 | AG | NJ | Pending | — |
+| New-02 | AG | NJ | Done | Pass |
 
 ## Individual Session Findings
 
@@ -169,30 +169,72 @@ Within 90 seconds, without assistance, the participant:
 **Answer to "What were you expecting to happen?":** The participant expected someone to check whether the machines were working properly after the report was submitted. This is a paraphrase of the participant's response.
 
 **Additional observation:** The participant expected reporting to lead to equipment inspection. The current application does not guarantee that submitted reports result in maintenance or inspection.
+### Session 5 · New-02 · KIU dormitory resident
+
+**Date:** 3 December 2026  
+**Runner:** AG  
+**Logger:** NJ
+
+**Task read:** "You have just finished using dryer D2. The drying cycle completed, but your clothes are still wet. Here is an early prototype of a laundry information system. Show me what you would do, if anything, using it."
+
+| Time | What they did | What they said | Note |
+|---|---|---|---|
+| 0:00 | Task read | — | Session started |
+| Immediately | Started interacting with the prototype | — | Exact first-tap timing not recorded |
+| Not recorded | Entered a username | — | Completed independently |
+| Not recorded | Selected a building | — | Building identifier not recorded |
+| Not recorded | Selected Dryer D2 | — | Correct machine |
+| Not recorded | Selected the corresponding wet-clothes problem | — | Correct problem |
+| Approximately 1:00 | Successfully submitted the report | — | Reporting action completed independently |
+
+**Time to first tap:** Immediate; exact timing not recorded.
+
+**Time to completion:** Approximately 60 seconds.
+
+**Assistance requested:** None.
+
+**Assistance provided:** None.
+
+**Result vs rule:** PASS — the participant independently selected the correct dryer and problem and successfully submitted the report within 90 seconds.
+
+**Surprise:** The participant navigated the reporting process independently without encountering the equipment-selection and username-entry difficulties observed in earlier sessions.
+
+**Answer to "What were you expecting to happen?":** The participant expected a message confirming that the report had been sent to people responsible for solving or fixing the dryer's problem. This is a paraphrase of the participant's response.
+
+**Additional observation:** Similar to Session 4, the participant expected report submission to lead to equipment inspection or repair. This indicates a potential difference between user expectations and the current functionality of the application.
 
 ## After 3 Sessions: Apply the Decision Rule
 
-- Sessions conducted: 3
-- Successful sessions: 0
+- Sessions conducted: 5
+- Successful sessions: 2
 - Failed sessions: 3
-- Decision: The frozen failure threshold has been reached. The reporting interaction requires investigation and revision.
+- Observed success rate: 40%
+- Required success rate: 80% (4 out of 5)
+- Decision: The frozen success criterion was not satisfied. The reporting interaction requires investigation and revision before developing additional features.
 
-### Observed issues
+### Key findings
 
-- Sessions 1 and 3 resulted in reports being submitted for incorrect equipment.
-- Sessions 2 and 3 revealed uncertainty about what to enter in the username field.
-- All three participants successfully submitted simulated reports.
-- Session 2 involved interviewer clarification and was therefore not fully independent.
+- All five participants successfully submitted simulated reports.
+- Two participants selected incorrect equipment.
+- Two participants expressed uncertainty during username entry.
+- One participant received interviewer clarification during login.
+- Two participants completed the correct reporting action independently within the time limit.
+- Both successful participants expected their reports to reach someone responsible for inspecting or repairing the equipment.
 
-### Next action
+### Proposed improvements
 
-Investigate equipment-selection clarity and username-entry guidance before developing additional features. Continue collecting usability evidence without changing the frozen task or scoring criteria.
+1. Improve username-entry instructions to reduce uncertainty during login.
+2. Improve the visual distinction between washing machines and dryers and make machine identifiers clearer.
+3. Investigate whether displaying the selected equipment more prominently before submission reduces incorrect reports.
+4. Clarify what happens after a report is submitted without promising maintenance or repair that the application cannot guarantee.
 
-The causes of incorrect equipment selection have not yet been established.
+### Limitations
 
-Participant eligibility and the need for a replacement independent session remain subject to verification.
+Session 2 involved interviewer clarification and was not fully independent. The eligibility of the replacement participant and new testers must also be confirmed. The reported success rate describes the five observed attempts rather than five independently verified eligible sessions.
 
-The evidence-based decision will be recorded in DECISIONS.md.
+The findings identify potential usability problems but do not establish their precise causes or demonstrate that the proposed improvements will resolve them. Further independent usability testing is required.
+
+The frozen task, time limit, success criteria and decision rule remain unchanged.
 
 ## Final Evaluation After 5 Sessions
 
