@@ -18,7 +18,7 @@
 | North Star metric | Implemented and verified against Supabase records |
 | Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) — Configured and publicly accessible |
 | Sprint 1 | All six stories moved to Done on the project board |
-| Sprint 2 | Three participants contacted; independent usage under observation |
+| Sprint 2 | Three participants contacted; initial analytics observation completed; no independent reporting activity recorded as of 4 December 2026 |
 | Homework 2 | Individual reports and forms submitted by all three members |
 | 12-month model | Planned for Week 12 |
 | Pitch deck | Planned for Week 13 |
@@ -101,6 +101,7 @@ The team compared saved Supabase reports against production PostHog events.
 | 27 November, 20:40–21:35 | 4 | 3 | Mismatch |
 | 27 November, 20:50–21:50 | 3 | 3 | Match |
 | 29 November, independent verification by NJ | 1 | 1 | Match |
+| 3 December, 20:15 UTC — controlled NJ verification | 1 | 1 | Match |
 
 The original discrepancy was consistent with the incorrect PostHog project token configuration during initial testing.
 
@@ -482,8 +483,26 @@ The field-week activities were originally scheduled to begin on 30 November 2026
 
 All three teammates confirmed sending the production application link to their assigned participants on 3 December 2026.
 
-Independent participant activity remains under observation. All six analytics events were technically reverified on 4 December, and one controlled internal report was successfully reconciled between Supabase and PostHog.
+The initial field-week analytics observation was
+completed on 4 December 2026 at approximately
+01:03–01:04 Tbilisi time.
 
+- Participants contacted: 3.
+- Participant website openings: Unverified.
+- Filtered reporting-form opening events: 0.
+- Filtered successful submission events: 0.
+- Additional saved database reports since the previous check: 0.
+
+All six analytics events were technically reverified
+on 4 December, and one controlled internal report
+was successfully reconciled between Supabase and PostHog.
+
+The original field-week schedule was missed.
+The frozen prediction remains unchanged and will
+be evaluated in the Lab 8 readout.
+
+The absence of recorded reporting events does not
+establish that participants did not visit the website.
 Internal technical activity is excluded from the field-week experiment.
 The participant assignments and frozen prediction remain unchanged.
 
@@ -509,7 +528,7 @@ Our research findings, hypothesis verdicts, prototype direction, usability resul
 
 The team uses interview evidence, functional verification, analytics reconciliation and usability findings to determine which assumptions are supported and which need further investigation.
 
-Decisions 21 and 22 document the original usability results, replacement session and evidence-based revision decision.
+Decisions 21, 22 and 25 document the original usability results, replacement session, evidence-based revision and final confirmed independent evaluation.
 
 AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 
@@ -526,8 +545,7 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 ## Next Steps
 
 - Observe genuine independent participant activity during the field experiment.
-- Complete the field-week analytics review.
-- Evaluate the frozen prediction using real evidence.
+- Complete the final same-window reconciliation and field-week readout for Lab 8.- Evaluate the frozen prediction using real evidence.
 - Evaluate prototype improvements through future independent usability testing.
 - Monitor the documented session and analytics reliability concerns.
 - Maintain synchronized application source and project documentation.
