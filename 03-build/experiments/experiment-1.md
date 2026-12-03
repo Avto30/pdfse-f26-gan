@@ -173,6 +173,15 @@ Follow-up conversations with the original field-week participants will be record
 
 ## Run log
 
+Actual observations only. Add one entry for each day of the experiment.
+
+### 4 December 2026 — Launch
+
+- Experiment 1 was frozen before recruitment in commit `399e4f2379abf0f42afeec93fd3c6a2b70b904bc`, at 02:10:31 Asia/Tbilisi time.
+- All three teammates subsequently confirmed sending their assigned recruitment messages.
+- The experiment was launched on 4 December 2026.
+- Exact invitation and launch timestamps remain unverified.
+
 | Participant | Sender | Invitation sent | Eligibility | Exact invitation time |
 |---|---|---|---|---|
 | Exp1-01 | AG | Yes | Confirmed | Unknown |
@@ -188,32 +197,13 @@ participants meet the frozen eligibility requirements:
 - Not a member of Team GAN.
 - Not part of the original field-week recruitment cohort.
 
-Total confirmed eligible participants: 3.
+Based on the reported recruitment and documentation
+sequence, invitations were sent after the experiment
+freeze and before the recruitment documentation
+commit on 4 December 2026.
 
-Exact invitation timestamps remain unavailable.
-
-Based on the reported sequence of recruitment and
-documentation, the invitations were sent after the
-experiment freeze and before the recruitment
-documentation commit on 4 December 2026.
-
-This is a timeline inferred from the reported sequence,
-not independently verified message timestamps.
-
-The experiment design, thresholds and observation
-deadline remain unchanged.
-### 4 December 2026 — Launch
-
-- Experiment 1 was frozen before recruitment in commit `399e4f2379abf0f42afeec93fd3c6a2b70b904bc`, at 02:10:31 Asia/Tbilisi time.
-- All three teammates subsequently confirmed sending their assigned recruitment messages.
-- The experiment was launched on 4 December 2026.
-- Exact invitation and launch timestamps remain unverified.
-
-| Participant | Sender | Invitation sent | Eligibility |
-|---|---|---|---|
-| Exp1-01 | AG | Yes | Pending final confirmation |
-| Exp1-02 | GP | Yes | Pending final confirmation |
-| Exp1-03 | NJ | Yes | Pending final confirmation |
+This is an inferred timeline, not independently
+verified message timestamps.
 
 **Launch observations:**
 
@@ -225,15 +215,22 @@ deadline remain unchanged.
 - Distinct eligible reporting-form participants: pending measurement.
 - Successful genuine reports: pending measurement.
 
-Recruitment evidence and the invitation wording are documented in Section 8 of `03-build/analytics/break-readout.md`.
+Recruitment evidence and invitation wording are
+documented in Section 8 of
+`03-build/analytics/break-readout.md`.
 
-The frozen experiment design, thresholds and decision rules remain unchanged.
+The frozen experiment design, thresholds and
+decision rules remain unchanged.
 
 No experiment outcome is claimed at launch.
 
 ### 5 December 2026 — Observation and final measurement
 
 Pending actual observations.
+
+The experiment ends on 5 December 2026 at
+23:59:59 Asia/Tbilisi time.
+
 
 The experiment ends on 5 December 2026 at 23:59:59 Asia/Tbilisi time.
 
