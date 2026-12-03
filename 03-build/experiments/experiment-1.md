@@ -175,8 +175,39 @@ Follow-up conversations with the original field-week participants will be record
 
 Actual observations only. Add one entry for each day of the experiment.
 
-- 4 December 2026: Pending launch and actual observations.
-- 5 December 2026: Pending observation and final measurement.
+### 4 December 2026 — Launch
+
+- Experiment 1 was frozen before recruitment in commit `399e4f2379abf0f42afeec93fd3c6a2b70b904bc`, at 02:10:31 Asia/Tbilisi time.
+- All three teammates subsequently confirmed sending their assigned recruitment messages.
+- The experiment was launched on 4 December 2026.
+- Exact invitation and launch timestamps remain unverified.
+
+| Participant | Sender | Invitation sent | Eligibility |
+|---|---|---|---|
+| Exp1-01 | AG | Yes | Pending final confirmation |
+| Exp1-02 | GP | Yes | Pending final confirmation |
+| Exp1-03 | NJ | Yes | Pending final confirmation |
+
+**Launch observations:**
+
+- Recruitment messages sent: 3.
+- Production links sent: 3.
+- Confirmed message deliveries: unknown.
+- Confirmed website openings: unknown.
+- Distinct eligible reporting-form participants: pending measurement.
+- Successful genuine reports: pending measurement.
+
+Recruitment evidence and the invitation wording are documented in Section 8 of `03-build/analytics/break-readout.md`.
+
+The frozen experiment design, thresholds and decision rules remain unchanged.
+
+No experiment outcome is claimed at launch.
+
+### 5 December 2026 — Observation and final measurement
+
+Pending actual observations.
+
+The experiment ends on 5 December 2026 at 23:59:59 Asia/Tbilisi time.
 
 ## Result
 
