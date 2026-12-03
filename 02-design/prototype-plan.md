@@ -51,8 +51,7 @@ The prototype will use simulated machine identifiers and will not submit reports
 - Laundry notifications or reminders
 - AI chatbots
 - Payments or subscriptions
-- Student accounts or login systems
-- Maintenance dashboards
+- Full student authentication and verified identity systems- Maintenance dashboards
 - Promises of automatic repair requests
 
 Viewing other students' reports may be explored in a later version, but it is not part of this first prototype.
@@ -129,17 +128,20 @@ Before testing, the team will confirm participant eligibility, availability, and
 
 Our team created its first clickable laundry-problem reporting prototype using Lovable.
 
-*Published prototype:* [KIU Laundry — Problem Reporting Prototype]https://kiulaundryproblemreportingprototype.lovable.app
+*Published prototype:* [KIU Laundry — Problem Reporting Prototype](https://kiulaundryproblemreportingprototype.lovable.app/)
 
 The prototype follows our original decision to test whether students can independently submit reports about problems with shared washing machines and dryers.
 
 ### Implemented Features
-
-The clickable prototype includes three screens:
+The implemented clickable prototype includes four main screens:
 
 1. Reporting start screen.
-2. Machine-problem reporting form.
-3. Simulated submission confirmation.
+2. Username entry.
+3. Machine-problem reporting form.
+4. Submission confirmation.
+
+Username entry provides lightweight participant identification,
+not secure student authentication.
 
 The reporting form includes:
 
@@ -261,7 +263,32 @@ rule remain unchanged.
 The improvements have not yet been evaluated through
 additional independent participant usability tests.
 
-Prototype submissions remain separate from genuine
-production reports collected during Lab 7.
+### Production Integration — 4 December 2026
 
-Last updated: 3 December 2026.
+The Lovable revisions also affected the application
+repository connected to the Vercel production deployment.
+
+The team subsequently reverified all six custom analytics
+events, report submission, database persistence, statistics
+functionality and internal-user filtering.
+
+Production confirmation wording was corrected to avoid
+describing genuine equipment-problem reports as simulated.
+
+The revised production source was synchronized with the
+official team repository.
+
+Evidence:
+- [Production source](https://github.com/NitaJ5/Laundry/commit/9cf3254de0d7e042bfe5e999e581ccaef2c4b2f7)
+- [Source synchronization](https://github.com/Avto30/pdfse-f26-gan/commit/3038cb2fd8ce266f5e3f0d48f7f625495b16e49c)
+- [Analytics verification](../03-build/analytics/event-schema.md)
+- [Sprint 2 documentation](../03-build/sprints/sprint-2.md)
+
+Simulated usability-test submissions and controlled internal
+technical reports must not be counted as genuine independent
+student adoption.
+
+The frozen usability-test results and field-week prediction
+remain unchanged.
+
+*Last updated: 4 December 2026.*
