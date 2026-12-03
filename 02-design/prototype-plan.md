@@ -203,7 +203,10 @@ Results:
 - Required success rate: 80%
 
 The replacement participant's eligibility and independence
-remain subject to final confirmation.
+were confirmed by the team on 4 December 2026.
+
+The final evaluation consists of five eligible independent
+participants, with three successes and two failures.
 
 The decision threshold required revision of the reporting
 interaction before developing additional features.
