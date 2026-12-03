@@ -228,7 +228,7 @@ The roadmap change will be recorded separately in `DECISIONS.md` after team agre
 
 ## 8. Who is next
 
-**Our field table as a funnel:**
+**Our original field table as a funnel:**
 
 - Asked: 3
 - Links sent: 3
@@ -236,6 +236,54 @@ The roadmap change will be recorded separately in `DECISIONS.md` after team agre
 - Website opened: unknown
 - First recorded reporting-form action: 0
 - North Star reached: 0
+
+### Experiment 1 recruitment
+
+Following the freeze of Experiment 1 on 4 December 2026, the team sent new recruitment messages to three additional prospective participants.
+
+| Next person (code and role) | Channel and evidence | Sent by | Sent? |
+|---|---|---|---|
+| Exp1-01 — dormitory student | Private direct message; previously used recruitment channel | AG | Yes — 4 December 2026 |
+| Exp1-02 — dormitory student | Private direct message; previously used recruitment channel | GP | Yes — 4 December 2026 |
+| Exp1-03 — dormitory student | Private direct message; previously used recruitment channel | NJ | Yes — 4 December 2026 |
+
+Private direct messaging was retained as the recruitment channel to keep the experiment focused on changing the invitation wording.
+
+### Exact recruitment message
+
+> Hey! Our team is testing a laundry equipment-problem reporting website for a university project. We previously sent the link to three students, but no reporting-form activity was recorded during our observation period.
+>
+> Could you open the website and access the reporting form by the end of December 5?
+>
+> https://laundrykiu.vercel.app
+>
+> We record pseudonymous usage events for our university project. Participation is voluntary. You don't need to submit a report unless you have experienced a genuine laundry equipment problem. Reports do not guarantee maintenance or repair.
+
+### Recruitment status
+
+| Measurement | Count |
+|---|---:|
+| Target additional eligible participants | 3 |
+| Recruitment messages sent | 3 |
+| Production links sent | 3 |
+| Confirmed deliveries | Unknown |
+| Confirmed website openings | Unknown |
+| Reporting-form participants | Pending measurement |
+| Successful genuine reports | Pending measurement |
+
+All three teammates confirmed sending their assigned messages.
+
+Exact sending times, individual eligibility confirmation, message delivery and subsequent participant activity remain subject to verification.
+
+**Target before Lab 9:** Three additional eligible independent students holding a working production link.
+
+The sending target of three invitations has been reached. Delivery, eligibility and activation must still be verified.
+
+The original field-week cohort remains separate from the Experiment 1 cohort.
+
+Experiment design, measurement method and frozen decision rules are documented in `03-build/experiments/experiment-1.md`.
+
+No artificial equipment-problem reports will be requested or counted as genuine adoption.
 
 ### Proposed next recruitment
 
