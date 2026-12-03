@@ -27,5 +27,8 @@ This log records how AI tools supported our team's documentation, analysis, and 
 
 **Wk7** · Team GAN · ChatGPT · Assisted with final documentation consistency checks across shared project files and individual Homework 2 reports. AI-generated drafts were based on existing project documentation, GitHub evidence and team-confirmed information. Outstanding requirements and testing limitations were preserved. No independent participant activity or experiment results were fabricated.
 
+**Wk5/Wk6 catch-up — 3 December 2026** · Nita Javelidze · ChatGPT · Assisted with documenting usability sessions, evaluating results against the frozen success criteria, identifying recurring usability problems, and preparing evidence-based prototype improvements. All participant observations and results came from actual testing conducted by the team.
+
+**Wk5/Wk6 catch-up — 3 December 2026** · Nita Javelidze · Lovable · Implemented clearer username instructions, improved equipment selection, selected-machine highlighting, a pre-submission report summary, and clearer confirmation wording. During internal verification, a submission bug was discovered. Lovable identified login-session loss as the reported cause and implemented a fix. Nita verified the revised published prototype on desktop, and Gigi independently verified it on his phone. These checks were internal functional tests, not formal participant usability tests.
 
 **Note:** AI assistance was used for writing, structuring, analyzing documentation, and generating the clickable prototype. Interview findings were based on the team's collected evidence, and AI-generated text was reviewed against the available interview logs. The team remains responsible for the submitted work.
