@@ -13,16 +13,17 @@
 
 *Last updated:* 4 December 2026
 
-*Planning status:* All five technical shipping-gate
-rungs have passed. All six Sprint 1 stories are closed,
-and the latest production source is synchronized with
-the official team repository. The field-week prediction
-was frozen on 29 November 2026. All three selected
-participants were contacted on 3 December 2026.
-The initial analytics observation was completed on
-4 December 2026. Genuine independent usage has not
-yet been recorded. The final field-week evaluation
-will be documented as part of Lab 8.
+*Planning status:* All five technical shipping-gate rungs have passed. All six Sprint 1 stories are closed, and the latest production source is synchronized with the official team repository.
+
+The field-week prediction was frozen on 29 November 2026. All three selected participants were contacted on 3 December 2026.
+
+The final Lab 8 readout was completed on 4 December 2026. PostHog and Supabase reconciled at zero qualifying non-internal successful reports in both measured observation windows.
+
+The frozen prediction was unmet within the measured periods. The project remains in State B.
+
+Experiment 1 was subsequently frozen and launched, with three additional recruitment messages sent on 4 December 2026.
+
+Participant eligibility, website-opening confirmation and genuine independent adoption remain outstanding.
 
 ## Sprint 1 review
 
@@ -554,9 +555,9 @@ genuine student adoption remain outstanding.
 - [x] Complete the initial delayed analytics observation.
 - [x] Document the missed original field-week schedule.
 - [ ] Verify participant eligibility for field-week analysis and actual website openings where possible.
-- [ ] Complete same-window independent-report reconciliation.
-- [ ] Evaluate the frozen prediction in the Lab 8 readout.
-- [ ] Record an evidence-based decision about the next iteration.
+- [x] Complete same-window independent-report reconciliation.
+- [x] Evaluate the frozen prediction in the Lab 8 readout.
+- [x] Record an evidence-based decision about the next iteration.
 
 ## Current sprint conclusion
 
@@ -674,3 +675,91 @@ This is an initial observation, not the final readout
 of the delayed field experiment.
 
 *Last updated: 4 December 2026.*
+## Final Lab 8 Review — 4 December 2026
+
+### Field-week outcome
+
+| Measurement | Predicted | Observed |
+|---|---:|---:|
+| Distinct eligible independent reporting-form participants | At least 3 | 0 |
+| Distinct genuine successful equipment-problem reports | At least 2 | 0 |
+
+The final observation cutoff was 4 December 2026 at
+01:45:57 Asia/Tbilisi time.
+
+PostHog and Supabase reconciled at zero non-internal
+successful reports in both fixed observation windows.
+
+One controlled internal report appeared in both
+overlapping windows and was excluded.
+
+The frozen prediction was unmet within the measured
+periods. The original field-week schedule was missed,
+and the official Lab 8 cutoff remains unverified.
+
+**Product state:** B — Live, but no recorded qualifying
+independent usage.
+
+### Evidence-based decision
+
+The widest observable gap was between three production
+links being sent and zero recorded reporting-form
+participants.
+
+The team decided to defer additional reporting-interface
+development and investigate recruitment and activation
+through a frozen experiment.
+
+This decision is recorded as Decision 26 in DECISIONS.md.
+
+### Experiment 1
+
+- Owner: GP.
+- Supporting teammates: AG / NJ.
+- Frozen on 4 December 2026 at 02:10:31 Asia/Tbilisi time.
+- Freeze commit: 399e4f2379abf0f42afeec93fd3c6a2b70b904bc.
+- Launch date: 4 December 2026.
+- Additional recruitment messages sent: 3.
+- Individual eligibility and exact sending times: pending verification.
+- Primary metric: distinct eligible experiment participants opening the reporting form.
+- Final observation cutoff: 5 December 2026 at 23:59:59 Asia/Tbilisi time.
+- Result: pending completion of the observation period.
+
+The frozen design, thresholds and decision rules remain
+unchanged.
+
+### AI feature preparation
+
+The team selected a narrowly scoped AI Reporting Guide
+to help students understand application access, equipment
+selection, reporting and submission outcomes.
+
+The feature is recorded in Decision 27 in DECISIONS.md.
+
+Prompt V0 and ten initial evaluation cases have been
+completed and committed.
+
+The feature is not deployed, and no improvement in
+activation or AI evaluation performance is claimed.
+
+### Lab 8 deliverable evidence
+
+- [Field-week readout](../analytics/break-readout.md)
+- [Experiment 1](../experiments/experiment-1.md)
+- [Decisions 26 and 27](../../DECISIONS.md)
+- [AI Prompt V0](../evals/prompt-v0.md)
+- [Initial ten-case evaluation set](../evals/eval-set.md)
+
+### Outstanding evidence and carryover
+
+- Confirm original participant eligibility and website-opening status.
+- Conduct the follow-up conversations identified in the readout.
+- Confirm Experiment 1 participant eligibility and actual invitation times.
+- Monitor genuine independent participant activity.
+- Evaluate Experiment 1 after its frozen observation period.
+- Expand and formally evaluate the AI feature during Lab 9.
+
+The original Sprint 2 prediction remains unchanged.
+
+No internal or artificial reporting activity will be
+counted as genuine adoption.
