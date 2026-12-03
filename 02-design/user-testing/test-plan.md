@@ -151,7 +151,4 @@ Detailed evidence:
 - [Prototype plan](../prototype-plan.md)
 
 *Last updated: 4 December 2026.*
-Detailed evidence is recorded in
-[usability-findings.md](usability-findings.md).
 
-*Last updated: 3 December 2026.*
