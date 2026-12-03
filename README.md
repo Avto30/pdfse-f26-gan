@@ -11,14 +11,14 @@
 | Deliverable | Status |
 |---|---|
 | Discovery | Initial research and synthesis completed; six real interview logs documented |
-| Prototype | V2 published and internally verified on desktop and mobile |
+| Prototype | [V2 published](https://kiulaundryproblemreportingprototype.lovable.app/) and internally verified on desktop and mobile |
 | Formal usability testing | Six attempts conducted; five provisionally independent sessions; 60% success rate; revision implemented |
 | Live product | [KIU Laundry](https://laundrykiu.vercel.app) — Deployed and independently tested |
 | Application source code | Included in the official team repository under [app/](app/) |
 | North Star metric | Implemented and verified against Supabase records |
 | Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) — Configured and publicly accessible |
 | Sprint 1 | All six stories moved to Done on the project board |
-| Sprint 2 | Field-week plan and prediction documented; field testing pending |
+| Sprint 2 | Three participants contacted; independent usage under observation |
 | Homework 2 | Individual reports and forms submitted by all three members |
 | 12-month model | Planned for Week 12 |
 | Pitch deck | Planned for Week 13 |
@@ -175,7 +175,7 @@ The prototype includes:
 - An option to describe a different problem.
 - Validation preventing incomplete submissions.
 
-The clickable prototype uses simulated reports and does not submit reports to the production database or send maintenance requests.
+Prototype usability submissions are simulated testing activity and must not count as genuine student reports. The isolation of prototype data from the production database has not been independently verified. Neither interface automatically sends maintenance requests.
 
 ### Prototype Development and Internal Review
 
@@ -211,25 +211,14 @@ The Lovable prototype and the deployed application are different implementations
 
 ### Application Repository Structure
 
-The functional application was initially developed in the separate NitaJ5/Laundry repository and deployed using Vercel.
+The initial copied application corresponded to source commit 639dc7df70b26c8b20fae0f25a36df4473e2791a.
 
-On 29 November 2026, the application source code was included in the official team repository under `app/`.
+On 4 December 2026, GP synchronized the updated production source corresponding to commit 9cf3254de0d7e042bfe5e999e581ccaef2c4b2f7.
 
-The copied application corresponds to the original source commit:
+The synchronization updated 11 existing files and added two regression test files. Git hash comparison confirmed 102 identical files, with no unexpected source differences.
 
-`639dc7df70b26c8b20fae0f25a36df4473e2791a`
-
-The application source, dependencies, database migrations and build configuration were compared against the original repository.
-
-Environment files and Lovable-specific project metadata were excluded. Hidden configuration files were restored, including `.gitignore`, `.prettierrc` and `.prettierignore`.
-
-The original repository retains the development history and remains connected to the existing Vercel deployment.
-
-The copied application was not independently rebuilt. The original development history does not retroactively establish daily merges into the official team repository.
-
-Future application changes must also be synchronized with the team repository.
-
-Repository resolution evidence is documented in [Issue #6](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531).
+- [Production source](https://github.com/NitaJ5/Laundry/commit/9cf3254de0d7e042bfe5e999e581ccaef2c4b2f7)
+- [Team repository synchronization](https://github.com/Avto30/pdfse-f26-gan/commit/3038cb2fd8ce266f5e3f0d48f7f625495b16e49c)
 
 ### Implemented User Journey
 
@@ -366,7 +355,7 @@ The revised prototype was published on 3 December 2026. Nita verified the publis
 
 These internal checks do not establish an improved participant usability success rate.
 
-The Lovable prototype revision is separate from the production Vercel application.
+The Lovable revisions also affected the application repository connected to Vercel. The revised production application was subsequently technically reverified and synchronized with the official team repository.
 
 ### Testing Evidence
 
@@ -462,8 +451,13 @@ Internal teammate testing and simulated prototype submissions do not count towar
 | AG | Interview Log 06 | 4 hours |
 | Total | Three planned participant contacts | 12 hours |
 
-The field-week activities were originally scheduled to begin on 30 November 2026. Actual participant contact and field testing remain outstanding as of 3 December 2026.
+The field-week activities were originally scheduled to begin on 30 November 2026.
 
+All three teammates confirmed sending the production application link to their assigned participants on 3 December 2026.
+
+Independent participant activity remains under observation. All six analytics events were technically reverified on 4 December, and one controlled internal report was successfully reconciled between Supabase and PostHog.
+
+Internal technical activity is excluded from the field-week experiment.
 The participant assignments and frozen prediction remain unchanged.
 
 Previous prototype usability testing must be distinguished from genuine voluntary reporting through the production application.
@@ -504,15 +498,14 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 
 ## Next Steps
 
-- Conduct the Sprint 2 field-week experiment.
-- Contact the planned eligible participants.
-- Observe genuine student reporting activity.
-- Evaluate the frozen field-week prediction using real evidence.
+- Observe genuine independent participant activity during the field experiment.
+- Complete the field-week analytics review.
+- Evaluate the frozen prediction using real evidence.
 - Confirm the replacement usability participant's eligibility and independence.
-- Evaluate the effectiveness of the prototype improvements through future independent usability testing.
-- Maintain synchronized application code in the official team repository.
-- Continue documenting project decisions and AI-assisted work.
+- Evaluate prototype improvements through future independent usability testing.
+- Monitor the documented session and analytics reliability concerns.
+- Maintain synchronized application source and project documentation.
 
 Prototype usability testing and internal technical verification do not establish genuine student adoption or retention.
 
-*Last updated: 3 December 2026.*
+*Last updated: 4 December 2026.*
