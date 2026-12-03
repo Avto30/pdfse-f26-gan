@@ -35,7 +35,7 @@ Within 90 seconds, without assistance, the participant:
 | Log-02 | GP | NJ | Done | FAIL |
 | Log-05 | NJ | AG | Done | FAIL |
 | Log-06 | AG | GP | Done | FAIL |
-| New-01 | NJ | GP | Pending | — |
+| New-01 | NJ | GP | Done | Pass |
 | New-02 | AG | NJ | Pending | — |
 
 ## Individual Session Findings
@@ -138,6 +138,37 @@ Within 90 seconds, without assistance, the participant:
 **Answer to "What were you expecting to happen?":** The participant appeared to say that he expected his clothes to become dry. The response was not clearly understood by the observers and is therefore not presented as a verified quotation.
 
 **Participant note:** Previous discovery participation and eligibility must be confirmed before counting this participant toward the required new-tester slots.
+### Session 4 · New-01 · KIU dormitory resident
+
+**Date:** 3 December 2026  
+**Runner:** NJ  
+**Logger:** GP
+
+**Task read:** "You have just finished using dryer D2. The drying cycle completed, but your clothes are still wet. Here is an early prototype of a laundry information system. Show me what you would do, if anything, using it."
+
+| Time | What they did | What they said | Note |
+|---|---|---|---|
+| 0:00 | Task read | — | Session started |
+| Immediately | Started interacting with the prototype | — | Exact first-tap timing not recorded |
+| Not recorded | Selected Dryer D2 | — | Correct machine |
+| Not recorded | Selected "Clothes remained wet" | — | Correct problem |
+| Approximately 0:40 | Successfully submitted the report | — | Reporting action completed independently |
+
+**Time to first tap:** Immediate; exact timing not recorded.
+
+**Time to completion:** Approximately 40 seconds.
+
+**Assistance requested:** None.
+
+**Assistance provided:** None.
+
+**Result vs rule:** PASS — the participant independently selected the correct dryer and problem and successfully submitted the report within 90 seconds.
+
+**Surprise:** Unlike the previous participants, this participant completed the correct reporting action without requesting clarification or selecting incorrect equipment.
+
+**Answer to "What were you expecting to happen?":** The participant expected someone to check whether the machines were working properly after the report was submitted. This is a paraphrase of the participant's response.
+
+**Additional observation:** The participant expected reporting to lead to equipment inspection. The current application does not guarantee that submitted reports result in maintenance or inspection.
 
 ## After 3 Sessions: Apply the Decision Rule
 
@@ -165,8 +196,8 @@ The evidence-based decision will be recorded in DECISIONS.md.
 
 ## Final Evaluation After 5 Sessions
 
-- Sessions conducted: 3
-- Successful sessions: 0
+- Sessions conducted: 4
+- Successful sessions: 1
 - Failed sessions: 3
 - Decision: Revision threshold reached. Final evaluation remains pending completion of the remaining eligible independent sessions.
 
