@@ -13,7 +13,16 @@
 
 *Last updated:* 29 November 2026
 
-*Planning status:* Production analytics implementation and technical verification are completed. Application source code has been included in the official team repository. All six Sprint 1 stories have been moved to Done on the GitHub project board. Team availability, participant selection, planned contact dates and the field-week prediction have been agreed. Actual participant contact, independent usage, experiment results and remaining documentation requirements are pending.
+*Planning status:* All five technical shipping-gate
+rungs have passed. All six Sprint 1 stories are closed,
+and the latest production source is synchronized with
+the official team repository. The field-week prediction
+was frozen on 29 November 2026. All three selected
+participants were contacted on 3 December 2026.
+The initial analytics observation was completed on
+4 December 2026. Genuine independent usage has not
+yet been recorded. The final field-week evaluation
+will be documented as part of Lab 8.
 
 ## Sprint 1 review
 
@@ -259,17 +268,18 @@ The technical implementation and review portions have now been completed. The re
 
 | Task | Owner | Reviewer or supporting teammate | Status |
 |---|---|---|---|
-| Confirm Log-02 and arrange contact | GP | Team | Selected; contact planned for 30 November |
-| Confirm Log-05 and arrange contact | NJ | Team | Selected; contact planned for 30 November |
-| Confirm Log-06 and arrange contact | AG | Team | Confirmed; contact planned for 30 November |
-| Confirm actual remaining working hours | Team | Team | Confirmed: 4 h each on 30 November |
+| Contact Log-02 | GP | Team | Contacted on 3 December |
+| Contact Log-05 | NJ | Team | Contacted on 3 December |
+| Contact Log-06 | AG | Team | Contacted on 3 December |
+| Confirm planned working hours | Team | Team | Confirmed: 4 h each |
 | Agree and freeze the prediction | Team | Team | Frozen on 29 November 2026 |
-| Send production links after prediction confirmation | NJ / GP / AG | Team | Pending verification |
-| Monitor genuine usage | AG | NJ / GP | Pending |
-| Conduct the mid-week analytics review | AG | NJ / GP | Planned for 2 December, subject to Lab 8 timing |
-| Reconcile genuine successful reports against Supabase | AG | NJ | Pending |
+| Send production links | NJ / GP / AG | Team | Completed on 3 December |
+| Monitor genuine usage | AG | NJ / GP | Initial observation completed |
+| Conduct analytics review | AG | NJ / GP | Initial delayed review completed on 4 December |
+| Verify participant website openings | Team | Team | Unverified |
+| Reconcile genuine successful reports against Supabase | AG | NJ | Pending Lab 8 readout |
 | Document standalone S1 and S3 reviews | AG | NJ | Completed |
-| Complete remaining documentation and course requirements | Team | Team | In progress |
+| Complete remaining documentation | Team | Team | In progress |
 
 ### Original proposed sprint allocation
 
@@ -419,20 +429,33 @@ AG will inspect the dashboard and record:
 - Any discrepancy between PostHog successful-submission events and Supabase reports.
 - One evidence-based action to take, or no change if the evidence is insufficient.
 
+
 ### Mid-week observation
+
+The originally proposed review date of 2 December
+2026 was missed because participant recruitment
+occurred later than planned.
 
 | Observation | Result |
 |---|---|
-| Date and time | Pending |
-| Independent participants contacted | Pending |
-| Participants opening the link | Pending |
-| Independent reporting-form users | Pending |
-| Distinct successful reports | Pending |
-| Reconciliation result | Pending |
-| Observed problem or drop-off | Pending |
-| Decision and supporting evidence | Pending |
+| Actual initial review | 4 December 2026, approximately 01:03–01:04 Tbilisi time |
+| Participants contacted | 3 |
+| Participants opening the link | Unknown |
+| Recorded filtered reporting-form opening events | 0 |
+| Recorded filtered successful submission events | 0 |
+| Supabase total saved reports | 9 |
+| Additional saved reports since the previous check | 0 |
+| Final same-window reconciliation | Pending Lab 8 readout |
+| Observed drop-off | No recorded independent reporting-form activity |
+| Decision | Continue observing genuine usage without changing the frozen prediction |
 
-No field-week results have been claimed.
+PostHog was inspected using its Last 7 days date range.
+
+The observation does not establish that participants
+failed to visit the website.
+
+This is an initial delayed observation, not evidence
+that the original field-week deadline was satisfied.
 
 Empty charts before genuine independent usage are not evidence of failed instrumentation or student retention.
 
@@ -515,21 +538,25 @@ The application source was included in the official team repository on 29 Novemb
 
 The original development history remains in the separate application repository. Future application changes must also be synchronized with the official team repository.
 
-Formal usability testing and additional discovery interviews remain separate outstanding course deliverables.
+Formal prototype usability testing has been completed.
+The team retains six discovery interviews.
+Independent evaluation of the revised prototype and
+genuine student adoption remain outstanding.
 
 ### Remaining field-week work
 
-- [x] Confirm actual remaining working hours and dates.
-- [x] Select all three field-week participants and agree on contact dates.
+- [x] Confirm planned working hours and dates.
+- [x] Select three field-week participants.
 - [x] Confirm and freeze the field-week prediction.
-- [x] Agree on the field-week start date: 30 November 2026.
-- [ ] Confirm the proposed mid-week review date (2 December) against the Lab 8 schedule.
-- [ ] Send production links to eligible participants.
-- [ ] Record actual link delivery and opening.
-- [ ] Complete the mid-week analytics check.
-- [ ] Reconcile independent successful reports against Supabase.
-- [ ] Compare actual results against the frozen prediction by Lab 8.
-- [ ] Record an evidence-based decision about the next product iteration.
+- [x] Document the original planned start date.
+- [x] Send production links to all three participants.
+- [x] Record actual link-sending dates.
+- [x] Complete the initial delayed analytics observation.
+- [x] Document the missed original field-week schedule.
+- [ ] Verify participant eligibility for field-week analysis and actual website openings where possible.
+- [ ] Complete same-window independent-report reconciliation.
+- [ ] Evaluate the frozen prediction in the Lab 8 readout.
+- [ ] Record an evidence-based decision about the next iteration.
 
 ## Current sprint conclusion
 
