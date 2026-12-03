@@ -23,7 +23,8 @@
 | Experiment 1 | Frozen and launched on 4 December 2026; three additional recruitment messages sent; results pending |
 | AI feature | AI Reporting Guide selected; standalone evaluation planned |
 | AI Prompt V0 | Completed and committed |
-| AI evaluation set | 10 initial cases completed; expansion and formal evaluation planned for Lab 9 || Homework 2 | Individual reports and forms submitted by all three members |
+| AI evaluation set | 10 initial cases completed; expansion and formal evaluation planned for Lab 9 |
+| Homework 2 | Individual reports and forms submitted by all three members |
 | 12-month model | Planned for Week 12 |
 | Pitch deck | Planned for Week 13 |
 | One-pager | Planned for Week 15 |
