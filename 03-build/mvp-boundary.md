@@ -93,7 +93,9 @@ The event's `report_id` allows reconciliation against database records, while `p
 
 ### Instrumentation status
 
-*Last verified: 29 November 2026.*
+*Initial technical verification: 29 November 2026.*
+
+*Latest technical reverification: 4 December 2026.*
 
 The deployed application implements the complete five-step reporting journey and successfully saves equipment-problem reports in Supabase.
 
@@ -117,10 +119,40 @@ Evidence:
 
 Certain failure scenarios were verified through source-code inspection rather than direct production testing.
 
-Technical functionality has been verified, but independent student adoption and formal usability remain to be evaluated.
+Technical functionality has been verified.
 
+Formal prototype usability testing was completed on
+3 December 2026. The final evaluation contains five
+eligible independent participants, with three successes
+and two failures (60%).
+
+The required 80% success threshold was not achieved.
+Evidence-based improvements were implemented in V2
+and internally verified.
+
+Independent testing of the revised interface and
+genuine student adoption remain outstanding.
 The original MVP boundary and cut list remain unchanged.
 
+### Boundary confirmation — 4 December 2026
+
+The prototype usability findings resulted in improvements
+to the existing reporting interaction rather than an
+expansion of the MVP.
+
+The original five-step journey, North Star metric,
+event mapping and feature cut list remain unchanged.
+
+All six analytics events were reverified in production
+on 4 December 2026.
+
+The team will evaluate genuine reporting behavior
+before expanding the product scope.
+
+Evidence:
+- [Usability findings](../02-design/user-testing/usability-findings.md)
+- [Updated architecture](architecture/architecture.md)
+- [Analytics verification](analytics/event-schema.md)
 
 ## The DECISIONS.md line
 
