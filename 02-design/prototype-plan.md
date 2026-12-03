@@ -188,7 +188,15 @@ The original scenario involves Dryer D2 completing its cycle but leaving the stu
 
 Because the updated prototype requires building selection, the team must agree on the building for this scenario before conducting formal sessions.
 
-*Building for the test scenario:* [TO BE AGREED: F, E, OR G]
+**Building selection verification — 3 December 2026**
+
+Nita verified that Dryer D2 is accessible in Buildings F, E, and G. The reporting form, wet-clothes problem selection, simulated submission, and confirmation screen all work as expected.
+
+Participants may independently select any of the three buildings. The selected building will be recorded during each usability session. No building-selection guidance will be provided.
+
+The original frozen task, 90-second time limit, success criteria, and decision rule remain unchanged.
+
+This internal verification does not count as a formal participant usability test.
 
 The original success conditions, time limit, and decision rule remain unchanged unless a revision is explicitly agreed upon before formal testing.
 
