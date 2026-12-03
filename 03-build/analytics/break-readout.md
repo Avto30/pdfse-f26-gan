@@ -197,6 +197,29 @@ Additional limitations:
 - Additional internal accounts have not been definitively ruled out.
 - The revised prototype has not undergone another independent usability evaluation.
 
+### Follow-up review and remaining uncertainty
+
+Three possible explanations for the observed
+recruitment-to-activation gap were identified:
+
+- Competing university priorities and limited urgency.
+- Uncertainty about whether reports reach maintenance staff.
+- No recent equipment problem requiring a report.
+
+These explanations are hypotheses, not confirmed
+participant findings.
+
+No verified follow-up responses were available at the
+time of this review.
+
+The absence of recorded reporting activity does not
+establish which explanation is correct.
+
+The team retains these questions for subsequent
+participant research without changing the original
+field-week findings, frozen prediction or Experiment 1
+decision rules.
+
 ## 6. Claims
 
 **Direction — two supported claims:**
