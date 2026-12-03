@@ -12,7 +12,8 @@
 | Deliverable | Status |
 |---|---|
 | Discovery | Initial research and synthesis completed; six real interview logs documented |
-| Prototype | Built and published; formal usability testing pending |
+| Prototype | V2 published and internally verified on desktop and mobile |
+| Formal usability testing | Six attempts conducted; five provisionally independent sessions; 60% success rate; revision implemented |
 | Live product | [KIU Laundry](https://laundrykiu.vercel.app) — Deployed and independently tested |
 | Application source code | Included in the official team repository under [app/](app/) |
 | North Star metric | Implemented and verified against Supabase records |
@@ -189,7 +190,7 @@ Internal technical checks covered navigation, form completion, validation, and t
 
 These checks do not count as formal usability sessions with independent student participants.
 
-*Prototype status:* Built and published. Formal usability testing remains pending.
+*Prototype status:* V2 built, published and internally verified following evidence-based revisions on 3 December 2026.
 
 ### Design Documents
 
@@ -317,21 +318,74 @@ The privacy checks apply to newly captured events and do not imply that previous
 - Returning participants with active sessions may bypass the explicit login step of the reporting funnel.
 - Successful technical reconciliation does not establish real student adoption or retention.
 - The copied application source has not been independently rebuilt.
-- Real student usability testing is still required.
-
+- Independent usability testing of the deployed production application remains outstanding.
+- 
 ## Usability Testing
 
-Our prototype experiment investigates whether KIU dormitory residents can independently submit a specific laundry equipment-problem report without assistance.
+On 3 December 2026, the team conducted six usability
+attempts using the original frozen Dryer D2 reporting
+scenario.
 
-The original frozen usability scenario is recorded in the [Prototype Plan](02-design/prototype-plan.md).
+One assisted attempt was excluded from the independent
+evaluation and replaced with an additional session.
 
-The team plans to test with five eligible KIU dormitory residents, including at least two participants who did not participate in discovery interviews.
+| Metric | Result |
+|---|---|
+| Total attempts | 6 |
+| Assisted attempts excluded | 1 |
+| Independent sessions | 5 |
+| Successful sessions | 3 |
+| Failed sessions | 2 |
+| Observed independent success rate | 60% |
+| Required success rate | 80% |
+| Decision | Revision required |
 
-Testing will record task completion, time taken, errors, assistance required, and participant feedback.
+The independent evaluation remains subject to confirmation
+of the replacement participant's eligibility and independence.
 
-Internal technical verification and informal teammate feedback must remain separate from formal student usability results.
+### Main Findings
 
-No formal participant sessions are claimed as completed in this README.
+- Two participants selected incorrect equipment.
+- Two participants experienced uncertainty during username entry.
+- Three successful participants expected reporting to lead
+  to equipment inspection, maintenance or accountability.
+
+### Prototype V2 Improvements
+
+Nita revised the prototype using ChatGPT-assisted instructions
+and Lovable.
+
+The improvements include:
+
+- Clearer username-entry instructions.
+- More distinguishable washing-machine and dryer options.
+- Full equipment names and identifiers.
+- Clear highlighting of selected equipment.
+- A report summary before submission.
+- Confirmation wording explaining that reporting does not
+  guarantee inspection or repair.
+
+A submission bug was discovered during internal verification
+and subsequently fixed.
+
+The revised prototype was published on 3 December 2026.
+Nita verified the published desktop reporting process,
+and Gigi independently verified functionality on his phone.
+
+These internal checks do not establish an improved
+participant usability success rate.
+
+The Lovable prototype revision is separate from the
+production Vercel application.
+
+### Testing Evidence
+
+- [Prototype Plan](02-design/prototype-plan.md)
+- [Usability Test Plan](02-design/user-testing/test-plan.md)
+- [Usability Findings](02-design/user-testing/usability-findings.md)
+- [Decisions 21 and 22](DECISIONS.md)
+- [AI Usage Log](docs/ai-usage-log.md)
+- [Published Prototype V2](https://kiulaundryproblemreportingprototype.lovable.app/)
 
 ## Sprint 1 Development Responsibilities
 
@@ -457,12 +511,15 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 - Conduct the Sprint 2 field-week experiment.
 - Contact the planned eligible participants.
 - Observe genuine student reporting activity.
-- Conduct formal usability testing.
-- Evaluate the frozen prediction using real evidence.
-- Complete the remaining discovery interviews.
-- Maintain synchronized application code in the official team repository.
+- Evaluate the frozen field-week prediction using real evidence.
+- Evaluate the effectiveness of the prototype improvements
+  through future independent usability testing.
+- Maintain synchronized application code in the official
+  team repository.
 - Continue documenting project decisions and AI-assisted work.
 
-Formal usability testing and field-week participant research remain necessary before drawing conclusions about student adoption.
+Prototype usability testing and internal technical verification
+do not establish genuine student adoption or retention.
 
+*Last updated: 3 December 2026.*
 *Last updated: 29 November 2026.*
