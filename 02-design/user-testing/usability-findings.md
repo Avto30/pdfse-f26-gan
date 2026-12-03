@@ -34,7 +34,7 @@ Within 90 seconds, without assistance, the participant:
 |---|---|---|---|---|
 | Log-02 | GP | NJ | Done | FAIL |
 | Log-05 | NJ | AG | Done | FAIL |
-| Log-06 | AG | GP | Pending | — |
+| Log-06 | AG | GP | Done | FAIL |
 | New-01 | NJ | GP | Pending | — |
 | New-02 | AG | NJ | Pending | — |
 
@@ -104,19 +104,71 @@ Within 90 seconds, without assistance, the participant:
 
 **Additional note:** The observed difficulty concerned the login step rather than machine or problem selection. The session involved interviewer intervention, which must be considered when interpreting the result.
 
+### Session 3 · Extra-01 · Laundry user
+
+**Date:** 3 December 2026  
+**Runner:** NJ  
+**Logger:** GP
+
+**Task read:** "You have just finished using dryer D2. The drying cycle completed, but your clothes are still wet. Here is an early prototype of a laundry information system. Show me what you would do, if anything, using it."
+
+| Time | What they did | What they said | Note |
+|---|---|---|---|
+| 0:00 | Task read | — | Session started |
+| Immediately | Started interacting with the interface | — | Exact timing not recorded |
+| Not recorded | Asked what to enter in the username field | Asked what to enter | No assistance provided |
+| Not recorded | Entered a username independently | — | Continued without guidance |
+| Not recorded | Selected Building F | — | Valid building selection |
+| Not recorded | Selected Dryer D6 | — | Incorrect dryer; scenario specified D2 |
+| Not recorded | Selected "Clothes remained wet" | — | Correct problem |
+| Not recorded | Successfully submitted the report | — | Reporting action completed |
+
+**Time to first tap:** Immediate; exact timing not recorded.
+
+**Time to completion:** Completed directly, but the exact duration was not recorded.
+
+**Assistance requested:** Yes, during username entry.
+
+**Assistance provided:** None. The participant continued independently.
+
+**Result vs rule:** FAIL — the participant selected Dryer D6 instead of Dryer D2.
+
+**Surprise:** The participant selected the correct equipment type and problem but reported the wrong dryer. Username-entry uncertainty was also observed in the previous session.
+
+**Answer to "What were you expecting to happen?":** The participant appeared to say that he expected his clothes to become dry. The response was not clearly understood by the observers and is therefore not presented as a verified quotation.
+
+**Participant note:** Previous discovery participation and eligibility must be confirmed before counting this participant toward the required new-tester slots.
+
 ## After 3 Sessions: Apply the Decision Rule
 
-- Sessions completed: 2/3
+- Sessions conducted: 3
 - Successful sessions: 0
-- Failed sessions: 2
-- Decision: The failure threshold has been reached. Complete the third session before documenting the formal interim evaluation.
+- Failed sessions: 3
+- Decision: The frozen failure threshold has been reached. The reporting interaction requires investigation and revision.
+
+### Observed issues
+
+- Sessions 1 and 3 resulted in reports being submitted for incorrect equipment.
+- Sessions 2 and 3 revealed uncertainty about what to enter in the username field.
+- All three participants successfully submitted simulated reports.
+- Session 2 involved interviewer clarification and was therefore not fully independent.
+
+### Next action
+
+Investigate equipment-selection clarity and username-entry guidance before developing additional features. Continue collecting usability evidence without changing the frozen task or scoring criteria.
+
+The causes of incorrect equipment selection have not yet been established.
+
+Participant eligibility and the need for a replacement independent session remain subject to verification.
+
+The evidence-based decision will be recorded in DECISIONS.md.
 
 ## Final Evaluation After 5 Sessions
 
-- Sessions completed: 2/5
+- Sessions conducted: 3
 - Successful sessions: 0
-- Failed sessions: 2
-- Decision: The revision threshold has been reached. Continue collecting evidence from the remaining sessions under the original test conditions.
+- Failed sessions: 3
+- Decision: Revision threshold reached. Final evaluation remains pending completion of the remaining eligible independent sessions.
 
 ## Evidence Integrity
 
