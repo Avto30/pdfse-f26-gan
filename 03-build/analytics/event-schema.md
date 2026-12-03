@@ -471,8 +471,23 @@ changes.
 Successful report submission, database persistence and
 the North Star event were reconciled successfully.
 
-The production confirmation wording still incorrectly
-describes reports as simulated and requires correction.
+The production confirmation wording initially described
+reports as simulated.
+
+NJ subsequently corrected the wording to confirm that
+reports are successfully saved for the campus study,
+without guaranteeing equipment inspection or repair.
+
+The corrected production deployment was verified as
+Ready and Current in Vercel.
+
+Evidence:
+- [Production correction commit](https://github.com/NitaJ5/Laundry/commit/9cf3254de0d7e042bfe5e999e581ccaef2c4b2f7)
+- [Official team repository synchronization](https://github.com/Avto30/pdfse-f26-gan/commit/3038cb2fd8ce266f5e3f0d48f7f625495b16e49c)
+
+The corrected wording was verified in the source code
+and deployment status. A separate end-to-end submission
+test of this wording was not recorded.
 
 The earlier session issue and PostHog memory-persistence
 warning remain documented limitations.
