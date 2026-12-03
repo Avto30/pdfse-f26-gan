@@ -11,7 +11,7 @@
 
 *Sprint period:* Lab 7 to Lab 8
 
-*Last updated:* 29 November 2026
+*Last updated:* 4 December 2026
 
 *Planning status:* All five technical shipping-gate
 rungs have passed. All six Sprint 1 stories are closed,
@@ -574,9 +574,10 @@ Internal testing does not establish product adoption, conversion or retention.
 
 The team will evaluate these outcomes using genuine field-week activity rather than manufactured reports or retrospective changes to the prediction.
 
-Formal usability testing, additional discovery interviews and remaining documentation requirements must still be completed.
-
-*Last updated: 29 November 2026.*
+Formal prototype usability testing has been completed.
+The team retains six discovery interviews.
+Independent evaluation of the revised prototype and
+genuine student adoption remain outstanding.
 
 ## Production source synchronization — 4 December 2026
 
@@ -618,6 +619,7 @@ All controlled technical tests remain excluded from
 independent student adoption analysis.
 
 The frozen field-week prediction remains unchanged.
+
 ## Initial Field-Week Observation — 4 December 2026
 
 ### Recruitment
@@ -670,3 +672,5 @@ original frozen prediction will remain unchanged.
 
 This is an initial observation, not the final readout
 of the delayed field experiment.
+
+*Last updated: 4 December 2026.*
