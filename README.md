@@ -545,7 +545,8 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 ## Next Steps
 
 - Observe genuine independent participant activity during the field experiment.
-- Complete the final same-window reconciliation and field-week readout for Lab 8.- Evaluate the frozen prediction using real evidence.
+- Complete the final same-window reconciliation and field-week readout for Lab 8.
+- Evaluate the frozen prediction using real evidence.
 - Evaluate prototype improvements through future independent usability testing.
 - Monitor the documented session and analytics reliability concerns.
 - Maintain synchronized application source and project documentation.
