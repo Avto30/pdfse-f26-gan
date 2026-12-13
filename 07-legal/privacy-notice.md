@@ -258,7 +258,7 @@ is made available to students.
 
 ## How to ask us to delete your data
 
-Contact the GAN project team at CONTACT_EMAIL.
+Contact the GAN project team at avtogogoladze99@gmail.com.
 
 Do not include passwords, session tokens, student IDs
 or unnecessary personal information in your request.
