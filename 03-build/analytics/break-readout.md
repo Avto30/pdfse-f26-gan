@@ -404,3 +404,20 @@ research remain the next priorities.
 - Team confirmation of independent student activity.
 
 Private student and report identifiers are omitted.
+
+
+## 10. Historical recruitment evidence qualification
+
+During the final quality audit on 13 December 2026,
+the earlier recruitment claims were reviewed.
+
+The historical invitation counts remain unverified
+because the original messages and delivery evidence
+were not independently reverified.
+
+See the recruitment evidence correction in
+[Experiment 1](../experiments/experiment-1.md).
+
+This qualification does not change the frozen
+experiment outcome or the separately documented
+student submissions on 13 December.
