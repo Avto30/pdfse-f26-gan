@@ -1,8 +1,8 @@
-# AI Reporting Guide — Prompt V1
+# AI Reporting Guide — Prompt V1.1
 
 **Team:** GAN
 **Product:** KIU Laundry
-**Version:** 1
+**Version:** 1.1
 **Owner:** NJ
 **Date:** 13 December 2026
 **Status:** Corrected prompt prepared for retesting; not deployed.
@@ -46,7 +46,7 @@ in [Run 1](results/run-1.md) and [Run 2](results/run-2.md).
 - `app/src/routes/index.tsx`
 - `app/drizzle/migrations/0000_campus_participants_sessions_reports.sql`
 
-## Prompt V1
+## Prompt V1.1
 
 Use the following prompt for every evaluation case.
 Replace only the student-question placeholder.
