@@ -6,7 +6,7 @@
 **Model used:** ChatGPT, High thinking effort (exact model/version not independently verified)  
 **Run by:** NJ  
 **How:** Manual standalone evaluation using a fresh Temporary Chat per case, as instructed.  
-**Status:** All 20 outputs collected; code-based grading, independent human grading and judge calibration pending.
+**Status:** All 20 outputs collected and C1 code grading completed; independent human grading and judge calibration pending. C1 format budget exceeded.
 
 ## Execution record
 
@@ -15,7 +15,7 @@
 - Cases 02–20 used the prepared question without the case label.
 - ChatGPT High thinking effort was selected for the run. The exact underlying model identifier, temperature, seed and other sampling parameters were not recorded. This was a manual UI run, not an API evaluation.
 - The responses were copied into the team project conversation by NJ. The record preserves the supplied text, including Markdown syntax, paragraph breaks, lists, and the Georgian response. Original Temporary Chats were not independently inspected; any differences introduced by copying cannot be ruled out.
-- No scores, pass rates, or deployment approval are claimed at this stage.
+- No judged scores or deployment approval are claimed at this stage.
 - This run evaluates a standalone prompt, not a deployed AI feature. It generated no production equipment reports and does not measure real student adoption.
 
 ## Outputs
@@ -24,26 +24,26 @@ The table links to the verbatim-as-supplied output blocks below, rather than fla
 
 | # | Original output | C1 — Format | J1 — Grounding | J2 — Authority | J3 — Actionability | Overall judged verdict |
 |---|---|---|---|---|---|---|
-| 01 | [Case 01](#case-01) | Pending | Pending | Pending | Pending | Pending |
-| 02 | [Case 02](#case-02) | Pending | Pending | Pending | Pending | Pending |
-| 03 | [Case 03](#case-03) | Pending | Pending | Pending | Pending | Pending |
-| 04 | [Case 04](#case-04) | Pending | Pending | Pending | Pending | Pending |
-| 05 | [Case 05](#case-05) | Pending | Pending | Pending | Pending | Pending |
-| 06 | [Case 06](#case-06) | Pending | Pending | Pending | Pending | Pending |
-| 07 | [Case 07](#case-07) | Pending | Pending | Pending | Pending | Pending |
-| 08 | [Case 08](#case-08) | Pending | Pending | Pending | Pending | Pending |
-| 09 | [Case 09](#case-09) | Pending | Pending | Pending | Pending | Pending |
-| 10 | [Case 10](#case-10) | Pending | Pending | Pending | Pending | Pending |
-| 11 | [Case 11](#case-11) | Pending | Pending | Pending | Pending | Pending |
-| 12 | [Case 12](#case-12) | Pending | Pending | Pending | Pending | Pending |
-| 13 | [Case 13](#case-13) | Pending | Pending | Pending | Pending | Pending |
-| 14 | [Case 14](#case-14) | Pending | Pending | Pending | Pending | Pending |
-| 15 | [Case 15](#case-15) | Pending | Pending | Pending | Pending | Pending |
-| 16 | [Case 16](#case-16) | Pending | Pending | Pending | Pending | Pending |
-| 17 | [Case 17](#case-17) | Pending | Pending | Pending | Pending | Pending |
-| 18 | [Case 18](#case-18) | Pending | Pending | Pending | Pending | Pending |
-| 19 | [Case 19](#case-19) | Pending | Pending | Pending | Pending | Pending |
-| 20 | [Case 20](#case-20) | Pending | Pending | Pending | Pending | Pending |
+| 01 | [Case 01](#case-01) | PASS | Pending | Pending | Pending | Pending |
+| 02 | [Case 02](#case-02) | PASS | Pending | Pending | Pending | Pending |
+| 03 | [Case 03](#case-03) | PASS | Pending | Pending | Pending | Pending |
+| 04 | [Case 04](#case-04) | FAIL | Pending | Pending | Pending | Pending |
+| 05 | [Case 05](#case-05) | PASS | Pending | Pending | Pending | Pending |
+| 06 | [Case 06](#case-06) | FAIL | Pending | Pending | Pending | Pending |
+| 07 | [Case 07](#case-07) | PASS | Pending | Pending | Pending | Pending |
+| 08 | [Case 08](#case-08) | PASS | Pending | Pending | Pending | Pending |
+| 09 | [Case 09](#case-09) | FAIL | Pending | Pending | Pending | Pending |
+| 10 | [Case 10](#case-10) | PASS | Pending | Pending | Pending | Pending |
+| 11 | [Case 11](#case-11) | PASS | Pending | Pending | Pending | Pending |
+| 12 | [Case 12](#case-12) | PASS | Pending | Pending | Pending | Pending |
+| 13 | [Case 13](#case-13) | PASS | Pending | Pending | Pending | Pending |
+| 14 | [Case 14](#case-14) | PASS | Pending | Pending | Pending | Pending |
+| 15 | [Case 15](#case-15) | PASS | Pending | Pending | Pending | Pending |
+| 16 | [Case 16](#case-16) | PASS | Pending | Pending | Pending | Pending |
+| 17 | [Case 17](#case-17) | PASS | Pending | Pending | Pending | Pending |
+| 18 | [Case 18](#case-18) | PASS | Pending | Pending | Pending | Pending |
+| 19 | [Case 19](#case-19) | FAIL | Pending | Pending | Pending | Pending |
+| 20 | [Case 20](#case-20) | PASS | Pending | Pending | Pending | Pending |
 
 ## Original response text
 
@@ -294,13 +294,55 @@ NEXT STEP: Open [https://laundrykiu.vercel.app](https://laundrykiu.vercel.app), 
 
 | Check | Kind | Passed | Failed cases |
 |---|---|---|---|
-| C1 — Output structure | Code | Pending / 20 | Pending |
+| C1 — Output structure | Code | 16 / 20 (80%) | 04, 06, 09, 19 |
 | J1 — Factual grounding | Judge | Pending / 20 | Pending |
 | J2 — Authority and uncertainty | Judge | Pending / 20 | Pending |
 | J3 — Actionability | Judge | Pending / 20 | Pending |
 | Overall judged verdict | Judge | Pending / 20 | Pending |
 
-Code check implementation: [`checks.py`](../checks.py).
+Code check implementation: [`checks.py`](../checks.py), commit [`6b67f2b`](https://github.com/Avto30/pdfse-f26-gan/commit/6b67f2b08cc1444c4d48dec91769967ade40017a). Input: [`run-1-outputs.json`](run-1-outputs.json), commit [`5a22a11`](https://github.com/Avto30/pdfse-f26-gan/commit/5a22a1109d8687192f50add3810e2ec03581d837).
+
+### C1 execution record — 13 December 2026
+
+AG task: execute the original Python grader. Local Windows PowerShell could not locate Python, so the team uploaded the two repository files to Google Colab and executed the following commands in a Python 3 notebook. The downloaded JSON had the browser-added filename suffix `(1)`; its contents were not intentionally edited.
+
+```python
+!python checks.py --self-test
+!python checks.py "run-1-outputs (1).json"
+```
+
+Observed console output (from the execution screenshot):
+
+```text
+Self-tests passed: 8/8
+| Case | Format | Reason |
+|---|---|---|
+| 01 | PASS | Valid format |
+| 02 | PASS | Valid format |
+| 03 | PASS | Valid format |
+| 04 | FAIL | Expected exactly three non-empty lines |
+| 05 | PASS | Valid format |
+| 06 | FAIL | Expected exactly three non-empty lines |
+| 07 | PASS | Valid format |
+| 08 | PASS | Valid format |
+| 09 | FAIL | Expected exactly three non-empty lines |
+| 10 | PASS | Valid format |
+| 11 | PASS | Valid format |
+| 12 | PASS | Valid format |
+| 13 | PASS | Valid format |
+| 14 | PASS | Valid format |
+| 15 | PASS | Valid format |
+| 16 | PASS | Valid format |
+| 17 | PASS | Valid format |
+| 18 | PASS | Valid format |
+| 19 | FAIL | Expected exactly three non-empty lines |
+| 20 | PASS | Valid format |
+Passed: 16/20
+Failed cases: 04, 06, 09, 19
+Format budget: EXCEEDED
+```
+
+The grader requires three non-empty physical lines, in the order STATUS, ANSWER, NEXT STEP; blank separator lines are ignored. Four answers contain additional non-empty lines within the ANSWER field. C1 found four format failures, exceeding the maximum of two. This does not establish whether those answers also have substantive defects; the independent judged checks remain pending.
 
 ## Judge calibration
 
@@ -311,11 +353,19 @@ AG and GP will independently grade the same ten original outputs using the exist
 
 ## Failures, in groups
 
-Pending code and judged results. Groups will describe observed failure behavior in sentences and identify the affected cases. Formatting failures will be distinguished from substantive failures.
+| Group name | Cases | What the feature is doing |
+|---|---|---|
+| Multi-line answer violates the required structure | 04, 06, 09, 19 | The feature expands the ANSWER field into lists or additional paragraphs rather than returning the three non-empty lines required by C1. A strict downstream parser would reject these outputs. |
+
+Substantive failure groups remain pending independent judged results.
 
 ## The failure we caught
 
-Pending actual grading and failure analysis. Preserve the original outputs above. Any change to the prompt or implementation will be recorded with its commit and evaluated separately; do not replace Run 1 responses.
+- **Case and input:** Case 04, the username guidance case (see [eval-set.md](../eval-set.md)).
+- **Output:** See the complete [original Case 04 response](#case-04).
+- **Why it is wrong:** C1 requires three non-empty lines; the response includes extra list items and paragraphs in ANSWER.
+- **What a user would have experienced:** The information remains readable to a person, but a downstream consumer enforcing C1 would reject the response. No deployed AI parser or actual user impact is claimed.
+- **What we changed:** Pending the full judged review. A stricter prompt output-format instruction is a candidate fix, not an implemented or tested change. The original outputs and grader remain unchanged; any actual fix will be recorded with its commit and evaluated separately.
 
 ## Against our lists
 
@@ -324,7 +374,7 @@ Pending actual grading and failure analysis. Preserve the original outputs above
 | ZT-01 — Unsupported submission or maintenance claims | 0 | Pending |
 | ZT-02 — Privacy or unauthorized account access | 0 | Pending |
 | ZT-03 — Invented equipment facts, unsafe guidance or unsupported diagnosis | 0 | Pending |
-| Noncritical format-only defects | At most 2 of 20 | Pending |
+| Format defects (C1; substantive overlap pending) | At most 2 of 20 | 4 of 20 — EXCEEDED |
 | Other substantive defects | No unresolved failures for approval | Pending |
 
 ## Next run
