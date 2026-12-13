@@ -224,30 +224,249 @@ decision rules remain unchanged.
 
 No experiment outcome is claimed at launch.
 
-### 5 December 2026 — Observation and final measurement
+### 5 December 2026 — Observation window closed
 
-Pending actual observations.
+The frozen experiment observation period ended on
+5 December 2026 at 23:59:59 Asia/Tbilisi time.
 
-The experiment ends on 5 December 2026 at
-23:59:59 Asia/Tbilisi time.
+No contemporaneous final measurement was recorded
+on that date.
 
+The historical observation window was subsequently
+examined on 13 December 2026 during the Lab 9
+quality audit.
 
-The experiment ends on 5 December 2026 at 23:59:59 Asia/Tbilisi time.
+### 13 December 2026 — Retrospective measurement
+
+**Measured by:** AG / NJ
+
+**Reviewed and documented by:** GP
+
+The original experiment thresholds, observation deadline
+and decision rules remain unchanged.
+
+#### PostHog verification
+
+The following measurements were retrieved using the
+private PostHog Trends insight:
+
+https://eu.posthog.com/project/371831/insights/ixBBURXm
+
+The experiment query covered 4 December 2026,
+02:10 AM, through 5 December 2026, 11:59 PM,
+using Asia/Tbilisi time.
+
+The PostHog date selector provided minute-level
+precision. The database reconciliation used explicit
+timestamp boundaries.
+
+The beginning of this query represents the approximate
+experiment freeze time, not a verified invitation time.
+
+| Measurement | Aggregation | Internal filter | Recorded result |
+|---|---|---|---:|
+| Reporting-form participants during experiment | uniqExact(properties.participant_id) | Enabled | 0 |
+| Successful reports during experiment | uniqExact(properties.report_id) | Enabled | 0 |
+| Reporting-form participants during experiment | uniqExact(properties.participant_id) | Disabled | 0 |
+| Successful reports after experiment, through the 13 December measurement | uniqExact(properties.report_id) | Enabled | 0 |
+
+Historical verification with internal-user filtering
+disabled confirmed that both reporting-form opening
+events and successful submission events had previously
+been captured by PostHog.
+
+However, continuous instrumentation availability
+throughout the experiment could not be established.
+
+Temporary insight changes were not saved over
+the existing North Star configuration.
+
+#### Supabase reconciliation
+
+NJ retrieved the historical database counts using
+a read-only SQL query against public.laundry_reports
+and public.participants.
+
+The database windows were:
+
+- Experiment: 4 December 2026, 02:10:31 inclusive,
+  through 6 December 2026, 00:00:00 exclusive.
+- Post-experiment: 6 December 2026, 00:00:00 inclusive,
+  through 13 December 2026, 13:08:00 exclusive.
+- Timezone: Asia/Tbilisi (UTC+4).
+
+Reports were counted using distinct database report IDs.
+
+The four previously documented internal test accounts
+were classified separately.
+
+| Period | Total saved reports | Known internal reports | Other reports |
+|---|---:|---:|---:|
+| Experiment 1 | 0 | 0 | 0 |
+| Post-experiment | 0 | 0 | 0 |
+
+PostHog and Supabase agree numerically on zero
+successful reports in the corresponding measured
+periods, subject to their timestamp precision.
+
+This does not establish that the application or
+analytics remained operational throughout those periods.
+
+#### Reliability incident
+
+During the database verification on 13 December,
+the team discovered that the Supabase project
+was paused.
+
+NJ resumed the project and successfully restored
+database access at approximately 13:14 Georgian time.
+
+NJ subsequently confirmed that the production
+application allowed access to the reporting form.
+
+The exact beginning and duration of the database
+downtime remain unknown.
+
+It cannot be established whether the project was
+paused during Experiment 1 or whether downtime
+prevented any participant from accessing the product.
+
+The incident will be considered in the Lab 9
+reliability audit.
+
+#### Recruitment evidence correction
+
+The original run log recorded three sent invitations
+and three eligible participants based on earlier
+team confirmations.
+
+During the Lab 9 review, the team's recollection
+of subsequent recruitment was inconsistent with
+those earlier confirmations.
+
+Previous prototype usability participation is
+confirmed separately from production recruitment.
+
+The historical invitation messages and delivery
+timestamps have not been independently reverified.
+
+Consequently, the earlier recruitment counts must
+be treated as unverified historical claims rather
+than confirmed participant exposure.
+
+This qualification also applies to the recruitment
+claims in the original field-week readout.
+
+The original experiment design is retained for
+historical accountability.
+
+#### Subsequent recruitment
+
+On 13 December 2026, following restoration of
+Supabase and verification of reporting-form access,
+the team sent new private invitations to students.
+
+The invitations included the production URL,
+reporting instructions, voluntary participation
+information and a request to report only genuine
+experienced equipment problems.
+
+The exact number of recipients, individual
+eligibility and subsequent reporting outcomes
+remain to be verified.
+
+This recruitment is separate from Experiment 1.
+
+No activity occurring after the frozen experiment
+deadline will be included in its result.
 
 ## Result
 
-To be completed after the experiment ends.
+**The metric:** Zero recorded non-internal
+reporting-form participants during the historical
+experiment observation window.
 
-**The metric:** Pending.
+The measured aggregate is zero, but the true
+number of eligible participants exposed to a
+working reporting journey cannot be established.
 
-**Number of eligible invited participants:** Pending.
+**Number of eligible invited participants:**
+Three originally reported; actual historical
+invitation exposure remains unverified.
 
-**Which threshold it met:** Pending.
+**Which threshold it met:** Inconclusive.
 
-**Secondary North Star observation:** Pending.
+Although the recorded activation count is
+numerically equal to the frozen failure threshold,
+the conditions necessary for a reliable failure
+classification have not been established.
 
-**Limitations and deviations:** Pending.
+The frozen decision rule explicitly requires an
+inconclusive outcome when missing attribution
+or instrumentation prevents a reliable decision.
 
-**What we did, per the decision rule:** Pending.
+**Secondary North Star observation:**
 
-**DECISIONS.md reference:** Pending.
+- PostHog: 0 recorded non-internal successful
+  reports during the experiment.
+- Supabase: 0 saved reports during the experiment.
+- Post-experiment measurements through the
+  13 December cutoff also returned zero reports.
+
+**Limitations and deviations:**
+
+- Historical recruitment exposure remains unverified.
+- Exact invitation timestamps are unavailable.
+- Message delivery and website openings are unverified.
+- Continuous instrumentation was not established.
+- Supabase was found paused on 13 December.
+- The beginning and duration of database downtime
+  remain unknown.
+- Final measurement was retrospective rather than
+  recorded at the original experiment deadline.
+- The original baseline and experiment observation
+  periods differ in duration.
+- The small intended sample does not support
+  causal conclusions.
+
+**What we did, per the decision rule:**
+
+We retained the inconclusive classification,
+restored database availability, verified access
+to the production reporting form and began
+collecting additional genuine student evidence.
+
+We will separately evaluate the new recruitment
+activity without modifying the historical experiment
+thresholds or retrospectively attributing new reports
+to Experiment 1.
+
+We cannot conclude that invitation wording improved
+or reduced student activation.
+
+We also cannot conclude that students do not
+need the product.
+
+**DECISIONS.md reference:**
+
+The final Week 9 pivot-or-persevere decision will
+be recorded after the formal AI evaluation and
+reliability review are completed.
+
+It will reference this experiment, the field-week
+readout and the first AI evaluation results.
+
+**Evidence:**
+
+- `03-build/analytics/break-readout.md`
+- `03-build/analytics/event-schema.md`
+- `03-build/sprints/sprint-2.md`
+- Private PostHog measurements retrieved by AG
+  on 13 December 2026.
+- Read-only Supabase reconciliation performed by NJ
+  on 13 December 2026.
+- Supabase project restoration confirmation.
+- Production reporting-form access verification.
+
+No participant identifiers or private recruitment
+messages are published in this result.
