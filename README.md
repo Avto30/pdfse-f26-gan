@@ -681,7 +681,7 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 
 ### Controlled mobile shipping gate
 
-AG performed a controlled production reporting journey on an iPhone using Mobile Safari. The test was instructed to use mobile data; the connection type was not independently verified. The report was saved in Supabase and the weekly and all-time statistics increased exactly as expected.
+AG performed a controlled production reporting journey on an iPhone using Mobile Safari and confirmed afterward that mobile data was used. The report was saved in Supabase and the weekly and all-time statistics increased exactly as expected. The connection type is team-confirmed rather than independently observed.
 
 | Verification | Result |
 |---|---|
@@ -729,8 +729,24 @@ The standalone AI Reporting Guide was evaluated against twenty cases using a det
 | Raw judged passes | 14/20 (70%) | 19/20 (95%) |
 | Reported zero-tolerance violations | 0 | 0 |
 
-Run 1 recorded human reviewer agreement of 8/10 and AI-to-reference agreement of 9/10. Earlier AI-generated grading drafts mean full reviewer independence was not independently established. The semantic comparison between runs is also limited by differences in the evidence provided to the judge.
+An additional independent calibration was completed on 13 December using the ten original Run 1 responses outside the initial calibration sample. AG and GP determined their judgments independently without AI assistance, as confirmed by the team.
 
+| Additional calibration measurement | Result |
+|---|---:|
+| Human reviewer agreement | 9/10 (90%) |
+| Human criterion agreement | 24/30 (80%) |
+| AI-to-human overall agreement | 10/10 (100%) |
+| AI-to-human criterion agreement | 29/30 (96.67%) |
+| Human consensus response pass rate | 6/10 (60%) |
+| Required overall agreement threshold | 80% |
+
+Both numerical calibration thresholds were satisfied. The additional calibration strengthens the evaluation methodology without replacing the original results. Reviewer independence is team-confirmed, and differences in grounding evidence and possible previous exposure remain documented limitations.
+
+Supporting evidence:
+
+- [GP independent human assessment](03-build/evals/results/independent-review-gp.md)
+- [AG independent human assessment](03-build/evals/results/independent-review-ag.md)
+- [Additional independent judge calibration](03-build/evals/results/independent-judge-calibration.md)
 A targeted V1.1 retest did not resolve the remaining Case 03 failure: an unsupported categorical claim about automatic maintenance notification. No full V1.1 regression score is claimed.
 
 The AI Reporting Guide is **not approved for deployment**. No adoption improvement is attributed to this feature.
