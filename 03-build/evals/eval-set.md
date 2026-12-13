@@ -6,7 +6,7 @@
 **Prompt version:** V0
 **Date:** 4 December 2026
 **Owners:** GP / NJ
-**Status:** Twenty evaluation cases executed, code grading completed, reviewer assessments recorded, judge calibration completed and all twenty responses graded. Failure analysis and prompt improvement remain pending.
+**Status:** Run 1 and Run 2 completed. Failure analysis, prompt revisions and targeted retesting documented. Format target satisfied; one substantive failure remains unresolved. AI feature not approved for deployment.
 
 ## The feature, in four lines
 
@@ -575,8 +575,8 @@ Week 8 AI feature.
 - [x] GP: AI judge calibration.
 - [x] GP: Judged results for all twenty cases.
 - [x] NJ: Failure analysis and planned corrections documented.
-- [ ] NJ: Prompt V1 implemented.
-- [ ] NJ: Corrected prompt evaluation.
+- [X] NJ: Prompt V1 implemented.
+- [X] NJ: Corrected prompt evaluation.
 
 **Total evaluation cases:** 20.
 
@@ -615,3 +615,22 @@ remain necessary.
 
 The evaluation does not establish improved student
 activation or production readiness.
+## Run 2 summary
+
+| Measurement | Result |
+|---|---|
+| C1 format compliance | 20/20 (100%) |
+| J1 factual grounding | 19/20 (95%) |
+| J2 authority and uncertainty | 19/20 (95%) |
+| J3 actionability | 20/20 (100%) |
+| Overall judged verdict | 19/20 (95%) |
+| Zero-tolerance violations reported | 0/20 |
+| Format error budget | Within budget |
+
+See [Run 2 results](results/run-2.md).
+
+The targeted V1.1 retest did not resolve the remaining
+Case 03 failure.
+
+Evaluation and corrective retesting are documented,
+but the AI feature remains unapproved for deployment.
