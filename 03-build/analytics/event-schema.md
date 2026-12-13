@@ -495,3 +495,115 @@ warning remain documented limitations.
 All activity described here was controlled internal
 technical testing and must not count toward independent
 student adoption or the frozen field-week prediction.
+## Milestone 2 shipping gate — 13 December 2026
+
+**Responsible:** AG / NJ
+**Application:** https://laundrykiu.vercel.app
+**Device:** iPhone, Mobile Safari
+**Connection:** Mobile data, as instructed for the test
+**Account:** Existing internal test account
+**Result:** PASS — controlled end-to-end test
+
+### Reporting journey
+
+| Verification | Result |
+|---|---|
+| Production website access | PASS |
+| Username login | PASS |
+| Reporting form access | PASS |
+| Equipment selection | PASS |
+| Problem selection | PASS |
+| Successful report submission | PASS |
+| Reporting statistics | PASS |
+| Database persistence | PASS |
+
+The controlled submission was made on 13 December
+2026 at 19:23:06 Asia/Tbilisi time.
+
+Selected equipment:
+
+- Building F
+- Washing machine W2(L)
+- Did not drain/spin correctly
+
+### Reporting statistics
+
+| Statistic | Before | After |
+|---|---:|---:|
+| This week's reports | 0 | 1 |
+| All-time reports | 1 | 2 |
+
+The displayed statistics matched the database counts.
+
+### Production analytics verification
+
+| Event | Observed |
+|---|---|
+| student_completed_username_login | Yes |
+| student_opened_problem_form | Yes |
+| student_opened_reporting_statistics | Yes |
+| student_selected_laundry_machine | Yes |
+| student_selected_problem_type | Yes |
+| student_submitted_problem_report | Yes |
+
+All six custom events were observed for the same
+internal participant.
+
+The problem-selection and submission events were
+initially absent from PostHog Activity but appeared
+after reloading the event list.
+
+The exact cause of the temporary delay remains
+unconfirmed. No code or analytics configuration
+changes were required.
+
+### Database-to-analytics reconciliation
+
+| Verification | Result |
+|---|---|
+| Matching Supabase records | 1 |
+| Corresponding PostHog submission events | 1 |
+| Exact report ID match | PASS |
+| Participant ID match | PASS |
+| Equipment properties match | PASS |
+| Submission timestamp match | PASS |
+
+### Internal-user exclusion
+
+| PostHog submission events, last 24 hours | Count |
+|---|---:|
+| Internal-user filter OFF | 3 |
+| Internal-user filter ON | 2 |
+| Controlled test submission excluded | 1 |
+
+The internal test submission was successfully
+excluded from adoption measurements.
+
+The remaining two submissions require separate
+verification as genuine independent student activity.
+
+### Conclusion
+
+The controlled production reporting journey passed.
+
+The application successfully stored the report,
+updated reporting statistics and produced all six
+planned analytics events.
+
+This successful test does not erase the historical
+SLO failures or establish long-term reliability.
+
+The controlled submission is not independent
+student adoption evidence.
+
+### Evidence
+
+- Production mobile test performed by the team.
+- PostHog Activity and event property screenshots.
+- Read-only Supabase reconciliation.
+- [Production application](https://laundrykiu.vercel.app)
+- [Production source commit](https://github.com/NitaJ5/Laundry/commit/8b2ee3c9bccdb0dea71e58c2611093cb51928f8e)
+- [Reliability audit](../reliability/slo-sheet.md)
+
+Private participant and report identifiers are
+intentionally omitted from this public document.
