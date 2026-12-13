@@ -729,6 +729,8 @@ The standalone AI Reporting Guide was evaluated against twenty cases using a det
 | Raw judged passes | 14/20 (70%) | 19/20 (95%) |
 | Reported zero-tolerance violations | 0 | 0 |
 
+Run 1 recorded human reviewer agreement of 8/10 and AI-to-reference agreement of 9/10. Earlier AI-generated grading drafts mean full reviewer independence was not independently established. The semantic comparison between runs is also limited by differences in the evidence provided to the judge.
+
 An additional independent calibration was completed on 13 December using the ten original Run 1 responses outside the initial calibration sample. AG and GP determined their judgments independently without AI assistance, as confirmed by the team.
 
 | Additional calibration measurement | Result |
