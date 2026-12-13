@@ -634,3 +634,51 @@ Case 03 failure.
 
 Evaluation and corrective retesting are documented,
 but the AI feature remains unapproved for deployment.
+
+## Additional independent calibration — 13 December 2026
+
+An additional calibration was completed using ten
+original Run 1 responses outside the initial
+calibration sample.
+
+AG and GP independently assessed the responses
+without AI-generated verdicts, as confirmed by
+the team.
+
+| Measurement | Result |
+|---|---|
+| Cases assessed | 10 |
+| Human reviewer agreement | 9/10 (90%) |
+| Human criterion agreement | 24/30 (80%) |
+| AI-to-human overall agreement | 10/10 (100%) |
+| AI-to-human criterion agreement | 29/30 (96.67%) |
+| Human consensus response pass rate | 6/10 (60%) |
+| AI judge response pass rate | 6/10 (60%) |
+| Required overall agreement threshold | 80% |
+| Calibration threshold | MET |
+
+The reviewers resolved their disagreements using
+the case requirements and verified application
+source-code evidence.
+
+One individual criterion disagreement remains
+between the AI judge and the final human reference.
+Both original verdicts are preserved.
+
+### Supporting records
+
+- [GP independent assessment](results/independent-review-gp.md)
+- [AG independent assessment](results/independent-review-ag.md)
+- [Additional judge calibration](results/independent-judge-calibration.md)
+
+This additional calibration strengthens the
+evaluation methodology without replacing the
+original Run 1 results.
+
+Reviewer independence is team-confirmed.
+Differences in grounding evidence and possible
+previous exposure are documented in the additional
+calibration record.
+
+The AI Reporting Guide remains unapproved for
+production deployment.
