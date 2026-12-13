@@ -500,7 +500,7 @@ student adoption or the frozen field-week prediction.
 **Responsible:** AG / NJ
 **Application:** https://laundrykiu.vercel.app
 **Device:** iPhone, Mobile Safari
-**Connection:** Mobile data, as instructed for the test
+**Connection:** Mobile data, confirmed by AG following the test on 13 December 2026
 **Account:** Existing internal test account
 **Result:** PASS — controlled end-to-end test
 
