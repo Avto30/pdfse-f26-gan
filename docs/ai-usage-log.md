@@ -36,4 +36,63 @@ This log records how AI tools supported our team's documentation, analysis, and 
 **Wk7 catch-up — 4 December 2026** · Nita Javelidze · ChatGPT · Assisted with SQL verification queries, production report reconciliation, statistics functionality checks, and correcting the production confirmation wording. Results were verified against actual Supabase records, PostHog events, and the Vercel deployment.
 
 **Wk7 catch-up — 4 December 2026** · Gigi Peikrishvili · ChatGPT · Assisted with comparing application source versions, identifying changed files, generating PowerShell commands for safe file preparation, synchronizing the production source with the official team repository, and checking file integrity through Git hashes. Environment files and Lovable-specific metadata were excluded. The synchronized application was not independently rebuilt.
+## Week 8 and Week 9 — Milestone 2
+
+**Wk8** · Team GAN · ChatGPT · Assisted with
+interpreting field-week analytics, designing the
+recruitment experiment, defining its decision rules,
+selecting the AI Reporting Guide and preparing the
+initial prompt and evaluation cases.
+
+**Wk9 — 13 December 2026** · Team GAN · ChatGPT ·
+Assisted with reviewing course requirements,
+expanding the evaluation set, generating the
+deterministic format checker, designing the judge
+rubric, grading outputs and analyzing failures.
+
+AI-generated grading drafts were also used during
+evaluation preparation. The limitations concerning
+human reviewer independence and differences in
+judge evidence are documented in the evaluation
+results.
+
+**Wk9** · Nita Javelidze · ChatGPT · Assisted with
+prompt revisions, corrective evaluation, database
+privacy auditing, security analysis, SQL verification
+and generating application code for the privacy
+consent implementation.
+
+**Wk9** · Gigi Peikrishvili · ChatGPT · Assisted with
+experiment documentation, evaluation preparation,
+privacy notice drafting and threat assessment.
+
+**Wk9** · Avtandili Gogoladze · ChatGPT · Assisted
+with analytics privacy auditing, SLO definition,
+database-to-analytics reconciliation, roadmap
+decision drafting, production source synchronization,
+shipping gate verification and public dashboard
+review.
+
+**Wk9** · Team GAN · ChatGPT · Assisted extensively
+with drafting and updating repository documentation,
+checking GitHub commits, organizing the final
+quality audit and reviewing deliverable consistency.
+
+Production measurements were obtained from actual
+Supabase records, PostHog events, Vercel deployment
+information and team-performed tests.
+
+Student participation and historical recruitment
+claims were based on team-provided information,
+with uncertainty documented where verification
+was incomplete.
+
+AI assistance did not establish independent student
+adoption, successful recruitment or deployment
+approval for the AI Reporting Guide.
+
+The team remains responsible for reviewing,
+understanding and defending the submitted work.
+
+
 **Note:** AI assistance was used for writing, structuring, analyzing documentation, and generating the clickable prototype. Interview findings were based on the team's collected evidence, and AI-generated text was reviewed against the available interview logs. The team remains responsible for the submitted work.
