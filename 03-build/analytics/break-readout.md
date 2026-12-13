@@ -314,3 +314,93 @@ No artificial equipment-problem reports will be requested or counted as genuine 
 The product is live and technically operational, but genuine independent adoption has not yet been demonstrated.
 
 The next priority is to understand the recruitment-to-activation gap using honest field evidence and a frozen experiment.
+
+## 9. Milestone 2 adoption and dashboard verification
+
+**Date:** 13 December 2026
+**Responsible:** AG
+
+### Subsequent student adoption
+
+Following the new recruitment activity on 13 December,
+two successful equipment-problem reports were recorded.
+
+The team confirmed that both submissions came from
+genuine KIU students outside the project team.
+
+| Measurement | Result |
+|---|---:|
+| Successful non-internal reports | 2 |
+| Distinct reporting participants | 2 |
+| Matching aggregate Supabase report count | 2 |
+| Known internal test reports included | 0 |
+
+The reports were recorded separately from the frozen
+Experiment 1 observation period.
+
+The original experiment remains inconclusive.
+These subsequent reports do not retrospectively
+change its outcome.
+
+### Public dashboard verification
+
+The public dashboard was opened successfully in a
+fresh Chrome Incognito window without authentication.
+
+All three saved insights were inspected.
+
+| Insight | Internal-user filter | Result |
+|---|---|---|
+| North Star - Weekly Successful Reports | ON | PASS |
+| Journey Funnel - Report Submission | ON | PASS |
+| Weekly Retention - Returning Reporters | ON | PASS |
+
+The public dashboard displays aggregate data without
+exposing private participant identifiers.
+
+### Current dashboard measurements
+
+Observation date: 13 December 2026.
+
+- Weekly successful reports: 2.
+- Reporting funnel: 3 / 3 / 3 / 3 / 2 unique users.
+- Overall funnel conversion: 66.67%.
+- Current weekly retention cohort: 2 users.
+- Subsequent weekly retention: not yet established.
+
+The funnel uses sequential steps and a 14-day
+conversion window.
+
+The weekly North Star insight counts distinct
+report IDs using uniqExact(properties.report_id).
+
+The retention insight measures repeated successful
+report submissions over four weeks.
+
+Today's controlled internal shipping-gate report
+was excluded from the adoption measurements.
+
+### Updated adoption conclusion
+
+Initial independent student adoption has now been
+demonstrated based on team confirmation and matching
+aggregate production analytics and database counts.
+
+The sample remains too small to establish sustained
+adoption, retention or the effectiveness of the
+recruitment message.
+
+The Week 9 roadmap pivot remains unchanged.
+Reliability, verified recruitment and participant
+research remain the next priorities.
+
+### Evidence
+
+- [Public North Star dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ)
+- [Event schema and shipping gate](event-schema.md)
+- [Experiment 1](../experiments/experiment-1.md)
+- PostHog insight configuration screenshots.
+- Read-only Supabase verification.
+- Team confirmation of independent student activity.
+
+Private student and report identifiers are omitted.
