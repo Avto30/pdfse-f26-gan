@@ -574,7 +574,8 @@ Week 8 AI feature.
 - [x] AG / GP: Final judge rubric and disagreement resolution.
 - [x] GP: AI judge calibration.
 - [x] GP: Judged results for all twenty cases.
-- [ ] NJ: Failure analysis and improvement documentation.
+- [x] NJ: Failure analysis and planned corrections documented.
+- [ ] NJ: Prompt V1 implemented.
 - [ ] NJ: Corrected prompt evaluation.
 
 **Total evaluation cases:** 20.
