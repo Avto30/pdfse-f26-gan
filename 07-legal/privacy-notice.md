@@ -301,13 +301,68 @@ pending in Task 32.
 
 ## What we checked
 
-The two flows selected for the threat assessment are:
+The threat assessment covers our two main user flows:
 
 1. Username access and reporting statistics.
 2. Equipment-problem reporting and submission.
 
-The six-question threat assessment will be completed
-in Task 31 before final submission.
+The findings are based on production inspections,
+application source code and functional testing
+conducted on 13 December 2026.
+
+### Flow 1 — Username access and reporting statistics
+
+| Question | What could happen | Why it is possible today | What we did, or known gap |
+|---|---|---|---|
+| Who could pretend to be someone else? | Someone could access another participant's account. | Username-only access does not verify account ownership. | Known gap. Students should choose private usernames. Stronger identity verification is needed. |
+| What could be changed that should not be? | Someone could modify participant records or session information. | A compromised privileged credential could allow unauthorized database operations. | RLS is enabled, ordinary API roles are restricted, and privileged credentials are stored server-side. |
+| What could someone do and then deny? | A person could access an account and deny having used it. | Username-only access cannot establish the real-world identity of the person using an account. | Session records and timestamps exist, but reliable individual accountability remains a known gap. |
+| What could the wrong person see? | Another participant's reporting statistics could be exposed. | Someone who knows the participant's username may access that account. | Direct database access is restricted. Application-level account ownership remains a known gap. |
+| What could be made unavailable? | Students could lose access to their reporting statistics. | Database downtime, session errors or excessive requests could interrupt access. | Supabase availability was restored and clean-session recovery was verified. The underlying session issue remains unresolved. |
+| Who could do more than they are meant to? | A student could access activity associated with another username. | The application does not strongly authenticate account ownership. | Sensitive database functions are restricted to the service role. Stronger application-level authorization remains necessary. |
+
+### Flow 2 — Equipment-problem reporting and submission
+
+| Question | What could happen | Why it is possible today | What we did, or known gap |
+|---|---|---|---|
+| Who could pretend to be someone else? | Someone could submit a report under another participant's username. | Username-only access does not securely establish ownership. | Reports require a valid session, but stronger identity verification remains a known gap. |
+| What could be changed that should not be? | Reports could be altered, duplicated or deliberately falsified. | Students control their report selections and descriptions. Privileged database access could also permit inappropriate changes. | Server-side validation, database constraints, unique request identifiers and original report-history protection are implemented. Deliberately false reports remain a known gap. |
+| What could someone do and then deny? | A participant could submit a misleading report and deny responsibility. | A username does not establish who physically submitted the report. | Reports retain participant identifiers and original submission timestamps. These records do not prove real-world identity. |
+| What could the wrong person see? | Personal information in custom descriptions or participant-level analytics could be exposed. | Students may voluntarily enter identifying information. Administrative access and persistent identifiers allow records to be associated with participants. | Database access is restricted, custom descriptions are not intentionally sent to PostHog, IP discarding is enabled and the public dashboard displays aggregates. Unnecessary metadata and personal information in descriptions remain risks. |
+| What could be made unavailable? | Reports could fail to save, or saved reports could be missing from analytics. | Database downtime, network interruptions and analytics delivery failures are possible. | Server-confirmed submission and deduplication are implemented. The SLO audit identified four missing analytics records out of nine saved reports. Reliability investigation remains necessary. |
+| Who could do more than they are meant to? | Someone could misuse reporting functionality, submit fabricated reports or misuse privileged database credentials. | Username-only access is limited, and complete abuse-prevention controls have not been verified. | Reporting actions are validated server-side. Privileged credentials remain server-side. The AI Reporting Guide is advisory and not deployed. Stronger abuse prevention remains a known gap. |
+
+### Outstanding security and privacy risks
+
+The highest-priority concerns are:
+
+- Weak account ownership verification.
+- Intermittent session-recognition failures.
+- Incomplete database-to-analytics coverage.
+- Unverified permanent participant deletion procedures.
+- Automatically collected analytics metadata.
+- Disabled two-factor authentication on the inspected
+  PostHog organization accounts.
+
+These findings do not establish that unauthorized
+access or deliberate abuse has actually occurred.
+
+The existing controls reduce certain risks but do
+not establish complete security.
+
+Further reliability, privacy and security corrections
+should take priority over nonessential feature
+expansion.
+
+### Assessment evidence
+
+- [Database privacy audit](database-privacy-audit.md)
+- [Analytics privacy audit](analytics-privacy-audit.md)
+- [Security audit](security-audit.md)
+- [SLO sheet](../03-build/reliability/slo-sheet.md)
+- [AI evaluation results](../03-build/evals/results/run-2.md)
+
+
 
 ## Supporting evidence
 
