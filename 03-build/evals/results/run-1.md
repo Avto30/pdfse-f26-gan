@@ -581,3 +581,57 @@ Targets:
 No corrective improvement, deployment approval or
 increase in student adoption is claimed before
 actual retesting.
+
+
+## Subsequent independent calibration — 13 December 2026
+
+Following the original evaluation and corrective
+prompt testing, the team conducted an additional
+independent reviewer calibration using ten original
+Run 1 responses outside the initial calibration
+sample.
+
+AG and GP independently determined their judgments
+without AI assistance, as confirmed by the team.
+
+| Measurement | Result |
+|---|---|
+| Cases assessed | 10 |
+| Human reviewer agreement | 9/10 (90%) |
+| Human criterion agreement | 24/30 (80%) |
+| AI-to-human overall agreement | 10/10 (100%) |
+| AI-to-human criterion agreement | 29/30 (96.67%) |
+| Required overall agreement threshold | 80% |
+| Calibration threshold | MET |
+
+The agreed human reference and the fresh AI judge
+both recorded six passing and four failing responses.
+
+The additional calibration confirmed substantive
+omissions in username guidance, equipment
+clarification and account-access guidance.
+
+One individual criterion disagreement remains
+between the AI judge and the human reference.
+The original verdicts are preserved.
+
+### Evidence
+
+- [GP independent review](independent-review-gp.md)
+- [AG independent review](independent-review-ag.md)
+- [Additional independent judge calibration](independent-judge-calibration.md)
+- [Corrective evaluation — Run 2](run-2.md)
+
+This additional calibration does not replace or
+retroactively modify the original Run 1 scores.
+
+The original reviewer-independence limitations
+remain part of the historical record.
+
+The additional assessments provide stronger
+calibration evidence, subject to the documented
+limitations concerning previous exposure and
+differences in grounding evidence.
+
+The AI Reporting Guide remains unapproved for
+production deployment.
