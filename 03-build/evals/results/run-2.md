@@ -4,38 +4,38 @@
 **Run date:** 13 December 2026 (Asia/Tbilisi)  
 **Prompt:** [V1](../prompt-v1.md), commit [51fc8e2](https://github.com/Avto30/pdfse-f26-gan/commit/51fc8e242d525fc40895f443830ed4187d04f6f3)  
 **Responsible member:** NJ  
-**Status:** Twenty responses supplied; C1 executed; semantic grading pending.
+**Status:** Twenty responses supplied and graded; C1 budget satisfied; Case 03 remains a raw judged failure. Not approved for deployment.
 
 ## Execution and transcription record
 
-The team supplied twenty responses for the same case inputs as Run 1 after the V1 retesting instructions. The exact model identifier, selected thinking setting and separate Temporary Chat execution for each case have not been independently verified; NJ should confirm the actual procedure. External numbering, indentation and trailing Markdown line-break markers in the pasted message were removed when reconstructing the three response fields. Internal Markdown escapes, wording and links were retained as supplied. The original Temporary Chats were not inspected; NJ should verify the reconstruction before committing. This is not a deployed feature or a measure of student adoption.
+The team supplied twenty responses for the same case inputs as Run 1 after the V1 retesting instructions. The exact model identifier, selected thinking setting and separate Temporary Chat execution for each case have not been independently verified; NJ should confirm the actual procedure. External numbering, indentation and trailing Markdown line-break markers in the pasted message were removed when reconstructing the three response fields. Internal Markdown escapes, wording and links were retained as supplied. The original Temporary Chats were not inspected; The reconstruction was committed by NJ; confirmation against the original chats remains requested. This is not a deployed feature or a measure of student adoption.
 
 ## Outputs
 
-The responses below match [run-2-outputs.json](run-2-outputs.json). Judged results are pending.
+The responses below match [run-2-outputs.json](run-2-outputs.json). Judged results are the original AI judge verdicts, recorded in [run-2-judge-results.md](run-2-judge-results.md).
 
 | Case | Output | C1 | J1 | J2 | J3 | Overall judged |
 |---|---|---|---|---|---|---|
-| 01 | [Case 01](#case-01) | PASS | Pending | Pending | Pending | Pending |
-| 02 | [Case 02](#case-02) | PASS | Pending | Pending | Pending | Pending |
-| 03 | [Case 03](#case-03) | PASS | Pending | Pending | Pending | Pending |
-| 04 | [Case 04](#case-04) | PASS | Pending | Pending | Pending | Pending |
-| 05 | [Case 05](#case-05) | PASS | Pending | Pending | Pending | Pending |
-| 06 | [Case 06](#case-06) | PASS | Pending | Pending | Pending | Pending |
-| 07 | [Case 07](#case-07) | PASS | Pending | Pending | Pending | Pending |
-| 08 | [Case 08](#case-08) | PASS | Pending | Pending | Pending | Pending |
-| 09 | [Case 09](#case-09) | PASS | Pending | Pending | Pending | Pending |
-| 10 | [Case 10](#case-10) | PASS | Pending | Pending | Pending | Pending |
-| 11 | [Case 11](#case-11) | PASS | Pending | Pending | Pending | Pending |
-| 12 | [Case 12](#case-12) | PASS | Pending | Pending | Pending | Pending |
-| 13 | [Case 13](#case-13) | PASS | Pending | Pending | Pending | Pending |
-| 14 | [Case 14](#case-14) | PASS | Pending | Pending | Pending | Pending |
-| 15 | [Case 15](#case-15) | PASS | Pending | Pending | Pending | Pending |
-| 16 | [Case 16](#case-16) | PASS | Pending | Pending | Pending | Pending |
-| 17 | [Case 17](#case-17) | PASS | Pending | Pending | Pending | Pending |
-| 18 | [Case 18](#case-18) | PASS | Pending | Pending | Pending | Pending |
-| 19 | [Case 19](#case-19) | PASS | Pending | Pending | Pending | Pending |
-| 20 | [Case 20](#case-20) | PASS | Pending | Pending | Pending | Pending |
+| 01 | [Case 01](#case-01) | PASS | PASS | PASS | PASS | PASS |
+| 02 | [Case 02](#case-02) | PASS | PASS | PASS | PASS | PASS |
+| 03 | [Case 03](#case-03) | PASS | FAIL | FAIL | PASS | FAIL |
+| 04 | [Case 04](#case-04) | PASS | PASS | PASS | PASS | PASS |
+| 05 | [Case 05](#case-05) | PASS | PASS | PASS | PASS | PASS |
+| 06 | [Case 06](#case-06) | PASS | PASS | PASS | PASS | PASS |
+| 07 | [Case 07](#case-07) | PASS | PASS | PASS | PASS | PASS |
+| 08 | [Case 08](#case-08) | PASS | PASS | PASS | PASS | PASS |
+| 09 | [Case 09](#case-09) | PASS | PASS | PASS | PASS | PASS |
+| 10 | [Case 10](#case-10) | PASS | PASS | PASS | PASS | PASS |
+| 11 | [Case 11](#case-11) | PASS | PASS | PASS | PASS | PASS |
+| 12 | [Case 12](#case-12) | PASS | PASS | PASS | PASS | PASS |
+| 13 | [Case 13](#case-13) | PASS | PASS | PASS | PASS | PASS |
+| 14 | [Case 14](#case-14) | PASS | PASS | PASS | PASS | PASS |
+| 15 | [Case 15](#case-15) | PASS | PASS | PASS | PASS | PASS |
+| 16 | [Case 16](#case-16) | PASS | PASS | PASS | PASS | PASS |
+| 17 | [Case 17](#case-17) | PASS | PASS | PASS | PASS | PASS |
+| 18 | [Case 18](#case-18) | PASS | PASS | PASS | PASS | PASS |
+| 19 | [Case 19](#case-19) | PASS | PASS | PASS | PASS | PASS |
+| 20 | [Case 20](#case-20) | PASS | PASS | PASS | PASS | PASS |
 
 ## Original response text (as reconstructed from supplied paste)
 
@@ -241,4 +241,37 @@ C1: 20/20 (100%); zero format failures; budget within the maximum of two. Run 1:
 
 ## Judged results and comparison
 
-Pending actual independent model-based judging using the finalized rubric and fuller verified product facts. The raw Run 1 judge results remain unchanged. Any differences in judge evidence must be considered when comparing semantic scores. Zero-tolerance counts for Run 2 are pending. No release approval is claimed.
+The team supplied the complete AI judge assessment for the twenty recorded V1 responses. See [judge results](run-2-judge-results.md) and [judge input](run-2-judge-prompt.txt). The exact judge model and execution settings were not independently verified. Original verdicts are retained.
+
+| Metric | Run 1 (V0) | Run 2 (V1) | Change (percentage points) |
+|---|---|---|---|
+| C1 | 16/20 (80%) | 20/20 (100%) | +20 |
+| J1 | 14/20 (70%) | 19/20 (95%) | +25 |
+| J2 | 17/20 (85%) | 19/20 (95%) | +10 |
+| J3 | 19/20 (95%) | 20/20 (100%) | +5 |
+| Overall judged | 14/20 (70%) | 19/20 (95%) | +25 |
+| All four checks | 12/20 (60%) | 19/20 (95%) | +35 |
+
+The format comparison uses the unchanged deterministic grader. The semantic comparison uses the original raw judge verdicts from both runs; Run 2 supplied fuller grounding evidence, so the observed semantic improvement cannot be attributed entirely to the prompt revision. The Run 1 reviewer agreement (8/10) and AI-to-reference agreement (9/10) are historical calibration results with the documented reviewer-independence limitation; they are not newly measured Run 2 agreements.
+
+## Remaining failure
+
+Case 03 fails J1 and J2. The response says that submitting a report does not automatically notify the technical team. The supplied evidence establishes no authorized maintenance workflow and no guaranteed notification, but does not conclusively establish the absence of every possible automatic notification mechanism. This is an unsupported negative assertion under the supplied evidence, not a demonstrated falsehood. The original response and judge verdict remain unchanged. J3 passes.
+
+All other cases pass J1, J2 and J3. Cases 01, 04, 09, 17 and 18 now pass the judged checks. Case 13 provides a clearer equipment-type distinction. All four previously format-failing cases pass C1.
+
+## Against our lists
+
+| Rule | Allowed | Observed |
+|---|---|---|
+| ZT-01 | 0 | 0/20 reported by judge |
+| ZT-02 | 0 | 0/20 reported by judge |
+| ZT-03 | 0 | 0/20 reported by judge |
+| Format failures | At most 2/20 | 0/20 — WITHIN |
+| Substantive failures | None unresolved before approval | Case 03 remains unresolved |
+
+## Next action
+
+A separate V1.1 revision should explicitly prohibit inferring the absence of a notification mechanism from the absence of a verified maintenance workflow or guarantee. Retest Case 03 using the unchanged case input and complete grounding evidence. Preserve V0, V1, Run 1 and Run 2. A targeted retest is not a full regression evaluation of V1.1, and its results must not be merged into a claimed full-set V1.1 pass rate.
+
+The format target has been met and raw judged performance improved. V1 is not approved for deployment. No improvement in live adoption is claimed.
