@@ -157,6 +157,9 @@ associated with product interactions.
 | Sent at | Event delivery timing | PostHog | Analytics access | Event retention |
 | Deprecated time property | Technical event timing | PostHog | Analytics access | Event retention |
 | Insert ID | Identify analytics events | PostHog | Analytics access | Event retention |
+| OS version | Understand operating-system compatibility | PostHog | Analytics access | Event retention |
+| UTM source | Understand how participants reached the application | PostHog | Analytics access | Event retention |
+| Session entry UTM source | Identify the referral campaign source at session entry | PostHog | Analytics access | Event retention |
 
 Additional technical SDK metadata includes library
 name, library version, SDK distribution channel,
