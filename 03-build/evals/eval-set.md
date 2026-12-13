@@ -530,7 +530,13 @@ in their respective grading records.
 The agreed reference contains nine overall PASS
 verdicts and one overall FAIL verdict.
 
-AI-judge agreement: Pending calibration.
+AI-judge-to-reference agreement: 9/10 (90%).
+
+The numerical calibration threshold was satisfied.
+Case 03 was the only disagreement.
+
+See [AI Judge calibration](results/ai-judge-calibration.md)
+for the original judgments and disagreement analysis.
 
 ## Evidence sources
 
