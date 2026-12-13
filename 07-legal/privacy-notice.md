@@ -281,23 +281,54 @@ We do not promise automatic or immediate deletion.
 
 ## The consent line
 
-Proposed wording:
+### Username access
+
+The exact wording displayed before the Continue button:
 
 "By continuing, you agree to the collection of your
 username, laundry reports and usage analytics for
 this voluntary campus study. Read our Privacy Notice."
 
-The consent wording will appear before username
-submission, next to the Continue button.
+### Report submission
 
-A corresponding notice will appear before final
-report submission.
+The exact wording displayed before the Submit report button:
 
-The Privacy Notice link will provide access to the
-complete information about collection and retention.
+"By submitting, you agree to the collection of this
+report and associated usage analytics for the campus
+study. Do not include unnecessary personal information.
+Read our Privacy Notice."
 
-Status: implementation and production verification
-pending in Task 32.
+### Additional privacy safeguards
+
+- Students are encouraged to choose private usernames.
+- Students are warned about username-only access risks.
+- The custom problem description field includes a
+  warning against entering unnecessary personal information.
+- A permanent Privacy Notice link is available in
+  the website footer.
+- Both consent notices link to this document.
+
+### Implementation and verification
+
+**Date:** 13 December 2026
+**Implemented by:** NJ
+**Deployment status:** READY
+
+Both consent notices and the privacy links were
+verified on the production website using a desktop browser.
+
+No new report was submitted during this verification.
+
+The final mobile end-to-end submission test remains
+part of the shipping gate.
+
+### Evidence
+
+- [Live application](https://laundrykiu.vercel.app)
+- [Login privacy implementation](https://github.com/NitaJ5/Laundry/commit/1400bb7c57dcdba474f2d523a12ac3a512009214)
+- [Report privacy implementation](https://github.com/NitaJ5/Laundry/commit/8b2ee3c9bccdb0dea71e58c2611093cb51928f8e)
+
+
 
 ## What we checked
 
