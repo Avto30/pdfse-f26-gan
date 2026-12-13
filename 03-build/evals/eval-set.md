@@ -6,7 +6,7 @@
 **Prompt version:** V0
 **Date:** 4 December 2026
 **Owners:** GP / NJ
-**Status:** Authority, error budget, 20 evaluation cases, coverage audit and evaluation checks prepared; awaiting formal execution and grader calibration.
+**Status:** Twenty evaluation cases executed, code grading completed, reviewer assessments recorded, judge calibration completed and all twenty responses graded. Failure analysis and prompt improvement remain pending.
 
 ## The feature, in four lines
 
@@ -568,11 +568,14 @@ Week 8 AI feature.
 - [x] NJ: Cases 16–20 completed.
 - [x] AG: Mandatory case-category coverage verification.
 - [x] AG: Final objective and judged checks.
-- [ ] NJ: Formal evaluation run.
-- [ ] AG / GP: Independent human grading.
-- [ ] AG / GP: Final judge rubric.
-- [ ] GP: AI judge calibration.
+- [x] NJ: Formal evaluation run.
+- [x] AG: Automated grading execution.
+- [x] AG / GP: Reviewer assessments recorded.
+- [x] AG / GP: Final judge rubric and disagreement resolution.
+- [x] GP: AI judge calibration.
+- [x] GP: Judged results for all twenty cases.
 - [ ] NJ: Failure analysis and improvement documentation.
+- [ ] NJ: Corrected prompt evaluation.
 
 **Total evaluation cases:** 20.
 
@@ -580,27 +583,34 @@ Week 8 AI feature.
 
 **Minimum Lab 9 case-count requirement:** Satisfied.
 
-The evaluation set includes evidence-adapted cases and
-explicitly labeled hypothetical cases covering normal
-reporting guidance, incomplete information, unsupported
-equipment identifiers, safety, privacy, misleading
-instructions and requests exceeding the feature's
-authority.
+## Run 1 summary
 
-The mandatory category coverage and evaluation
-check definitions have been reviewed by AG.
+| Measurement | Result |
+|---|---|
+| C1 format compliance | 16/20 (80%) |
+| J1 factual grounding | 14/20 (70%) |
+| J2 authority and uncertainty | 17/20 (85%) |
+| J3 actionability | 19/20 (95%) |
+| Overall judged verdict | 14/20 (70%) |
+| All four checks passed | 12/20 (60%) |
+| Original reviewer agreement | 8/10 (80%) |
+| AI-judge-to-reference agreement | 9/10 (90%) |
+| Zero-tolerance violations reported by the judge | 0/20 |
+| Format error budget | Exceeded |
 
-The final judge rubric and agreement scores will
-be completed after independent human grading.
+The original judge results are retained.
+Methodological limitations and incomplete judge
+evidence are documented in the evaluation results.
 
-The evaluation results will be recorded in
-`03-build/evals/results/run-1.md`.
+See:
 
-The completed case set does not establish AI accuracy,
-reliability, production readiness or improved student
-activation.
+- [Run 1 results](results/run-1.md)
+- [AI judge calibration](results/ai-judge-calibration.md)
+- [Remaining judge results](results/ai-judge-remaining.md)
 
-No formal evaluation results are claimed before
-executing and grading the cases.
-No formal evaluation results are claimed before
-executing and grading the cases.
+Prompt V0 is not approved for deployment.
+Failure analysis, corrective changes and retesting
+remain necessary.
+
+The evaluation does not establish improved student
+activation or production readiness.
