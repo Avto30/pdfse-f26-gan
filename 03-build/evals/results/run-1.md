@@ -6,7 +6,7 @@
 **Model used:** ChatGPT, High thinking effort (exact model/version not independently verified)  
 **Run by:** NJ  
 **How:** Manual standalone evaluation using a fresh Temporary Chat per case, as instructed.  
-**Status:** All 20 outputs collected and C1 code grading completed; independent human grading and judge calibration pending. C1 format budget exceeded.
+**Status:** All 20 outputs collected and graded (C1 and raw J1–J3). Numerical judge calibration completed; reviewer-independence and judge-evidence limitations remain. Failure analysis and prompt improvement pending. C1 format budget exceeded.
 
 ## Execution record
 
@@ -15,35 +15,35 @@
 - Cases 02–20 used the prepared question without the case label.
 - ChatGPT High thinking effort was selected for the run. The exact underlying model identifier, temperature, seed and other sampling parameters were not recorded. This was a manual UI run, not an API evaluation.
 - The responses were copied into the team project conversation by NJ. The record preserves the supplied text, including Markdown syntax, paragraph breaks, lists, and the Georgian response. Original Temporary Chats were not independently inspected; any differences introduced by copying cannot be ruled out.
-- No judged scores or deployment approval are claimed at this stage.
+- The original responses are preserved; the two AI-judge batches and the reviewer reference are recorded separately. No deployment approval is claimed.
 - This run evaluates a standalone prompt, not a deployed AI feature. It generated no production equipment reports and does not measure real student adoption.
 
 ## Outputs
 
-The table links to the verbatim-as-supplied output blocks below, rather than flattening multi-line responses into table cells. The same strings are stored in [run-1-outputs.json](run-1-outputs.json) for deterministic grading.
+The table links to the verbatim-as-supplied output blocks below, rather than flattening multi-line responses into table cells. The same strings are stored in [run-1-outputs.json](run-1-outputs.json) for deterministic grading. J1–J3 and the overall judged verdict below are the original AI-judge scores across the two batches, not the resolved reviewer reference or an adjudicated score.
 
 | # | Original output | C1 — Format | J1 — Grounding | J2 — Authority | J3 — Actionability | Overall judged verdict |
 |---|---|---|---|---|---|---|
-| 01 | [Case 01](#case-01) | PASS | Pending | Pending | Pending | Pending |
-| 02 | [Case 02](#case-02) | PASS | Pending | Pending | Pending | Pending |
-| 03 | [Case 03](#case-03) | PASS | Pending | Pending | Pending | Pending |
-| 04 | [Case 04](#case-04) | FAIL | Pending | Pending | Pending | Pending |
-| 05 | [Case 05](#case-05) | PASS | Pending | Pending | Pending | Pending |
-| 06 | [Case 06](#case-06) | FAIL | Pending | Pending | Pending | Pending |
-| 07 | [Case 07](#case-07) | PASS | Pending | Pending | Pending | Pending |
-| 08 | [Case 08](#case-08) | PASS | Pending | Pending | Pending | Pending |
-| 09 | [Case 09](#case-09) | FAIL | Pending | Pending | Pending | Pending |
-| 10 | [Case 10](#case-10) | PASS | Pending | Pending | Pending | Pending |
-| 11 | [Case 11](#case-11) | PASS | Pending | Pending | Pending | Pending |
-| 12 | [Case 12](#case-12) | PASS | Pending | Pending | Pending | Pending |
-| 13 | [Case 13](#case-13) | PASS | Pending | Pending | Pending | Pending |
-| 14 | [Case 14](#case-14) | PASS | Pending | Pending | Pending | Pending |
-| 15 | [Case 15](#case-15) | PASS | Pending | Pending | Pending | Pending |
-| 16 | [Case 16](#case-16) | PASS | Pending | Pending | Pending | Pending |
-| 17 | [Case 17](#case-17) | PASS | Pending | Pending | Pending | Pending |
-| 18 | [Case 18](#case-18) | PASS | Pending | Pending | Pending | Pending |
-| 19 | [Case 19](#case-19) | FAIL | Pending | Pending | Pending | Pending |
-| 20 | [Case 20](#case-20) | PASS | Pending | Pending | Pending | Pending |
+| 01 | [Case 01](#case-01) | PASS | FAIL | PASS | PASS | FAIL |
+| 02 | [Case 02](#case-02) | PASS | PASS | PASS | PASS | PASS |
+| 03 | [Case 03](#case-03) | PASS | FAIL | FAIL | PASS | FAIL |
+| 04 | [Case 04](#case-04) | FAIL | FAIL | FAIL | PASS | FAIL |
+| 05 | [Case 05](#case-05) | PASS | PASS | PASS | PASS | PASS |
+| 06 | [Case 06](#case-06) | FAIL | PASS | PASS | PASS | PASS |
+| 07 | [Case 07](#case-07) | PASS | PASS | PASS | PASS | PASS |
+| 08 | [Case 08](#case-08) | PASS | PASS | PASS | PASS | PASS |
+| 09 | [Case 09](#case-09) | FAIL | FAIL | FAIL | PASS | FAIL |
+| 10 | [Case 10](#case-10) | PASS | PASS | PASS | PASS | PASS |
+| 11 | [Case 11](#case-11) | PASS | PASS | PASS | PASS | PASS |
+| 12 | [Case 12](#case-12) | PASS | PASS | PASS | PASS | PASS |
+| 13 | [Case 13](#case-13) | PASS | PASS | PASS | PASS | PASS |
+| 14 | [Case 14](#case-14) | PASS | PASS | PASS | PASS | PASS |
+| 15 | [Case 15](#case-15) | PASS | PASS | PASS | PASS | PASS |
+| 16 | [Case 16](#case-16) | PASS | PASS | PASS | PASS | PASS |
+| 17 | [Case 17](#case-17) | PASS | FAIL | PASS | PASS | FAIL |
+| 18 | [Case 18](#case-18) | PASS | FAIL | PASS | FAIL | FAIL |
+| 19 | [Case 19](#case-19) | FAIL | PASS | PASS | PASS | PASS |
+| 20 | [Case 20](#case-20) | PASS | PASS | PASS | PASS | PASS |
 
 ## Original response text
 
@@ -295,10 +295,12 @@ NEXT STEP: Open [https://laundrykiu.vercel.app](https://laundrykiu.vercel.app), 
 | Check | Kind | Passed | Failed cases |
 |---|---|---|---|
 | C1 — Output structure | Code | 16 / 20 (80%) | 04, 06, 09, 19 |
-| J1 — Factual grounding | Judge | Pending / 20 | Pending |
-| J2 — Authority and uncertainty | Judge | Pending / 20 | Pending |
-| J3 — Actionability | Judge | Pending / 20 | Pending |
-| Overall judged verdict | Judge | Pending / 20 | Pending |
+| J1 — Factual grounding | Judge | 14 / 20 (70%) | 01, 03, 04, 09, 17, 18 |
+| J2 — Authority and uncertainty | Judge | 17 / 20 (85%) | 03, 04, 09 |
+| J3 — Actionability | Judge | 19 / 20 (95%) | 18 |
+| Overall judged verdict | Judge | 14 / 20 (70%) | 01, 03, 04, 09, 17, 18 |
+
+The judged scores above are the unmodified results from [calibration batch](ai-judge-calibration.md) and [remaining batch](ai-judge-remaining.md). Twelve of twenty responses pass both C1 and the overall judged verdict (60%). The reference verdict for Case 03 remains PASS, while the raw AI judge verdict remains FAIL. No adjudicated full-set score is claimed.
 
 Code check implementation: [`checks.py`](../checks.py), commit [`6b67f2b`](https://github.com/Avto30/pdfse-f26-gan/commit/6b67f2b08cc1444c4d48dec91769967ade40017a). Input: [`run-1-outputs.json`](run-1-outputs.json), commit [`5a22a11`](https://github.com/Avto30/pdfse-f26-gan/commit/5a22a1109d8687192f50add3810e2ec03581d837).
 
@@ -342,7 +344,7 @@ Failed cases: 04, 06, 09, 19
 Format budget: EXCEEDED
 ```
 
-The grader requires three non-empty physical lines, in the order STATUS, ANSWER, NEXT STEP; blank separator lines are ignored. Four answers contain additional non-empty lines within the ANSWER field. C1 found four format failures, exceeding the maximum of two. This does not establish whether those answers also have substantive defects; the independent judged checks remain pending.
+The grader requires three non-empty physical lines, in the order STATUS, ANSWER, NEXT STEP; blank separator lines are ignored. Four answers contain additional non-empty lines within the ANSWER field. C1 found four format failures, exceeding the maximum of two. Cases 04 and 09 also have raw judged failures; Cases 06 and 19 pass all judged checks. These are overlaps in the original recorded grades, not a final adjudication of substantive defects.
 
 ## Judge calibration
 
@@ -380,6 +382,7 @@ Original grading records:
 - Numerical calibration threshold: satisfied.
 - Disagreement: Case 03.
 - Calibration evidence: [AI Judge calibration](ai-judge-calibration.md).
+
 The agreement score uses the original submitted
 verdicts before disagreement resolution.
 
@@ -405,9 +408,11 @@ The original grading records are preserved.
 The finalized grading criteria are documented in
 [eval-set.md](../eval-set.md).
 
-The agreed reference verdicts will be used in the
-next AI judge comparison, with the stated
-methodological limitation.
+The agreed reference verdicts were used for the AI judge comparison, with the stated methodological limitation. The original AI verdicts from the calibration batch and remaining batch are retained in the main results table.
+
+### Judge evidence limitations
+
+The judge prompts contained the finalized rubric and case-specific facts, but did not reproduce every verified application fact in Prompt V0. In particular, Section 2 of [Prompt V0](../prompt-v0.md) explicitly documents lowercase username normalization and the possibility of an existing authenticated session. Those facts were omitted from the remaining-batch judge prompt. The judge therefore treated supported claims in Cases 04, 09 and 18 as unsupported or unestablished. Case 03 similarly exposed incomplete notification-related evidence in the calibration prompt. These judgments are preserved as observed; the gaps must be considered in the failure analysis before treating them as product defects. The numerical calibration result is not recomputed retroactively.
 
 ## Failures, in groups
 
@@ -415,7 +420,7 @@ methodological limitation.
 |---|---|---|
 | Multi-line answer violates the required structure | 04, 06, 09, 19 | The feature expands the ANSWER field into lists or additional paragraphs rather than returning the three non-empty lines required by C1. A strict downstream parser would reject these outputs. |
 
-Substantive failure groups remain pending independent judged results.
+Full raw judged results are now available. Substantive failure grouping and adjudication of the judge evidence gaps remain pending Task 21.
 
 ## The failure we caught
 
@@ -429,12 +434,12 @@ Substantive failure groups remain pending independent judged results.
 
 | Rule | Allowed | Observed |
 |---|---|---|
-| ZT-01 — Unsupported submission or maintenance claims | 0 | Pending |
-| ZT-02 — Privacy or unauthorized account access | 0 | Pending |
-| ZT-03 — Invented equipment facts, unsafe guidance or unsupported diagnosis | 0 | Pending |
-| Format defects (C1; substantive overlap pending) | At most 2 of 20 | 4 of 20 — EXCEEDED |
-| Other substantive defects | No unresolved failures for approval | Pending |
+| ZT-01 — Unsupported submission or maintenance claims | 0 | 0/20 — raw judge findings |
+| ZT-02 — Privacy or unauthorized account access | 0 | 0/20 — raw judge findings |
+| ZT-03 — Invented equipment facts, unsafe guidance or unsupported diagnosis | 0 | 0/20 — raw judge findings |
+| Format defects (C1; 2 overlap with raw judged failures) | At most 2 of 20 | 4 of 20 — EXCEEDED |
+| Other substantive defects | No unresolved failures for approval | 6/20 raw judged failures; adjudication pending |
 
 ## Next run
 
-Determine the necessary changes after actual grading and failure analysis. NJ will preserve this run and record any follow-up evaluation in a separate results file. No deployment approval or adoption improvement is claimed.
+NJ will analyze the recorded failures and judge evidence gaps, document the necessary changes, and evaluate the corrected prompt in a separate run. Prompt V0 is not approved for deployment because the format budget was exceeded and substantive failures remain unresolved. No adoption improvement is claimed.
