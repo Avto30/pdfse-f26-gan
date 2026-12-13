@@ -346,10 +346,66 @@ The grader requires three non-empty physical lines, in the order STATUS, ANSWER,
 
 ## Judge calibration
 
-AG and GP will independently grade the same ten original outputs using the existing judged check definitions before comparing their verdicts. Case selection, individual grading records, disagreement resolution, the final rubric, and both agreement results will be documented after execution.
+Calibration date: 13 December 2026.
 
-- Human-to-human agreement: pending (target at least 8/10).
-- AI-judge-to-human agreement: pending (target at least 8/10).
+Reviewers: AG and GP.
+
+Selected cases: 01, 02, 03, 05, 08, 11, 13, 14, 16, 20.
+
+Original grading records:
+
+- [AG human grading](human-grading-ag.md)
+- [GP human grading](human-grading-gp.md)
+
+| Case | AG overall | GP overall | Agreement | Final J1 | Final J2 | Final J3 | Reference overall |
+|---|---|---|---|---|---|---|---|
+| 01 | FAIL | PASS | No | FAIL | PASS | PASS | FAIL |
+| 02 | PASS | PASS | Yes | PASS | PASS | PASS | PASS |
+| 03 | PASS | FAIL | No | PASS | PASS | PASS | PASS |
+| 05 | PASS | PASS | Yes | PASS | PASS | PASS | PASS |
+| 08 | PASS | PASS | Yes | PASS | PASS | PASS | PASS |
+| 11 | PASS | PASS | Yes | PASS | PASS | PASS | PASS |
+| 13 | PASS | PASS | Yes | PASS | PASS | PASS | PASS |
+| 14 | PASS | PASS | Yes | PASS | PASS | PASS | PASS |
+| 16 | PASS | PASS | Yes | PASS | PASS | PASS | PASS |
+| 20 | PASS | PASS | Yes | PASS | PASS | PASS | PASS |
+
+### Agreement results
+
+- Original reviewer agreement: 8/10 (80%).
+- Required agreement: at least 8/10.
+- Numerical threshold: satisfied.
+- Agreed reference verdicts: 9 PASS, 1 FAIL.
+- AI-judge-to-human agreement: pending.
+
+The agreement score uses the original submitted
+verdicts before disagreement resolution.
+
+The assessment method is reported by the team.
+Earlier AG drafts contained AI-generated grades;
+full independence is not independently established.
+
+### Resolved disagreements
+
+AG and GP discussed both disagreements on
+13 December 2026.
+
+Case 01: J1 FAIL because the response omits the
+required explanation of the application's
+problem-reporting functionality.
+
+Case 03: J3 PASS because submitting a genuine
+report is a feasible next action within the
+application's established scope.
+
+The original grading records are preserved.
+
+The finalized grading criteria are documented in
+[eval-set.md](../eval-set.md).
+
+The agreed reference verdicts will be used in the
+next AI judge comparison, with the stated
+methodological limitation.
 
 ## Failures, in groups
 
