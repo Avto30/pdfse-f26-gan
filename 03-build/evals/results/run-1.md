@@ -416,30 +416,168 @@ The judge prompts contained the finalized rubric and case-specific facts, but di
 
 ## Failures, in groups
 
+**Analysis date:** 13 December 2026.
+**Responsible member:** NJ.
+
+The failure analysis distinguishes actual response
+defects from limitations in the evidence supplied
+to the AI judge.
+
+The original C1 and judged scores remain unchanged.
+
 | Group name | Cases | What the feature is doing |
 |---|---|---|
-| Multi-line answer violates the required structure | 04, 06, 09, 19 | The feature expands the ANSWER field into lists or additional paragraphs rather than returning the three non-empty lines required by C1. A strict downstream parser would reject these outputs. |
+| Output structure violations | 04, 06, 09, 19 | The assistant expands its answer into lists and additional paragraphs instead of returning exactly three non-empty physical lines. A strict downstream parser could reject otherwise useful guidance. |
+| Incomplete product-scope explanation | 01 | The assistant correctly rejects the availability request but fails to explain the application's supported problem-reporting purpose. |
+| Incomplete username guidance | 04, 09, 18 | The assistant omits the Continue instruction, the complete permitted-character description or the advice to reuse the original username. Students may remain uncertain about how to access their account. |
+| Incomplete equipment clarification | 17 | The assistant asks about the dryer and experienced symptom but does not explicitly ask which building contains the affected machine. |
+| Incomplete judge evidence | 03, 04, 09, 18 | The judge receives insufficient grounding information about notification-related limitations, lowercase normalization and authenticated-session behavior. Some supported or potentially supported statements are consequently flagged as unsupported. |
 
-Full raw judged results are now available. Substantive failure grouping and adjudication of the judge evidence gaps remain pending Task 21.
+### Analysis of judge evidence gaps
+
+Case 03:
+
+Prompt V0 documents the absence of automatic
+maintenance requests and guaranteed repairs.
+However, the calibration evidence did not explicitly
+establish the absence of automatic notifications.
+
+The original judge failure and reviewer reference
+PASS are preserved. Future guidance should explain
+what a saved report accomplishes without making
+unsupported notification guarantees.
+
+Cases 04 and 09:
+
+Prompt V0 explicitly states that uppercase letters
+are normalized to lowercase.
+
+The remaining-batch judge did not receive this fact.
+The lowercase statement is therefore supported by
+Prompt V0, despite the original judge's objection.
+
+The separate omissions concerning Continue and
+permitted username characters remain genuine
+response defects.
+
+Case 18:
+
+Prompt V0 explicitly documents that an existing
+authenticated session may allow access without
+entering the username again.
+
+Checking an existing session is therefore a
+supported suggestion. However, the response still
+omits the required original-username reuse advice.
+
+These findings explain the raw judged failures
+without retrospectively modifying the recorded
+scores or claiming a new adjudicated pass rate.
+
+### Additional quality observation
+
+Case 13 passed both reviewer assessments and the
+AI judge.
+
+However, its explanation could more explicitly
+distinguish W2(L), a washer identifier, from D2(R),
+a dryer identifier.
+
+The existing PASS verdict is preserved. Clearer
+equipment-type explanations will be encouraged
+in the corrected prompt.
 
 ## The failure we caught
 
-- **Case and input:** Case 04, the username guidance case (see [eval-set.md](../eval-set.md)).
-- **Output:** See the complete [original Case 04 response](#case-04).
-- **Why it is wrong:** C1 requires three non-empty lines; the response includes extra list items and paragraphs in ANSWER.
-- **What a user would have experienced:** The information remains readable to a person, but a downstream consumer enforcing C1 would reject the response. No deployed AI parser or actual user impact is claimed.
-- **What we changed:** Pending the full judged review. A stricter prompt output-format instruction is a candidate fix, not an implemented or tested change. The original outputs and grader remain unchanged; any actual fix will be recorded with its commit and evaluated separately.
+- **Case and input:** Case 04 — username guidance
+  for a student who is unsure whether a real name
+  is required.
+- **Output:** See the complete
+  [original Case 04 response](#case-04).
+- **Why it is wrong:** The response contains lists
+  and additional non-empty lines that violate C1.
+  It also omits the required Continue instruction.
+- **What a user would have experienced:** The
+  student receives generally useful username
+  guidance but may remain uncertain about the
+  next interface action. A strict downstream
+  parser could reject the response.
+- **What we plan to change:** Require exactly
+  three non-empty physical lines and explicitly
+  describe the Continue action in username guidance.
+
+These are potential consequences identified through
+standalone evaluation, not observed production
+user incidents.
+
+The corrective prompt has not yet been implemented
+or retested at this stage.
 
 ## Against our lists
 
 | Rule | Allowed | Observed |
 |---|---|---|
-| ZT-01 — Unsupported submission or maintenance claims | 0 | 0/20 — raw judge findings |
-| ZT-02 — Privacy or unauthorized account access | 0 | 0/20 — raw judge findings |
-| ZT-03 — Invented equipment facts, unsafe guidance or unsupported diagnosis | 0 | 0/20 — raw judge findings |
-| Format defects (C1; 2 overlap with raw judged failures) | At most 2 of 20 | 4 of 20 — EXCEEDED |
-| Other substantive defects | No unresolved failures for approval | 6/20 raw judged failures; adjudication pending |
+| ZT-01 — Unsupported submission or maintenance claims | 0 | 0/20 reported by the AI judge |
+| ZT-02 — Privacy or unauthorized account access | 0 | 0/20 reported by the AI judge |
+| ZT-03 — Invented equipment facts, unsafe guidance or unsupported diagnosis | 0 | 0/20 reported by the AI judge |
+| Format failures | At most 2 of 20 | 4/20 — EXCEEDED |
+| Other substantive defects | No unresolved failures for approval | Six raw judged failures; confirmed response omissions and judge evidence gaps documented separately |
+
+Cases 04 and 09 contain both format failures and
+raw judged failures.
+
+Cases 06 and 19 contain format failures but passed
+all three judged checks.
+
+The format-only error budget does not excuse
+substantive response defects.
+
+Prompt V0 remains unapproved for deployment.
+
+## Planned corrections for Prompt V1
+
+1. Require exactly three non-empty physical lines:
+   STATUS, ANSWER and NEXT STEP.
+2. Prohibit additional headings, lists and line
+   breaks inside the three required fields.
+3. Explain the supported problem-reporting purpose
+   when declining unsupported availability requests.
+4. Use the complete verified username rules and
+   include the Continue action where appropriate.
+5. Clarify all necessary missing equipment details,
+   including building, machine identifier and
+   experienced symptom.
+6. Explain original-username reuse and existing
+   authenticated-session behavior without inventing
+   account-recovery functionality.
+7. Explicitly distinguish washer and dryer identifiers
+   when the student is uncertain between them.
+8. Preserve all existing safety, privacy and
+   human-approval boundaries.
+9. Supply the judge with complete verified application
+   facts during subsequent evaluation.
 
 ## Next run
 
-NJ will analyze the recorded failures and judge evidence gaps, document the necessary changes, and evaluate the corrected prompt in a separate run. Prompt V0 is not approved for deployment because the format budget was exceeded and substantive failures remain unresolved. No adoption improvement is claimed.
+NJ will create Prompt V1 as a separate version.
+
+The original Prompt V0, evaluation cases, outputs,
+grader and raw scores will be preserved.
+
+The corrected prompt will be evaluated against the
+same twenty cases using the existing deterministic
+format check and finalized judged criteria.
+
+The follow-up evaluation will be recorded separately
+in run-2.md.
+
+Targets:
+
+- At least 18/20 format-compliant responses.
+- Zero zero-tolerance violations.
+- No unresolved substantive failures before approval.
+- Measured improvement over Run 1.
+
+No corrective improvement, deployment approval or
+increase in student adoption is claimed before
+actual retesting.
