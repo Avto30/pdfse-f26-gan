@@ -13,17 +13,23 @@
 | Discovery | Initial research and synthesis completed; six real interview logs documented |
 | Prototype | [V2 published](https://kiulaundryproblemreportingprototype.lovable.app/) and internally verified on desktop and mobile |
 | Formal usability testing | Six attempts conducted; five eligible independent sessions; 60% success rate; revision implemented |
-| Live product | [KIU Laundry](https://laundrykiu.vercel.app) — Deployed and independently tested |
-| Application source code | Included in the official team repository under [app/](app/) |
-| North Star metric | Implemented and verified against Supabase records |
-| Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) — Configured and publicly accessible |
+| Live product | [KIU Laundry](https://laundrykiu.vercel.app) — Deployed; controlled mobile reporting journey passed on 13 December |
+| Application source code | [app/](app/) — Functional source synchronized with production on 13 December |
+| North Star metric | Implemented; controlled submission reconciled; historical analytics coverage below SLO |
+| Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) — Public access and all three internal-user exclusion filters verified on 13 December |
 | Sprint 1 | All six stories moved to Done on the project board |
-| Sprint 2 | Field-week readout completed; prediction unmet within the measured windows; State B |
+| Sprint 2 | Field-week readout completed; prediction unmet within the measured windows; historical State B |
 | Lab 8 field-week review | Completed; PostHog and Supabase reconciled at zero non-internal successful reports |
-| Experiment 1 | Frozen and launched on 4 December 2026; three additional recruitment messages sent; results pending |
-| AI feature | AI Reporting Guide selected; standalone evaluation planned |
-| AI Prompt V0 | Completed and committed |
-| AI evaluation set | 10 initial cases completed; expansion and formal evaluation planned for Lab 9 |
+| Experiment 1 | Frozen on 4 December; retrospectively measured; inconclusive because exposure and availability are unverified |
+| Subsequent adoption | Two successful reports from independent KIU students on 13 December, team-confirmed |
+| AI feature | AI Reporting Guide evaluated as a standalone feature; not approved for deployment |
+| AI Prompt V0 | Completed and committed; V1 and V1.1 revisions evaluated separately |
+| AI evaluation set | Twenty cases; two full runs and a targeted retest documented |
+| Reliability SLO | 55.56% measured analytics coverage against a 95% target; error budget exceeded |
+| Privacy and security | Privacy notice and live consent implemented; audits and remaining risks documented |
+| Milestone 2 shipping gate | Controlled mobile end-to-end test passed; all six events observed; one-to-one reconciliation |
+| Week 9 decision | Pivot the roadmap — Decision 28 |
+| Milestone 2 submission | Final rubric review, tag and individual forms pending |
 | Homework 2 | Individual reports and forms submitted by all three members |
 | 12-month model | Planned for Week 12 |
 | Pitch deck | Planned for Week 13 |
@@ -107,6 +113,7 @@ The team compared saved Supabase reports against production PostHog events.
 | 27 November, 20:50–21:50 | 3 | 3 | Match |
 | 29 November, independent verification by NJ | 1 | 1 | Match |
 | 3 December, 20:15 UTC — controlled NJ verification | 1 | 1 | Match |
+| 13 December, 15:23 UTC — controlled AG verification | 1 | 1 | Exact report ID match |
 
 The original discrepancy was consistent with the incorrect PostHog project token configuration during initial testing.
 
@@ -115,6 +122,8 @@ After correcting the configuration and redeploying the application, the subseque
 Nita independently completed an additional production submission and verified the corresponding report and analytics event.
 
 The historical missing event remains documented and was not deleted or backfilled.
+
+The 27 November post-fix match above is a historical recorded result; the same window was not reproduced in the Lab 9 recheck. The broader 28-day reliability audit found five matching analytics report IDs out of nine saved reports (55.56%). Four saved reports were missing from the analytics export. See the [SLO sheet](03-build/reliability/slo-sheet.md) for the actual measurement, limitations and error-budget response.
 
 - [Reconciliation evidence](https://eu.posthog.com/project/371831/insights/nCZCXBjm)
 - [Detailed reconciliation documentation](03-build/analytics/event-schema.md)
@@ -152,9 +161,9 @@ The public dashboard displays aggregated results without individual participant 
 
 The exact participant-level North Star breakdown is maintained in a separate [private PostHog insight](https://eu.posthog.com/project/371831/insights/ixBBURXm).
 
-Public dashboard access was verified without authentication on 29 November 2026.
+Public dashboard access was verified without authentication on 29 November 2026 and again on 13 December 2026 using a fresh Incognito window. All three saved insights were inspected and their internal-user exclusion filters were enabled.
 
-No qualifying independent student adoption activity had been established at the time of final technical verification.
+No qualifying independent student adoption activity had been established during the earlier field-week windows. On 13 December, two genuine reports from independent KIU students were confirmed by the team and supported by matching aggregate PostHog and Supabase counts. The later submissions are separate from the frozen experiment. See the [updated readout](03-build/analytics/break-readout.md).
 
 ## Clickable Prototype — Lovable
 
@@ -253,6 +262,12 @@ the official team repository.
 - [Team repository synchronization](https://github.com/Avto30/pdfse-f26-gan/commit/3038cb2fd8ce266f5e3f0d48f7f625495b16e49c)
 - [Original repository resolution](https://github.com/Avto30/pdfse-f26-gan/issues/6#issuecomment-7247632531)
 
+On 13 December 2026, NJ implemented the live privacy notices and AG synchronized the two affected application files with the official repository. The Git hashes of both updated source files matched production exactly. All other shared application files matched except three configuration files with whitespace differences. Lovable metadata and environment files remained excluded. No separate rebuild of the copied source was performed.
+
+- [Current production source](https://github.com/NitaJ5/Laundry/commit/8b2ee3c9bccdb0dea71e58c2611093cb51928f8e)
+- [Login synchronization](https://github.com/Avto30/pdfse-f26-gan/commit/12a0e827b381aa32c3f9dd8a76c83500998a6a92)
+- [Reporting synchronization](https://github.com/Avto30/pdfse-f26-gan/commit/e9b45392131beb09d65715eca8df25b6eebd46b8)
+
 ### Implemented User Journey
 
 The deployed application allows a student to:
@@ -330,6 +345,8 @@ The team configured PostHog to reduce unnecessary data collection:
 
 The privacy checks apply to newly captured events and do not imply that previously collected data was removed.
 
+On 13 December 2026, NJ added privacy consent wording before username access and report submission, private-username guidance, a warning against unnecessary personal information in custom descriptions, and a permanent Privacy Notice link. The live interface was checked on desktop and the consent wording is documented in the [privacy notice](07-legal/privacy-notice.md). The database, analytics and security audits are linked in the Lab 9 section below.
+
 ### Current Limitations
 
 - Username-only login does not securely verify a student's identity.
@@ -341,6 +358,9 @@ The privacy checks apply to newly captured events and do not imply that previous
 - Successful technical reconciliation does not establish real student adoption or retention.
 - The copied application source has not been independently rebuilt.
 - Independent usability testing of the deployed production application remains outstanding.
+- The measured analytics coverage was below the SLO; earlier missing events and session issues remain unresolved.
+- Permanent deletion and secure account ownership verification have documented limitations.
+- The AI Reporting Guide is not approved for production deployment.
 
 ## Usability Testing
 
@@ -449,7 +469,7 @@ All six stories have been moved to Done on the Sprint 1 project board.
 | 1 | Production URL loads on a phone using mobile data | Verified by AG and NJ |
 | 2 | Complete reporting journey works in production | Verified by AG and NJ |
 | 3 | North Star event arrives in PostHog from production | Verified |
-| 4 | PostHog and Supabase counts reconcile | Post-fix window matched 3 vs. 3; additional independent verification matched 1 vs. 1; original mismatch documented |
+| 4 | PostHog and Supabase counts reconcile | Historical post-fix match reported as 3 vs. 3; additional verification matched 1 vs. 1; original mismatch and Lab 9 reliability shortfall documented |
 | 5 | Public analytics dashboard exists and is linked in README | Dashboard configured, public access verified, and link included above |
 
 All five technical gate rungs have supporting evidence.
@@ -486,13 +506,13 @@ Internal teammate testing and simulated prototype submissions do not count towar
 
 The field-week activities were originally scheduled to begin on 30 November 2026.
 
-All three teammates confirmed sending the production application link to their assigned participants on 3 December 2026.
+The original field-week record states that all three teammates confirmed sending the production application link to their assigned participants on 3 December 2026. The Lab 9 review found inconsistent recollections and could not independently reverify the historical invitation exposure.
 
 The initial field-week analytics observation was
 completed on 4 December 2026 at approximately
 01:03–01:04 Tbilisi time.
 
-- Participants contacted: 3.
+- Participants contacted: 3 originally reported; actual historical exposure remains unverified.
 - Participant website openings: Unverified.
 - Filtered reporting-form opening events: 0.
 - Filtered successful submission events: 0.
@@ -527,8 +547,7 @@ See the [Sprint 2 Plan](03-build/sprints/sprint-2.md) for the complete experimen
 The final Lab 8 field-week readout was completed
 on 4 December 2026.
 
-**Product state:** B — Live, but no recorded qualifying
-independent usage.
+**Historical product state at the Lab 8 cutoff:** B — Live, but no recorded qualifying independent usage.
 
 | Measurement | Predicted | Observed |
 |---|---:|---:|
@@ -544,9 +563,7 @@ successful reports in both fixed observation windows.
 The frozen prediction was unmet within the measured
 periods.
 
-Three original participants were contacted, but
-message delivery, website openings and individual
-eligibility remain incompletely verified.
+Three original participant contacts were reported at the time, but historical invitation exposure, message delivery, website openings and individual eligibility remain unverified or incompletely verified following the Lab 9 review.
 
 The absence of recorded reporting activity does not
 prove that nobody visited the website or that
@@ -554,9 +571,7 @@ students do not need the product.
 
 ### Evidence-based decision
 
-The widest observable gap was between three production
-links being sent and zero recorded reporting-form
-participants.
+The widest observable gap in the original field-week record was between three reported production links being sent and zero recorded reporting-form participants. Historical sending counts and actual exposure were not independently reverified.
 
 The team decided to defer additional reporting-interface
 feature development and prioritize recruitment and
@@ -574,15 +589,14 @@ eligible independent students to open the reporting form.
 - Owner: GP.
 - Supporting teammates: AG / NJ.
 - Frozen: 4 December 2026 at 02:10:31 Asia/Tbilisi time.
-- Launched: 4 December 2026.
-- Additional recruitment messages sent: 3.
+- Reported launch: 4 December 2026; actual historical invitation exposure remains unverified.
+- Additional recruitment messages sent: 3 originally reported; not independently reverified.
 - Success threshold: at least 2 of 3 eligible participants open the reporting form.
 - Failure threshold: 0 of 3 eligible participants open the reporting form, with sufficient evidence.
 - Inconclusive: 1 participant activates, fewer than 3 eligible participants are recruited, or evidence is insufficient.
 - Observation cutoff: 5 December 2026 at 23:59:59 Asia/Tbilisi time.
 
-Individual eligibility, exact invitation times and
-experiment outcomes remain pending verification.
+The retrospective measurement on 13 December returned zero recorded non-internal form-opening participants and zero saved reports for the frozen observation period. The experiment outcome is inconclusive because historical recruitment exposure and continuous instrumentation/system availability could not be established. Supabase was found paused on 13 December and restored; the start and duration of the downtime are unknown.
 
 The experiment does not require artificial problem
 reports or changes to the live application.
@@ -609,15 +623,9 @@ Students retain control over all reporting actions.
 The selected feature is recorded in Decision 27 of
 DECISIONS.md.
 
-Prompt V0 and ten initial evaluation cases have been
-completed. The feature is not integrated into the
-production application.
+At the Lab 8 stage, Prompt V0 and ten initial evaluation cases had been completed. Lab 9 expanded the set to twenty cases, ran the evaluations and recorded revisions and a targeted retest. The feature remains standalone and is not integrated into the production application. See the Lab 9 quality audit below for results and limitations.
 
-Formal evaluation and expansion to at least twenty
-cases are planned for Lab 9.
-
-No improvement in AI accuracy, reporting activation
-or genuine adoption is claimed before evaluation.
+No improvement in reporting activation or genuine adoption is attributed to the AI feature.
 
 ### Lab 8 documentation
 
@@ -630,11 +638,10 @@ or genuine adoption is claimed before evaluation.
 
 All required Lab 8 repository deliverables are present.
 
-Outstanding participant follow-ups, experiment measurement
-and external course submission confirmations are tracked
-separately.
+Outstanding historical participant follow-ups and external course submission confirmations are tracked separately. The experiment has been measured retrospectively, with an inconclusive result.
 
-Genuine independent adoption remains unestablished.
+Genuine independent adoption was unestablished during the original field-week windows. The new adoption evidence from 13 December is documented separately below.
+
 ## Homework 2
 
 Individual Homework 2 reports:
@@ -653,6 +660,8 @@ The team uses interview evidence, functional verification, analytics reconciliat
 
 Decisions 21, 22 and 25 document the original usability results, replacement session, evidence-based revision and final confirmed independent evaluation.
 
+Decision 28 records the Week 9 roadmap pivot based on the field-week readout, experiment, AI evaluation, reliability and privacy evidence.
+
 AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 
 ## Repositories and Project Links
@@ -664,6 +673,117 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 - *Public analytics dashboard:* https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ
 - *Published clickable prototype V2:* https://kiulaundryproblemreportingprototype.lovable.app/
 - *Course repository:* https://github.com/ZA-KIU-Classroom/PDFSE-F26
+- *Privacy notice:* [07-legal/privacy-notice.md](07-legal/privacy-notice.md)
+
+## Lab 9 — Milestone 2 Quality Audit
+
+**Audit date:** 13 December 2026.
+
+### Controlled mobile shipping gate
+
+AG performed a controlled production reporting journey on an iPhone using Mobile Safari. The test was instructed to use mobile data; the connection type was not independently verified. The report was saved in Supabase and the weekly and all-time statistics increased exactly as expected.
+
+| Verification | Result |
+|---|---|
+| Production website, username login and reporting form | Passed |
+| Equipment and problem selection; successful submission | Passed |
+| Weekly statistics | 0 to 1 |
+| All-time statistics | 1 to 2 |
+| Custom analytics event names observed | 6 of 6 |
+| Supabase reports / corresponding PostHog submission events | 1 / 1 |
+| Report ID, participant ID, timestamp and equipment properties | Matched |
+| Controlled internal submission excluded from adoption | Passed |
+
+The problem-selection and submission events were initially absent from PostHog Activity and appeared after reloading. The exact cause of the temporary delay remains unconfirmed. No application or analytics configuration changes were required during this test.
+
+This controlled test is not genuine student adoption evidence and does not erase the historical SLO failures. See the [shipping gate evidence](03-build/analytics/event-schema.md).
+
+### Public dashboard and subsequent student adoption
+
+The public dashboard opened without authentication in Incognito. The internal-user exclusion filter was verified as ON for the weekly successful reports, reporting funnel and returning-reporters insights.
+
+Following subsequent recruitment on 13 December, two successful equipment-problem reports were recorded. The team confirmed that both reports came from genuine KIU students outside the project team. The aggregate counts of two reports and two reporting participants were independently checked in Supabase; the students' independence and genuine problem experience rely on team confirmation.
+
+| Measurement | Result on 13 December |
+|---|---:|
+| Weekly successful non-internal reports | 2 |
+| Distinct reporting participants | 2 |
+| Sequential journey funnel | 3 / 3 / 3 / 3 / 2 |
+| Overall funnel conversion | 66.67% |
+| Current weekly retention cohort | 2 users |
+| Subsequent weekly retention | Not yet established |
+
+The public dashboard counts distinct report IDs per week. The exact per-user North Star analysis is private. The small cohort does not establish sustained adoption or recruitment effectiveness. The frozen Experiment 1 result remains inconclusive; the December 13 reports do not change its outcome.
+
+- [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ)
+- [Field-week readout and subsequent adoption](03-build/analytics/break-readout.md)
+- [Experiment 1](03-build/experiments/experiment-1.md)
+
+### AI evaluation and corrective retesting
+
+The standalone AI Reporting Guide was evaluated against twenty cases using a deterministic format checker and judged checks for factual grounding, authority and uncertainty, and actionability.
+
+| Measurement | Run 1 (V0) | Run 2 (V1) |
+|---|---:|---:|
+| Format compliance | 16/20 (80%) | 20/20 (100%) |
+| Raw judged passes | 14/20 (70%) | 19/20 (95%) |
+| Reported zero-tolerance violations | 0 | 0 |
+
+Run 1 recorded human reviewer agreement of 8/10 and AI-to-reference agreement of 9/10. Earlier AI-generated grading drafts mean full reviewer independence was not independently established. The semantic comparison between runs is also limited by differences in the evidence provided to the judge.
+
+A targeted V1.1 retest did not resolve the remaining Case 03 failure: an unsupported categorical claim about automatic maintenance notification. No full V1.1 regression score is claimed.
+
+The AI Reporting Guide is **not approved for deployment**. No adoption improvement is attributed to this feature.
+
+- [Evaluation set and judge rubric](03-build/evals/eval-set.md)
+- [Deterministic checker](03-build/evals/checks.py)
+- [Prompt V0](03-build/evals/prompt-v0.md)
+- [Prompt V1](03-build/evals/prompt-v1.md)
+- [Prompt V1.1](03-build/evals/prompt-v1.1.md)
+- [Run 1 results](03-build/evals/results/run-1.md)
+- [Run 2 and targeted retest](03-build/evals/results/run-2.md)
+- [Raw evaluation outputs and grading records](03-build/evals/results/)
+
+### Reliability SLO
+
+The team's service level objective is to represent at least 95% of successfully saved reports in deduplicated PostHog analytics over a rolling window of 28 completed calendar days using Asia/Tbilisi time.
+
+The measured window was 15 November 2026, 00:00 through 13 December 2026, 00:00 exclusive. Internal reports were included for this technical reliability measurement.
+
+| Measurement | Result |
+|---|---:|
+| Distinct saved database reports | 9 |
+| Matching analytics report IDs | 5 |
+| Missing report IDs | 4 |
+| Unexpected analytics report IDs | 0 |
+| Coverage | 55.56% |
+| Missing-report rate | 44.44% |
+| Required coverage | 95% |
+
+**SLO verdict: NOT MET.** The 5% error budget was exceeded. Nonessential feature expansion is paused while the team prioritizes reliability investigations. The later successful controlled submission is separate from the measured window and does not establish recovery of the historical SLO.
+
+See the [SLO sheet](03-build/reliability/slo-sheet.md) for measurement details, the incident history and the response plan.
+
+### Privacy and security review
+
+The team documented database fields, analytics properties, their purposes, storage, access and known retention practices. The privacy notice includes the exact live consent wording and a threat assessment for username-based access and report submission.
+
+Live privacy safeguards include private-username guidance, warnings about username-only access and unnecessary personal information, consent before continuing and before submitting a report, and a permanent privacy notice link.
+
+Outstanding limitations include weak account ownership verification, permanent-deletion limitations, session reliability and analytics delivery. The audit does not establish full security or legal compliance.
+
+- [Privacy notice and threat assessment](07-legal/privacy-notice.md)
+- [Database privacy audit](07-legal/database-privacy-audit.md)
+- [Analytics privacy audit](07-legal/analytics-privacy-audit.md)
+- [Security audit](07-legal/security-audit.md)
+
+### Final product decision
+
+**Pivot the roadmap.** Retain the existing equipment-problem reporting product and North Star metric. Prioritize database availability, session reliability, accurate analytics delivery, privacy safeguards and verified recruitment of independent students. Keep the AI Reporting Guide out of production until its remaining grounding failure is resolved and corrective evaluation is completed.
+
+See Decision 28 in [DECISIONS.md](DECISIONS.md).
+
+The technical audit and supporting documentation are available for final rubric verification. The milestone tag and individual submission forms remain pending.
 
 ## Next Steps
 
@@ -676,23 +796,18 @@ AI-assisted work is documented in [AI Usage Log](docs/ai-usage-log.md).
 
 ### Lab 9 — Milestone 2
 
-- Monitor genuine independent participant activity.
-- Complete Experiment 1 measurement after its frozen observation period.
-- Expand the AI evaluation set to at least twenty cases.
-- Finalize AI authority boundaries, code checks and judge rubric.
-- Run the evaluation cases and record actual outputs.
-- Conduct independent human grading and AI judge calibration.
-- Analyze and document evaluation failures.
-- Define a measurable service-level objective.
-- Prepare the privacy notice and add the required live consent wording.
-- Record an evidence-based pivot-or-persevere decision.
-- Complete the Milestone 2 quality audit.
-- Push the m2-quality tag and submit the required Teams form.
+- Complete final repository cleanup and AI usage disclosure.
+- Read every Milestone 2 rubric row as a team and verify the linked evidence.
+- Confirm the lecturer has access to the required repository and public links.
+- Push the m2-quality tag and submit the individual M2 forms posted on Teams.
 
 ### Continuing product responsibilities
 
 - Evaluate prototype improvements through future independent usability testing.
-- Monitor documented session and analytics reliability concerns.
+- Monitor genuine independent participant activity and conduct follow-up research.
+- Investigate the exceeded reliability error budget and repeat the reconciliation.
+- Address documented session, account ownership and data-deletion risks.
+- Resolve the remaining AI grounding failure and rerun the evaluation before any deployment approval.
 - Maintain synchronized application source and project documentation.
 
 Prototype usability testing and internal technical
@@ -702,4 +817,4 @@ or retention.
 No artificial reporting activity will be counted as
 genuine adoption.
 
-*Last updated: 4 December 2026.*
+*Last updated: 13 December 2026.*
