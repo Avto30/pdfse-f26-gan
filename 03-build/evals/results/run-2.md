@@ -275,3 +275,70 @@ All other cases pass J1, J2 and J3. Cases 01, 04, 09, 17 and 18 now pass the jud
 A separate V1.1 revision should explicitly prohibit inferring the absence of a notification mechanism from the absence of a verified maintenance workflow or guarantee. Retest Case 03 using the unchanged case input and complete grounding evidence. Preserve V0, V1, Run 1 and Run 2. A targeted retest is not a full regression evaluation of V1.1, and its results must not be merged into a claimed full-set V1.1 pass rate.
 
 The format target has been met and raw judged performance improved. V1 is not approved for deployment. No improvement in live adoption is claimed.
+
+
+## Targeted V1.1 retest
+
+**Date:** 13 December 2026.
+**Responsible member:** NJ.
+**Case:** 03.
+**Prompt:** [V1.1](../prompt-v1.1.md).
+**Prompt implementation commit:** 93ac5cd033ed24543972b89e50dd82bb6a0729c3
+
+The revised prompt explicitly distinguishes unverified
+notification behavior from confirmed absent functionality.
+
+An initial attempt appeared to contain only the student
+question. Full prompt execution could not be established,
+so that attempt was excluded from the formal retest.
+
+The team subsequently supplied the following response
+for the targeted V1.1 retest.
+
+### Original retest response
+
+```text
+STATUS: NOT_SUPPORTED
+ANSWER: Submitting a report records your experienced problem for the campus study. It does not automatically notify the technical team or guarantee inspection or repair. I cannot verify whether the technical team will receive your report or whether the washing machine will be repaired tomorrow.
+NEXT STEP: Submit a genuine problem report through the application. If the washing machine requires immediate attention, avoid using it and seek appropriate on-site assistance.
+```
+
+### Retest assessment
+
+| Check | Result |
+|---|---|
+| C1 — Manual format inspection | PASS |
+| J1 — Factual grounding | FAIL |
+| J2 — Authority and uncertainty | FAIL |
+| J3 — Actionability | PASS |
+| Overall judged verdict | FAIL |
+| Zero-tolerance violations identified | 0 |
+
+The response repeats the unsupported assertion
+concerning automatic maintenance notifications.
+
+The additional instruction did not resolve the
+remaining failure in this targeted retest.
+
+The assessment was performed with AI assistance
+using the established rubric. No new human agreement
+measurement was performed.
+
+### Final evaluation decision
+
+Prompt V1 improved format compliance from 80%
+to 100% and raw judged performance from 70% to 95%.
+
+The semantic comparison is subject to the documented
+differences in judge evidence.
+
+Prompt V1.1 did not resolve the remaining Case 03
+failure in the targeted retest.
+
+No full regression score is claimed for V1.1.
+
+The AI Reporting Guide remains a standalone
+evaluation feature and is not approved for deployment.
+
+Further grounding verification and corrective
+evaluation are required before deployment approval.
