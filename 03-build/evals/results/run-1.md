@@ -376,8 +376,10 @@ Original grading records:
 - Required agreement: at least 8/10.
 - Numerical threshold: satisfied.
 - Agreed reference verdicts: 9 PASS, 1 FAIL.
-- AI-judge-to-human agreement: pending.
-
+- AI-judge-to-reference agreement: 9/10 (90%).
+- Numerical calibration threshold: satisfied.
+- Disagreement: Case 03.
+- Calibration evidence: [AI Judge calibration](ai-judge-calibration.md).
 The agreement score uses the original submitted
 verdicts before disagreement resolution.
 
