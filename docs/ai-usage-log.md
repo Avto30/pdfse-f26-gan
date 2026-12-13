@@ -94,5 +94,33 @@ approval for the AI Reporting Guide.
 The team remains responsible for reviewing,
 understanding and defending the submitted work.
 
+### Additional Milestone 2 quality verification
+
+**Wk9 — 13 December 2026** · Team GAN · ChatGPT ·
+Assisted with identifying remaining rubric risks,
+preparing an additional independent review worksheet,
+verifying application source-code facts, conducting
+fresh AI judge calibration, calculating agreement
+statistics and documenting the results.
+
+AG and GP independently determined their human
+reviewer verdicts without AI assistance, as confirmed
+by the team.
+
+The additional calibration recorded 90% human
+reviewer agreement and 100% AI-to-human overall
+agreement across ten original evaluation responses.
+
+AI assistance was used to structure the assessment
+records, not to determine the human verdicts,
+according to the team.
+
+The original evaluation records and methodological
+limitations remain preserved.
+
+Additional assistance included reviewing privacy
+notice completeness, documenting the confirmed
+mobile-data test and aligning the final README
+with the supporting evidence.
 
 **Note:** AI assistance was used for writing, structuring, analyzing documentation, and generating the clickable prototype. Interview findings were based on the team's collected evidence, and AI-generated text was reviewed against the available interview logs. The team remains responsible for the submitted work.
