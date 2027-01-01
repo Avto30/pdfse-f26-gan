@@ -607,3 +607,199 @@ student adoption evidence.
 
 Private participant and report identifiers are
 intentionally omitted from this public document.
+
+## Post-Milestone 2 production verification — 1 January 2027
+
+**Independent tester:** GP
+**Database verification:** NJ
+**Analytics verification:** AG
+**Environment:** Production
+**Application:** https://laundrykiu.vercel.app
+**Browser:** Chrome Incognito
+**Result:** PASS — controlled internal reporting test
+
+### Purpose
+
+Verify the production reporting journey and analytics
+integration following the lecturer's reliability feedback
+and the recovery of the paused Supabase project.
+
+This is an internal technical verification, not an
+independent student adoption or formal usability test.
+
+### Initial production smoke test
+
+GP independently checked the application after NJ
+resumed the Supabase production project.
+
+| Verification | Result |
+|---|---|
+| Production website access | PASS |
+| Report a Problem button | PASS |
+| Privacy notice accessibility | PASS |
+| Username login | PASS |
+| Building selection | PASS |
+| Machine type selection | PASS |
+| Machine identifier selection | PASS |
+| Problem category selection | PASS |
+| Reporting statistics access | PASS |
+| Session persistence after refresh | PASS |
+| Logout | PASS |
+
+A new internal test account was created during
+the initial smoke test.
+
+AG subsequently added its participant identifier
+to the existing PostHog internal-user exclusion
+rules before the controlled report submission.
+
+### Controlled report submission
+
+GP submitted one explicitly labelled internal
+test report on 1 January 2027 at 22:14:59
+Asia/Tbilisi time.
+
+| Property | Value |
+|---|---|
+| Building | Building F |
+| Machine type | Dryer |
+| Machine identifier | D2(R) |
+| Problem category | Other problem |
+| Description classification | Internal reliability test |
+| Submission confirmation | PASS |
+
+The description explicitly stated that the report
+did not represent a genuine equipment fault.
+
+The confirmation screen correctly stated that
+the report had been saved for the campus study,
+without guaranteeing inspection or repair.
+
+### Database and analytics verification
+
+NJ verified database persistence using read-only SQL.
+
+AG independently inspected the corresponding
+PostHog submission event.
+
+| Verification | Result |
+|---|---|
+| Matching saved database records | 1 |
+| Corresponding submission events | 1 |
+| Exact report ID match | PASS |
+| Participant attribution | PASS |
+| Building property | PASS |
+| Machine type property | PASS |
+| Machine identifier property | PASS |
+| Submission timestamp | PASS |
+
+The submission event was initially absent from
+the PostHog Activity results.
+
+It became visible approximately four minutes
+after submission.
+
+The exact cause of the temporary visibility
+delay remains unconfirmed.
+
+No application code change or redeployment
+was required to obtain the matching event.
+
+### Custom analytics event verification
+
+All six planned custom event types were observed
+across the day's internal testing activity.
+
+| Event | Observed |
+|---|---|
+| student_completed_username_login | Yes |
+| student_opened_problem_form | Yes |
+| student_selected_laundry_machine | Yes |
+| student_selected_problem_type | Yes |
+| student_submitted_problem_report | Yes |
+| student_opened_reporting_statistics | Yes |
+
+The existing event names and North Star
+metric definition remain unchanged.
+
+### Reporting statistics verification
+
+Following the controlled submission, GP reopened
+the reporting statistics panel.
+
+| Statistic | Observed result |
+|---|---:|
+| This week's reports | 1 |
+| All-time reports | 1 |
+
+Both displayed counts were consistent with
+the controlled test account's reporting activity.
+
+### Internal-user exclusion verification
+
+AG verified the updated internal-user filters.
+
+The PostHog configuration contained five explicit
+participant_id exclusion rules and the existing
+internal/test-user cohort exclusion.
+
+| Submission events, 15 Nov 2026–1 Jan 2027 | Count |
+|---|---:|
+| Before controlled test, filter OFF | 8 |
+| Before controlled test, filter ON | 2 |
+| After controlled test, filter OFF | 9 |
+| After controlled test, filter ON | 2 |
+
+The controlled submission was successfully
+excluded from student adoption analytics.
+
+The new test account's custom events were
+excluded when internal-user filtering was enabled.
+
+Three system-generated Identify events remained
+visible. These are not North Star submission
+events and do not contribute to the custom
+reporting funnel.
+
+The internal-user status of one additional
+historical account remains unconfirmed.
+Its classification was not changed.
+
+This may affect historical activation and
+funnel measurements.
+
+### Conclusion
+
+The controlled production reporting journey
+passed successfully.
+
+The application saved the report, displayed
+accurate reporting statistics and produced
+the corresponding North Star analytics event.
+
+The current integration was verified without
+requiring a new code change or deployment.
+
+This result does not erase historical analytics
+failures, establish continuous availability
+or guarantee future event delivery.
+
+The new report is internal testing evidence
+and must not count toward genuine student
+adoption or recruitment experiment outcomes.
+
+### Evidence
+
+- GP production smoke test and submission
+  confirmation, 1 January 2027.
+- GP reporting statistics verification.
+- NJ read-only Supabase record verification.
+- AG PostHog Activity and event property inspection.
+- AG internal-user exclusion verification.
+- [Production application](https://laundrykiu.vercel.app)
+- [Production source commit](https://github.com/NitaJ5/Laundry/commit/8b2ee3c9bccdb0dea71e58c2611093cb51928f8e)
+- [Reliability investigation and SLO results](../reliability/slo-sheet.md)
+
+Raw report IDs, participant identifiers and
+private account details are intentionally omitted
+from this public documentation.
