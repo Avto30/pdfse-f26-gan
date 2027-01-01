@@ -13,9 +13,9 @@
 | Discovery | Initial research and synthesis completed; six real interview logs documented |
 | Prototype | [V2 published](https://kiulaundryproblemreportingprototype.lovable.app/) and internally verified on desktop and mobile |
 | Formal usability testing | Six attempts conducted; five eligible independent sessions; 60% success rate; revision implemented |
-| Live product | [KIU Laundry](https://laundrykiu.vercel.app) — Deployed; controlled mobile reporting journey passed on 13 December |
+| Live product | [KIU Laundry](https://laundrykiu.vercel.app) — Deployed; controlled end-to-end production verification passed on 1 January 2027 |
 | Application source code | [app/](app/) — Functional source synchronized with production on 13 December |
-| North Star metric | Implemented; controlled submission reconciled; historical analytics coverage below SLO |
+| North Star metric | Implemented; all six custom events verified; controlled submission reconciled on 1 January 2027 |
 | Analytics dashboard | [Public North Star Dashboard](https://eu.posthog.com/shared/bXFlJFzZwq-H3alNYPXfCfAf5n93EQ) — Public access and all three internal-user exclusion filters verified on 13 December |
 | Sprint 1 | All six stories moved to Done on the project board |
 | Sprint 2 | Field-week readout completed; prediction unmet within the measured windows; historical State B |
@@ -25,7 +25,7 @@
 | AI feature | AI Reporting Guide evaluated as a standalone feature; not approved for deployment |
 | AI Prompt V0 | Completed and committed; V1 and V1.1 revisions evaluated separately |
 | AI evaluation set | Twenty cases; two full runs and a targeted retest documented |
-| Reliability SLO | 55.56% measured analytics coverage against a 95% target; error budget exceeded |
+| Reliability SLO | Historical coverage: 55.56% (5/9), target not met. Current 28-day coverage: 100% (4/4), target met on 1 January 2027. Continued monitoring required |
 | Privacy and security | Privacy notice and live consent implemented; audits and remaining risks documented |
 | Milestone 2 shipping gate | Controlled mobile end-to-end test passed; all six events observed; one-to-one reconciliation |
 | Week 9 decision | Pivot the roadmap — Decision 28 |
@@ -114,6 +114,7 @@ The team compared saved Supabase reports against production PostHog events.
 | 29 November, independent verification by NJ | 1 | 1 | Match |
 | 3 December, 20:15 UTC — controlled NJ verification | 1 | 1 | Match |
 | 13 December, 15:23 UTC — controlled AG verification | 1 | 1 | Exact report ID match |
+| 1 January 2027, 18:14 UTC — controlled GP verification | 1 | 1 | Exact report ID match |
 
 The original discrepancy was consistent with the incorrect PostHog project token configuration during initial testing.
 
@@ -124,6 +125,46 @@ Nita independently completed an additional production submission and verified th
 The historical missing event remains documented and was not deleted or backfilled.
 
 The 27 November post-fix match above is a historical recorded result; the same window was not reproduced in the Lab 9 recheck. The broader 28-day reliability audit found five matching analytics report IDs out of nine saved reports (55.56%). Four saved reports were missing from the analytics export. See the [SLO sheet](03-build/reliability/slo-sheet.md) for the actual measurement, limitations and error-budget response.
+
+### January reliability follow-up
+
+On 1 January 2027, the team investigated all four
+historical missing analytics report IDs in response
+to the lecturer's feedback.
+
+Three reports predated the introduction of the
+PostHog submission instrumentation. The fourth
+matched the timestamp of the previously documented
+incorrect-token incident.
+
+The Supabase production project was found paused
+again. NJ resumed it and verified database access.
+
+GP completed an independent controlled production
+submission. NJ verified database persistence, and
+AG verified the corresponding PostHog event.
+
+The report ID, participant attribution, equipment
+properties and submission timestamp matched.
+
+All six planned custom analytics event types were
+observed across the day's internal tests.
+
+The submission event was initially absent from
+PostHog Activity but became visible approximately
+four minutes after submission. The cause of the
+temporary visibility delay remains unconfirmed.
+
+No new application code changes or redeployment
+were required.
+
+The new controlled report is internal testing
+evidence and does not count toward independent
+student adoption.
+
+See the [reliability follow-up](03-build/reliability/slo-sheet.md)
+and [production verification](03-build/analytics/event-schema.md)
+for detailed results.
 
 - [Reconciliation evidence](https://eu.posthog.com/project/371831/insights/nCZCXBjm)
 - [Detailed reconciliation documentation](03-build/analytics/event-schema.md)
@@ -156,6 +197,21 @@ The optional statistics-opening event is measured separately because viewing sta
 The funnel begins with an explicit username login. Returning participants with an active session may bypass that step.
 
 Internal test accounts are excluded from student adoption analytics. The exclusion filter was verified using controlled internal testing activity.
+
+On 1 January 2027, AG added a newly confirmed
+internal test account to the PostHog exclusion
+rules and verified the result.
+
+Across the extended observation period, the
+submission event count increased from eight to
+nine with internal-user filtering disabled,
+while the filtered count remained two.
+
+The internal-user status of one additional
+historical account remains unconfirmed. Its
+classification has not been changed. This
+introduces uncertainty into historical
+activation and funnel measurements.
 
 The public dashboard displays aggregated results without individual participant identifiers.
 
@@ -358,7 +414,10 @@ On 13 December 2026, NJ added privacy consent wording before username access and
 - Successful technical reconciliation does not establish real student adoption or retention.
 - The copied application source has not been independently rebuilt.
 - Independent usability testing of the deployed production application remains outstanding.
-- The measured analytics coverage was below the SLO; earlier missing events and session issues remain unresolved.
+- Historical analytics coverage was below the SLO. The January follow-up identified the historical instrumentation gap and the likely configuration-related cause of the fourth missing event.
+- Current measured analytics coverage meets the SLO, but the small sample does not establish long-term reliability.
+- Supabase has paused repeatedly. Continuous availability and the cause of temporary PostHog event-visibility delays remain unverified.
+- Previously documented session reliability issues remain a monitoring concern.
 - Permanent deletion and secure account ownership verification have documented limitations.
 - The AI Reporting Guide is not approved for production deployment.
 
@@ -779,6 +838,42 @@ The measured window was 15 November 2026, 00:00 through 13 December 2026, 00:00 
 | Required coverage | 95% |
 
 **SLO verdict: NOT MET.** The 5% error budget was exceeded. Nonessential feature expansion is paused while the team prioritizes reliability investigations. The later successful controlled submission is separate from the measured window and does not establish recovery of the historical SLO.
+#### Follow-up measurement — 1 January 2027
+
+The team repeated the database-to-analytics
+reconciliation following the lecturer's feedback.
+
+| Measurement | Saved | Matched | Missing | Coverage |
+|---|---:|---:|---:|---:|
+| Original SLO: 15 Nov–12 Dec | 9 | 5 | 4 | 55.56% |
+| Extended period: 15 Nov–1 Jan | 13 | 9 | 4 | 69.23% |
+| Post-fix period: 28 Nov, 00:50–1 Jan | 9 | 9 | 0 | 100% |
+| Current 28-day SLO: 4–31 Dec | 4 | 4 | 0 | 100% |
+
+**Current SLO verdict: MET.**
+
+The current 28-day window achieved 100% measured
+coverage against the unchanged 95% target.
+
+The current error budget was not exceeded.
+
+The original failed measurement remains part of
+the historical evidence. No missing events were
+fabricated, deleted or backfilled.
+
+All measurements include internal technical
+reports for reliability verification. These
+reports do not count as independent adoption.
+
+The current result is based on only four saved
+reports. It does not establish continuous
+availability, successful delivery of every
+attempted submission or future reliability.
+
+Continued database availability checks and
+analytics reconciliation remain necessary,
+especially during the next recruitment
+experiment and before Demo Day.
 
 See the [SLO sheet](03-build/reliability/slo-sheet.md) for measurement details, the incident history and the response plan.
 
@@ -823,7 +918,8 @@ The technical audit and supporting documentation are available for final rubric 
 
 - Evaluate prototype improvements through future independent usability testing.
 - Monitor genuine independent participant activity and conduct follow-up research.
-- Investigate the exceeded reliability error budget and repeat the reconciliation.
+- Investigat- Maintain the 95% analytics reliability target, reconcile new reports against PostHog and investigate any recurring discrepancies.
+- Verify Supabase availability before and during independent student recruitment and before Demo Day.e the exceeded reliability error budget and repeat the reconciliation.
 - Address documented session, account ownership and data-deletion risks.
 - Resolve the remaining AI grounding failure and rerun the evaluation before any deployment approval.
 - Maintain synchronized application source and project documentation.
