@@ -124,7 +124,9 @@ Nita independently completed an additional production submission and verified th
 
 The historical missing event remains documented and was not deleted or backfilled.
 
-The 27 November post-fix match above is a historical recorded result; the same window was not reproduced in the Lab 9 recheck. The broader 28-day reliability audit found five matching analytics report IDs out of nine saved reports (55.56%). Four saved reports were missing from the analytics export. See the [SLO sheet](03-build/reliability/slo-sheet.md) for the actual measurement, limitations and error-budget response.
+The 27 November post-fix match was not reproduced during the Lab 9 recheck. On 1 January 2027, the team corrected the saved PostHog insight's time range to 28 November 2026, 00:50–01:50 Asia/Tbilisi, equivalent to the original UTC window. The insight again returned three submission events, consistent with the three previously reconciled database records.
+
+The original 28-day reliability audit remains unchanged at 55.56% (5/9), with four missing analytics report IDs. See the [SLO sheet](03-build/reliability/slo-sheet.md) for the historical measurement and January follow-up results.
 
 ### January reliability follow-up
 
@@ -217,7 +219,7 @@ The public dashboard displays aggregated results without individual participant 
 
 The exact participant-level North Star breakdown is maintained in a separate [private PostHog insight](https://eu.posthog.com/project/371831/insights/ixBBURXm).
 
-Public dashboard access was verified without authentication on 29 November 2026 and again on 13 December 2026 using a fresh Incognito window. All three saved insights were inspected and their internal-user exclusion filters were enabled.
+Public dashboard access was verified without authentication on 29 November and 13 December 2026. On 1 January 2027, all three saved dashboard insights were inspected again, confirming that internal-user exclusion remained enabled. The private historical reconciliation insight was separately verified with internal-user filtering disabled.
 
 No qualifying independent student adoption activity had been established during the earlier field-week windows. On 13 December, two genuine reports from independent KIU students were confirmed by the team and supported by matching aggregate PostHog and Supabase counts. The later submissions are separate from the frozen experiment. See the [updated readout](03-build/analytics/break-readout.md).
 
