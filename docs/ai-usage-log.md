@@ -123,4 +123,16 @@ notice completeness, documenting the confirmed
 mobile-data test and aligning the final README
 with the supporting evidence.
 
+## Post-Milestone 2 improvements — 1 January 2027
+
+**Nita Javelidze** · ChatGPT · Assisted with SQL query preparation, reliability investigation and documentation.
+
+**Gigi Peikrishvili** · ChatGPT · Assisted with preparing the testing checklist and documenting production verification results.
+
+**Avtandili Gogoladze** · ChatGPT · Assisted with PostHog configuration review, reconciliation analysis and SLO calculations.
+
+The team performed production testing, database verification and analytics checks using actual application data. AI assistance was also used to structure and refine the supporting documentation.
+
+All results and project decisions were reviewed by the team.
+
 **Note:** AI assistance was used for writing, structuring, analyzing documentation, and generating the clickable prototype. Interview findings were based on the team's collected evidence, and AI-generated text was reviewed against the available interview logs. The team remains responsible for the submitted work.
