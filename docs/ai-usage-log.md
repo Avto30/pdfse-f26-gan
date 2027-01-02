@@ -1,4 +1,3 @@
-
 # AI usage log
 
 This log records how AI tools supported our team's documentation, analysis, and prototyping activities.
@@ -15,7 +14,7 @@ This log records how AI tools supported our team's documentation, analysis, and 
 
 **wk4** · Gigi Peikrishvili · chat-gpt · helped me understand what i needed to do in some exercises including simply telling me what did some english word mean.
 
-**Wk6** · Nita Javelidze · Lovable · Created the team's first clickable laundry-problem reporting prototype using Lovable. The prototype includes a reporting start screen, machine-problem reporting form, and simulated submission confirmation. Following informal internal discussion, the prototype was refined to include building selection, clearer machine identifiers, additional machine options, and a custom problem-description field. The reporting flow and empty-form validation were checked. Gigi participated in discussing possible improvements and checked the published prototype on a phone. The prototype does not send real maintenance requests. Formal usability testing with student participants is still pending.
+**Wk6** · Nita Javelidze · Lovable · Created the team's first clickable laundry-problem reporting prototype using Lovable. The prototype includes a reporting start screen, machine-problem reporting form, and simulated submission confirmation. Following informal internal discussion, the prototype was refined to include building selection, clearer simulated machine identifiers, additional machine options, and a custom problem-description field. The reporting flow and empty-form validation were checked. Gigi participated in discussing possible improvements and checked the published prototype on a phone. The prototype does not send real maintenance requests. Formal usability testing with student participants is still pending.
 
 **Wk7** · Nita Javelidze · ChatGPT · Assisted with analytics implementation guidance, debugging, SQL queries, controlled production testing, GitHub evidence verification, and drafting and revising Homework 2, including the pattern journal. I reviewed the generated content against my actual contributions and testing results.
 
@@ -36,6 +35,7 @@ This log records how AI tools supported our team's documentation, analysis, and 
 **Wk7 catch-up — 4 December 2026** · Nita Javelidze · ChatGPT · Assisted with SQL verification queries, production report reconciliation, statistics functionality checks, and correcting the production confirmation wording. Results were verified against actual Supabase records, PostHog events, and the Vercel deployment.
 
 **Wk7 catch-up — 4 December 2026** · Gigi Peikrishvili · ChatGPT · Assisted with comparing application source versions, identifying changed files, generating PowerShell commands for safe file preparation, synchronizing the production source with the official team repository, and checking file integrity through Git hashes. Environment files and Lovable-specific metadata were excluded. The synchronized application was not independently rebuilt.
+
 ## Week 8 and Week 9 — Milestone 2
 
 **Wk8** · Team GAN · ChatGPT · Assisted with
@@ -134,5 +134,29 @@ with the supporting evidence.
 The team performed production testing, database verification and analytics checks using actual application data. AI assistance was also used to structure and refine the supporting documentation.
 
 All results and project decisions were reviewed by the team.
+
+## Post-Milestone 2 improvements — 2 January 2027
+
+**Team GAN** · ChatGPT · Assisted with recruitment
+experiment planning, SQL verification queries,
+analytics reconciliation and preliminary result
+documentation.
+
+AI assistance was also used to generate the C2
+factual grounding checker and self-tests, revise
+Prompt V1.2, troubleshoot the automated evaluation
+and prepare the AI judge prompt and documentation.
+
+The team conducted participant recruitment,
+production checks, Python test execution and the
+targeted Case 03 evaluation.
+
+Human reviewer verdicts were independently determined
+according to the team's report. AI-generated judge
+results were recorded separately.
+
+Experiment 2 remains open until its original
+observation deadline. The AI Reporting Guide remains
+unapproved for production deployment.
 
 **Note:** AI assistance was used for writing, structuring, analyzing documentation, and generating the clickable prototype. Interview findings were based on the team's collected evidence, and AI-generated text was reviewed against the available interview logs. The team remains responsible for the submitted work.
