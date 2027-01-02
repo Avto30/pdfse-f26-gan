@@ -301,46 +301,98 @@ incentives or artificial student reports.
 Necessary security or reliability corrections
 must be documented as deviations.
 
+
 ## 13. Run log
 
-Pending launch.
-
-Only actual observations will be added here
-after the experiment freeze.
+**Launch date:** 2 January 2027
+**Launch time:** 08:00
+**Timezone:** Asia/Tbilisi (UTC+4)
+**Observation status:** In progress.
 
 ### Recruitment record
 
 | Participant | Eligible | Invitation sent at | Receipt confirmed | Confirmation time |
 |---|---|---|---|---|
-| Exp2-01 | Pending | Pending | Pending | Pending |
-| Exp2-02 | Pending | Pending | Pending | Pending |
-| Exp2-03 | Pending | Pending | Pending | Pending |
+| Exp2-01 | Yes | 2 Jan, 08:00 | Yes | 08:25 |
+| Exp2-02 | Yes | 2 Jan, approx. 08:10 | Yes | 08:17 |
+| Exp2-03 | Yes | 2 Jan, 08:10 | Yes | 08:25 |
+
+All three participants confirmed receipt of their
+invitations. Eligibility and participant attribution
+were confirmed by the team.
 
 ### Availability record
 
 | Timestamp | Check | Result | Owner |
 |---|---|---|---|
-| Pending | Pending | Pending | Pending |
+| 1 Jan, 23:31–23:32 | Supabase, Vercel and reporting form | Passed; 13 saved reports | NJ |
+| 2 Jan, before 08:00 | Pre-recruitment availability check | Passed, as confirmed by the team; exact time not recorded | NJ |
+| 2 Jan, 08:33:51 | Supabase database | Operational; 16 saved reports | NJ |
+| 2 Jan, approx. 08:34–08:35 | PostHog events | 3 form openings and 3 submissions observed | AG |
 
 ### Daily observations
 
-Pending.
+#### 2 January 2027 — Morning
+
+All three recruited participants confirmed invitation
+receipt and opened the production reporting form.
+
+PostHog recorded three form-opening events and three
+successful report-submission events, associated with
+the same three distinct persons.
+
+The internal-user filter was enabled.
+
+Supabase contained 16 reports, compared with 13
+during the previous evening's availability check.
+
+| Participant | Form opened | Report submitted at |
+|---|---|---|
+| Exp2-01 | Yes | 08:28:18 |
+| Exp2-02 | Yes | 08:30:37 |
+| Exp2-03 | Yes | 08:31:46 |
+
+The team confirmed participant attribution, genuine
+report content and matching report IDs across PostHog
+and Supabase.
+
+Exact form-opening timestamps and information about
+individual access difficulties were not recorded here.
+
+The primary success threshold was reached on the
+morning of 2 January, earlier than expected.
+
+The original observation deadline remains unchanged
+to preserve the frozen experimental design.
+
+#### 3 January 2027
+
+Pending further observation.
 
 ## 14. Result
 
-**Status:** Not yet measured.
+**Status:** Preliminary; observation window remains open.
 
-| Measurement | Result |
+| Measurement | Preliminary result |
 |---|---|
-| Eligible participants recruited | Pending |
-| Invitations sent | Pending |
-| Confirmed invitation receipts | Pending |
-| Distinct eligible activated participants | Pending |
-| Genuine successful reports | Pending |
-| Experiment verdict | Pending |
+| Eligible participants recruited | 3 |
+| Invitations sent | 3 |
+| Confirmed invitation receipts | 3/3 (100%) |
+| Distinct eligible activated participants | 3/3 (100%) |
+| Genuine successful reports | 3 |
+| Experiment verdict | Success threshold reached; final verification pending |
 
-**Decision:** Pending.
+**Decision:** Pending final reconciliation.
 
-**Limitations:** Pending final observation.
+**Limitations:** Small sample size, no control group,
+and manual availability checks rather than continuous
+uptime monitoring. The findings do not establish
+causality or wider student adoption.
 
-**Evidence:** Pending measurement and verification.
+**Evidence:** Private invitation confirmations,
+Supabase SQL results, PostHog activity records and
+team-confirmed participant and report reconciliation.
+
+Final measurement and documentation will be completed
+on 4 January 2027 after the original observation
+window closes.
